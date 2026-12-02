@@ -23,8 +23,8 @@ export const MAPEO_CAMPOS = [
     {
         clave:"nit",
         alias:[ "identificacion", "nit" ],
-        // (AFI) Nit Empresa
-        bitrix:"UF_CRM_1743689404"
+        // (AFI) NIT
+        bitrix:"UF_CRM_6_1794494119057"
     },
 
     {
@@ -44,22 +44,22 @@ export const MAPEO_CAMPOS = [
     {
         clave:"ciudad",
         alias:[ "ciudad mpio", "ciudad o municipio", "ciudad", "municipio" ],
-        // (AFI) Municipios Cundinamarca (lista)
-        bitrix:"UF_CRM_1765813289"
+        // (AFI) Ciudad o Municipio (lista)
+        bitrix:"UF_CRM_6_1794495336213"
     },
 
     {
         clave:"barrio",
         alias:[ "barrio", "barrio o vereda" ],
-        // (AFI)Barrio o vereda
-        bitrix:"UF_CRM_1626966414"
+        // (AFI) Barrio o vereda
+        bitrix:"UF_CRM_6_1794501758286"
     },
 
     {
         clave:"localidad",
         alias:[ "localidad" ],
-        // (AFI) Localidades Bogotá (lista)
-        bitrix:"UF_CRM_1765812845"
+        // (AFI) Localidades de Bogotá (lista)
+        bitrix:"UF_CRM_6_1794500720090"
     },
 
     {
@@ -93,8 +93,8 @@ export const MAPEO_CAMPOS = [
     {
         clave:"email",
         alias:[ "e mail", "correo electronico", "correo", "email" ],
-        // AF- Correo electrónico
-        bitrix:"UF_CRM_1724949520"
+        // (AFI) correo electrónico representante legal
+        bitrix:"UF_CRM_6_1794505610716"
     },
 
     {
@@ -106,7 +106,8 @@ export const MAPEO_CAMPOS = [
 
     {
         clave:"actividadEconomica",
-        alias:[ "sector economico", "actividad economica" ],
+        // Descripcion_CIIU (base propia) / Actividad Económica (mailing)
+        alias:[ "descripcion ciiu", "actividad economica" ],
         // (AFI) Actividad Económica
         bitrix:"UF_CRM_6_1794501872399"
     },
@@ -114,8 +115,8 @@ export const MAPEO_CAMPOS = [
     {
         clave:"trabajadores",
         alias:[ "personal", "cantidad personal", "trabajadores" ],
-        // (AFI) # Trabajadores
-        bitrix:"UF_CRM_1743689782"
+        // (AFI) Número de trabajadores
+        bitrix:"UF_CRM_6_1794501936811"
     },
 
     {
@@ -128,8 +129,8 @@ export const MAPEO_CAMPOS = [
     {
         clave:"documentoRepLegal",
         alias:[ "id represe legal", "numero identificacion rep legal" ],
-        // AF- Cédula del representante legal
-        bitrix:"UF_CRM_1729290001"
+        // (AFI) # documento representante legal
+        bitrix:"UF_CRM_6_1794503998783"
     },
 
     {

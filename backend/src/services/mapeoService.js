@@ -254,17 +254,27 @@ export function mapearFila(fila, columnasMapeadas){
     }
 
 
-    // NIT sin puntos ni espacios, igual en la base local y en Bitrix
+    // NIT y documento del representante sin puntos, espacios
+    // ni ceros a la izquierda, igual en la base local y en Bitrix
 
     if(datos.nit){
-
         datos.nitOriginal = datos.nit;
+    }
 
-        datos.nit = normalizarNit(datos.nit);
 
-        const campoNit = MAPEO_CAMPOS.find(m=>m.clave === "nit").bitrix;
+    for(const clave of [ "nit", "documentoRepLegal" ]){
 
-        camposBitrix[campoNit] = datos.nit;
+        if(!datos[clave]){
+            continue;
+        }
+
+        datos[clave] = normalizarNit(datos[clave]);
+
+        const codigo = MAPEO_CAMPOS.find(m=>m.clave === clave).bitrix;
+
+        const campo = CAMPOS_POR_CODIGO.get(codigo);
+
+        camposBitrix[codigo] = convertirValor(datos[clave], campo.tipo) ?? datos[clave];
 
     }
 
