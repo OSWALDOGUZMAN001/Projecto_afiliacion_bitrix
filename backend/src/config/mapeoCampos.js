@@ -196,8 +196,8 @@ export const CAMPO_ORIGEN = "UF_CRM_6_1794502487806";
 export const BASES = {
 
     "CCB-PROPIOS":{
-        // 30113 = "CCB"
-        origen:"30113"
+        // 30115 = "Propia"
+        origen:"30115"
     },
 
     "CCB-MAILING":{
