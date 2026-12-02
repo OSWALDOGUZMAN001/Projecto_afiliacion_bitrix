@@ -196,8 +196,9 @@ export const CAMPO_ORIGEN = "UF_CRM_6_1794502487806";
 export const BASES = {
 
     "CCB-PROPIOS":{
-        // 30115 = "Propia"
-        origen:"30115"
+        // 30113 = segunda opción de la lista ("CCB" en el catálogo,
+        // se muestra como CCB-PROPIOS en Bitrix)
+        origen:"30113"
     },
 
     "CCB-MAILING":{
