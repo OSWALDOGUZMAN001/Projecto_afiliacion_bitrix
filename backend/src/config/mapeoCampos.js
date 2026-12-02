@@ -1,13 +1,21 @@
 /*
-MAPEO COLUMNAS EXCEL/CSV -> CAMPOS NEGOCIACION BITRIX
-Fuente: listado "CAMPOS CAMARA DE COMERCIO" (columna EXCEL -> BITRIX)
+MAPEO COLUMNAS EXCEL/CSV -> CAMPOS SPA FIDELIZACION (BITRIX)
+Fuente: listado "CAMPOS A CAPTURAR" (EXCEL MENSUAL/PROPIAS -> BITRIX)
 
 clave:   nombre interno usado en el backend
 alias:   nombres de columna aceptados
-         (se comparan sin tildes, mayusculas ni signos)
-bitrix:  codigo del campo en Negociaciones (camposNegociacion.json)
+         (se comparan sin tildes, mayusculas ni signos; "_" cuenta como espacio)
+bitrix:  codigo del campo en el SPA (camposSpa.json)
          null = no se envia como campo personalizado
 */
+
+
+// Destino de los registros: SPA FIDELIZACIÓN, pipeline AFILIACIONES
+// https://comfacundi.bitrix24.es/crm/type/163/kanban/category/43/
+export const DESTINO_BITRIX = {
+    entityTypeId:163,
+    categoryId:43
+};
 
 
 export const MAPEO_CAMPOS = [
@@ -22,48 +30,69 @@ export const MAPEO_CAMPOS = [
     {
         clave:"razonSocial",
         alias:[ "razon social" ],
-        // Nombre de la negociacion (TITLE)
+        // Nombre del elemento (title)
         bitrix:null
     },
 
     {
         clave:"direccion",
         alias:[ "direccion" ],
-        // (AFI) Dirección Principal
-        bitrix:"UF_CRM_689A6EA8628FD"
+        // (AFI) Dirección principal
+        bitrix:"UF_CRM_6_1794494285750"
     },
 
     {
         clave:"ciudad",
-        alias:[ "ciudad o municipio", "ciudad", "municipio" ],
+        alias:[ "ciudad mpio", "ciudad o municipio", "ciudad", "municipio" ],
         // (AFI) Municipios Cundinamarca (lista)
         bitrix:"UF_CRM_1765813289"
     },
 
     {
+        clave:"barrio",
+        alias:[ "barrio", "barrio o vereda" ],
+        // (AFI)Barrio o vereda
+        bitrix:"UF_CRM_1626966414"
+    },
+
+    {
+        clave:"localidad",
+        alias:[ "localidad" ],
+        // (AFI) Localidades Bogotá (lista)
+        bitrix:"UF_CRM_1765812845"
+    },
+
+    {
         clave:"celular",
         alias:[ "celular" ],
-        // (AFI) Celular representante legal
-        bitrix:"UF_CRM_689A6F60D4741"
+        // (AFI) Celular
+        bitrix:"UF_CRM_6_1794505741836"
     },
 
     {
         clave:"telefono1",
         alias:[ "telefono1", "telefono 1" ],
-        // (AFI) Teléfono Principal
-        bitrix:"UF_CRM_689A6EBCED65C"
+        // (AFI) Teléfono
+        bitrix:"UF_CRM_6_1794505812045"
     },
 
     {
         clave:"telefono2",
         alias:[ "telefono2", "telefono 2" ],
-        // (AFI) Teléfono de contacto
-        bitrix:"UF_CRM_1724949638"
+        // (AFI) Teléfono 2
+        bitrix:"UF_CRM_6_1794505862228"
+    },
+
+    {
+        clave:"telefono3",
+        alias:[ "telefono3", "telefono 3" ],
+        // Celular Empresa No.1
+        bitrix:"UF_CRM_1743690121"
     },
 
     {
         clave:"email",
-        alias:[ "correo electronico", "correo", "email" ],
+        alias:[ "e mail", "correo electronico", "correo", "email" ],
         // AF- Correo electrónico
         bitrix:"UF_CRM_1724949520"
     },
@@ -72,33 +101,33 @@ export const MAPEO_CAMPOS = [
         clave:"codigoCiiu",
         alias:[ "ciiu", "codigo ciiu" ],
         // (AFI) Código CIIU
-        bitrix:"UF_CRM_1792446026"
+        bitrix:"UF_CRM_6_1794501787682"
     },
 
     {
         clave:"actividadEconomica",
-        alias:[ "actividad economica" ],
-        // (AFI) Actividad económica
-        bitrix:"UF_CRM_1792511026"
+        alias:[ "sector economico", "actividad economica" ],
+        // (AFI) Actividad Económica
+        bitrix:"UF_CRM_6_1794501872399"
     },
 
     {
         clave:"trabajadores",
-        alias:[ "cantidad personal", "trabajadores" ],
+        alias:[ "personal", "cantidad personal", "trabajadores" ],
         // (AFI) # Trabajadores
         bitrix:"UF_CRM_1743689782"
     },
 
     {
         clave:"tipoDocumentoRepLegal",
-        alias:[ "tipo identificacion rep legal" ],
+        alias:[ "tipo id represe legal", "tipo identificacion rep legal" ],
         // (AFI) Tipo de documento del representante legal (lista)
-        bitrix:"UF_CRM_689A6F23A4B57"
+        bitrix:"UF_CRM_6_1794503860870"
     },
 
     {
         clave:"documentoRepLegal",
-        alias:[ "numero identificacion rep legal" ],
+        alias:[ "id represe legal", "numero identificacion rep legal" ],
         // AF- Cédula del representante legal
         bitrix:"UF_CRM_1729290001"
     },
@@ -107,7 +136,7 @@ export const MAPEO_CAMPOS = [
         clave:"representanteLegal",
         alias:[ "representante legal" ],
         // (AFI) Nombre de representante legal
-        bitrix:"UF_CRM_689A6F0F28F61"
+        bitrix:"UF_CRM_6_1794503584353"
     },
 
     {
@@ -120,7 +149,7 @@ export const MAPEO_CAMPOS = [
 ];
 
 
-// Columnas marcadas "NO" en el listado: se leen pero no se envian a Bitrix
+// Columnas del formato Cámara de Comercio que se leen pero no se envian a Bitrix
 export const COLUMNAS_NO_ENVIAR = [
     "matricula",
     "tipo de identificacion",
@@ -146,7 +175,7 @@ export const COLUMNAS_NO_ENVIAR = [
 // Abreviaturas de documento -> textos con los que pueden aparecer en la lista de Bitrix
 export const SINONIMOS_LISTAS = {
     "c c":[ "cedula de ciudadania", "cedula", "cc" ],
-    "c e":[ "cedula de extranjeria", "ce" ],
+    "c e":[ "cedula de extranjeria", "cedula de extrangeria", "ce" ],
     "p p":[ "pasaporte", "pp" ],
     "t i":[ "tarjeta de identidad", "ti" ],
     "n i t":[ "nit" ],
@@ -155,10 +184,27 @@ export const SINONIMOS_LISTAS = {
 };
 
 
-// Valores fijos en toda negociacion creada por esta carga
-export const CAMPOS_FIJOS = {
-    // Base de datos - Afiliacion
-    UF_CRM_1743690427:"CSV"
+/*
+Bases de carga. Cada una marca sus registros en Bitrix:
+- "Base de datos - Afiliacion" con el nombre de la base
+- "(AFI) Origen de la información" con la opcion indicada (ID de la lista)
+*/
+export const CAMPO_BASE_DATOS = "UF_CRM_1743690427";
+
+export const CAMPO_ORIGEN = "UF_CRM_6_1794502487806";
+
+export const BASES = {
+
+    "CCB-PROPIOS":{
+        // 30113 = "CCB"
+        origen:"30113"
+    },
+
+    "CCB-MAILING":{
+        // 30111 = "CCB - Mailing"
+        origen:"30111"
+    }
+
 };
 
 

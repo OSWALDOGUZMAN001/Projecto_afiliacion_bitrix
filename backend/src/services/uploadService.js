@@ -1,10 +1,9 @@
 import prisma from "../utils/prisma.js";
 
 import {
-    crearNegociacionBitrix,
-    obtenerOpcionesListas,
+    crearElementoBitrix,
     obtenerUsuariosBitrix,
-    urlNegociacion
+    urlElemento
 } from "./bitrixService.js";
 
 import {
@@ -15,40 +14,39 @@ import {
     nombreCampo,
     normalizar,
     limpiar,
-    CODIGOS_LISTA,
-    CAMPO_NOMBRE_ASESOR,
-    CAMPOS_FIJOS
+    opcionesLista,
+    CAMPO_NOMBRE_ASESOR
 } from "./mapeoService.js";
 
+import {
+    BASES,
+    CAMPO_BASE_DATOS,
+    CAMPO_ORIGEN
+} from "../config/mapeoCampos.js";
 
-const CATEGORY_ID = 145;
 
-const STAGE_ID = "C145:NEW";
-
-
-
-
-function armarNegociacion(datos, camposBitrix, asesor){
+function armarElemento(datos, camposBitrix, asesor, base){
 
     return {
 
-        // Razón Social -> Nombre de la negociacion
-        TITLE:
+        // Razón Social -> Nombre del elemento
+        title:
         datos.razonSocial || `AFILIACIÓN - ${datos.nit}`,
-
-        CATEGORY_ID,
-
-        STAGE_ID,
 
         // Responsable: solo si el asesor tiene ID de Bitrix cargado;
         // si no, Bitrix deja como responsable al dueño del webhook
         ...(asesor.bitrixResponsableId
-            ? { ASSIGNED_BY_ID:asesor.bitrixResponsableId }
+            ? { assignedById:asesor.bitrixResponsableId }
             : {}),
 
         ...camposBitrix,
 
-        ...CAMPOS_FIJOS,
+        // Base de carga (CCB-PROPIOS / CCB-MAILING)
+        [CAMPO_BASE_DATOS]:
+        base,
+
+        [CAMPO_ORIGEN]:
+        BASES[base].origen,
 
         [CAMPO_NOMBRE_ASESOR]:
         asesor.nombre
@@ -200,7 +198,9 @@ export async function procesarEmpresas(
 
     empresas,
 
-    asesorPorDefecto
+    asesorPorDefecto,
+
+    base
 
 ){
 
@@ -235,15 +235,14 @@ export async function procesarEmpresas(
     const avisadosSinResponsable = new Set();
 
 
-    const opcionesListas = await obtenerOpcionesListas(CODIGOS_LISTA);
-
-
 
     const carga = await prisma.carga.create({
 
         data:{
 
             nombreArchivo,
+
+            base,
 
             totalRegistros:
             empresas.length
@@ -323,7 +322,9 @@ export async function procesarEmpresas(
                 duplicados.push({
                     ...registro,
                     asesor:nombreAsesor,
-                    mensaje:`El documento ya ha sido cargado - Asesor: ${nombreAsesor}`
+                    base:existe.baseDatos || "",
+                    mensaje:`El documento ya ha sido cargado - Asesor: ${nombreAsesor}` +
+                        (existe.baseDatos ? ` - Base: ${existe.baseDatos}` : "")
                 });
 
                 continue;
@@ -440,7 +441,7 @@ export async function procesarEmpresas(
 
             for(const [codigo, valor] of Object.entries(valoresLista)){
 
-                const id = buscarOpcionLista(valor, opcionesListas[codigo]);
+                const id = buscarOpcionLista(valor, opcionesLista(codigo));
 
                 if(id){
 
@@ -464,8 +465,8 @@ export async function procesarEmpresas(
 
             // 6. Crear negociacion en Bitrix
 
-            const bitrixId = await crearNegociacionBitrix(
-                armarNegociacion(datos, camposBitrix, asesor)
+            const bitrixId = await crearElementoBitrix(
+                armarElemento(datos, camposBitrix, asesor, base)
             );
 
 
@@ -482,7 +483,9 @@ export async function procesarEmpresas(
 
                     direccion:datos.direccion,
 
-                    localidad:datos.ciudad,
+                    barrio:datos.barrio,
+
+                    localidad:datos.localidad || datos.ciudad,
 
                     celular1:datos.celular,
 
@@ -490,11 +493,14 @@ export async function procesarEmpresas(
 
                     celular2:datos.telefono2,
 
+                    celular3:datos.telefono3,
+
                     email:datos.email,
 
                     codigoCiiu:datos.codigoCiiu,
 
-                    baseDatos:CAMPOS_FIJOS.UF_CRM_1743690427,
+                    // Base en la que se cargó: CCB-PROPIOS / CCB-MAILING
+                    baseDatos:base,
 
                     representanteLegal:datos.representanteLegal,
 
@@ -518,7 +524,7 @@ export async function procesarEmpresas(
                 ...registro,
                 asesor:asesor.nombre,
                 bitrixId:String(bitrixId),
-                enlace:urlNegociacion(bitrixId)
+                enlace:urlElemento(bitrixId)
             });
 
 
@@ -566,6 +572,8 @@ export async function procesarEmpresas(
     return {
 
         cargaId:carga.id,
+
+        base,
 
         total:empresas.length,
 

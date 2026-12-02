@@ -6,7 +6,8 @@ import StatsCard from "./StatsCard";
 const API_URL = "http://localhost:3000/api/companies/resumen";
 
 
-export default function Dashboard() {
+// base: "CCB-PROPIOS" o "CCB-MAILING"
+export default function Dashboard({ base }) {
 
   const [resumen, setResumen] = useState(null);
 
@@ -17,7 +18,7 @@ export default function Dashboard() {
 
     try {
 
-      const response = await fetch(API_URL);
+      const response = await fetch(`${API_URL}?base=${encodeURIComponent(base)}`);
 
       setResumen(await response.json());
 
@@ -36,10 +37,18 @@ export default function Dashboard() {
 
     cargarResumen();
 
-    // UploadCSV avisa cuando termina una importacion
-    window.addEventListener("carga-finalizada", cargarResumen);
+    // UploadCSV avisa cuando termina una importacion de esta base
+    function alTerminarCarga(evento) {
 
-    return () => window.removeEventListener("carga-finalizada", cargarResumen);
+      if (evento.detail?.base === base) {
+        cargarResumen();
+      }
+
+    }
+
+    window.addEventListener("carga-finalizada", alTerminarCarga);
+
+    return () => window.removeEventListener("carga-finalizada", alTerminarCarga);
 
   }, []);
 
@@ -90,8 +99,8 @@ export default function Dashboard() {
           error
             ? "No se pudo conectar con el servidor"
             : carga
-              ? `Última carga: ${carga.nombreArchivo} · ${new Date(carga.fechaCarga).toLocaleString("es-CO")} · Total empresas creadas en Bitrix: ${resumen.totalCreadas}`
-              : "Aún no se ha realizado ninguna carga"
+              ? `Última carga: ${carga.nombreArchivo} · ${new Date(carga.fechaCarga).toLocaleString("es-CO")} · Total creadas en ${base}: ${resumen.totalCreadas}`
+              : `Aún no se ha realizado ninguna carga en ${base}`
         }
 
       </p>

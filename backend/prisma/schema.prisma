@@ -12,6 +12,9 @@ model Carga {
 
   nombreArchivo String
 
+  // CCB-PROPIOS / CCB-MAILING
+  base String?
+
   totalRegistros Int
 
   creados Int @default(0)

@@ -3,7 +3,8 @@ import { readFileSync } from "node:fs";
 import {
     MAPEO_CAMPOS,
     COLUMNAS_NO_ENVIAR,
-    CAMPOS_FIJOS,
+    CAMPO_BASE_DATOS,
+    CAMPO_ORIGEN,
     SINONIMOS_LISTAS,
     CAMPO_NOMBRE_ASESOR,
     TEXTO_EXCLUSION,
@@ -11,16 +12,17 @@ import {
 } from "../config/mapeoCampos.js";
 
 
-const CAMPOS_NEGOCIACION = JSON.parse(
+// Campos del SPA FIDELIZACIÓN, con las opciones de los campos tipo lista
+const CAMPOS_SPA = JSON.parse(
     readFileSync(
-        new URL("../config/camposNegociacion.json", import.meta.url),
+        new URL("../config/camposSpa.json", import.meta.url),
         "utf-8"
     )
 );
 
 
 const CAMPOS_POR_CODIGO = new Map(
-    CAMPOS_NEGOCIACION.map(campo=>[campo.codigo, campo])
+    CAMPOS_SPA.map(campo=>[campo.codigo, campo])
 );
 
 
@@ -32,14 +34,15 @@ const CAMPOS_POR_CODIGO = new Map(
 
 for(const codigo of [
     ...MAPEO_CAMPOS.map(m=>m.bitrix).filter(Boolean),
-    ...Object.keys(CAMPOS_FIJOS),
+    CAMPO_BASE_DATOS,
+    CAMPO_ORIGEN,
     CAMPO_NOMBRE_ASESOR
 ]){
 
     if(!CAMPOS_POR_CODIGO.has(codigo)){
 
         throw new Error(
-            `El campo ${codigo} no existe en Negociaciones (camposNegociacion.json)`
+            `El campo ${codigo} no existe en el SPA (camposSpa.json)`
         );
 
     }
@@ -95,9 +98,12 @@ for(const mapeo of MAPEO_CAMPOS){
 const NO_ENVIAR = new Set(COLUMNAS_NO_ENVIAR.map(normalizar));
 
 
-export const CODIGOS_LISTA = MAPEO_CAMPOS
-    .map(m=>m.bitrix)
-    .filter(codigo=>codigo && CAMPOS_POR_CODIGO.get(codigo).tipo === "enumeration");
+// Opciones [{ ID, VALUE }] de un campo tipo lista
+export function opcionesLista(codigo){
+
+    return CAMPOS_POR_CODIGO.get(codigo)?.opciones || [];
+
+}
 
 
 
@@ -324,4 +330,4 @@ export function nombreCampo(codigo){
 }
 
 
-export { CAMPO_NOMBRE_ASESOR, CAMPOS_FIJOS };
+export { CAMPO_NOMBRE_ASESOR };

@@ -6,7 +6,8 @@ import Papa from "papaparse";
 const API_URL = "http://localhost:3000/api/companies";
 
 
-export default function UploadCSV() {
+// base: "CCB-PROPIOS" o "CCB-MAILING"
+export default function UploadCSV({ base }) {
 
 
     const [archivo, setArchivo] = useState(null);
@@ -333,6 +334,9 @@ export default function UploadCSV() {
                         archivo.name,
 
 
+                        base,
+
+
                         // Se usa solo si el archivo no trae columna "asesor"
                         asesorId:
                         asesorId || null,
@@ -372,7 +376,7 @@ export default function UploadCSV() {
             if(data.success){
 
                 window.dispatchEvent(
-                    new CustomEvent("carga-finalizada")
+                    new CustomEvent("carga-finalizada", { detail:{ base } })
                 );
 
             }
@@ -430,13 +434,13 @@ export default function UploadCSV() {
 
 
 <h2>
-Carga de afiliaciones
+Carga {base}
 </h2>
 
 
 
 <p>
-Importa un archivo Excel (.xlsx) o CSV para crear negociaciones de afiliación en Bitrix24.
+Importa un archivo Excel (.xlsx) o CSV para crear los registros en Bitrix24 (FIDELIZACIÓN · AFILIACIONES). El NIT se valida contra las dos bases.
 </p>
 
 
@@ -802,7 +806,7 @@ function ResumenCarga({ resultado }){
 
 <TablaDetalle
 
-titulo="Duplicados (no se creó negociación)"
+titulo="Duplicados (ya cargados en esta u otra base)"
 
 filas={resultado.duplicados}
 
@@ -811,6 +815,7 @@ columnas={[
     ["nit","NIT"],
     ["razonSocial","Razón social"],
     ["asesor","Asesor"],
+    ["base","Base"],
     ["mensaje","Mensaje"]
 ]}
 
@@ -863,7 +868,7 @@ columnas={[
     ["nit","NIT"],
     ["razonSocial","Razón social"],
     ["asesor","Asesor"],
-    ["bitrixId","ID negociación"],
+    ["bitrixId","ID Bitrix"],
     ["enlace","Ver en Bitrix"]
 ]}
 
@@ -889,7 +894,7 @@ columnas={[
 
 <TablaDetalle
 
-titulo="Advertencias (negociación creada con campos vacíos)"
+titulo="Advertencias (registro creado con campos vacíos)"
 
 filas={resultado.advertencias}
 

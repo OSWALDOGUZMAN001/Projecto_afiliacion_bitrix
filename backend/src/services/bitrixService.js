@@ -1,5 +1,7 @@
 import axios from "axios";
 
+import { DESTINO_BITRIX } from "../config/mapeoCampos.js";
+
 
 // URL del webhook entrante.
 // Ejemplo: https://comfacundi.bitrix24.es/rest/USUARIO/TOKEN/
@@ -29,13 +31,14 @@ function urlBitrix(metodo){
 
 
 
-// Enlace para abrir la negociacion en Bitrix
-// https://portal.bitrix24.es/crm/deal/details/123/
+// Enlace para abrir el elemento del SPA en Bitrix
+// https://portal.bitrix24.es/crm/type/163/details/123/
 
-export function urlNegociacion(id){
+export function urlElemento(id){
 
     try{
-        return new URL(urlBitrix("")).origin + `/crm/deal/details/${id}/`;
+        return new URL(urlBitrix("")).origin +
+            `/crm/type/${DESTINO_BITRIX.entityTypeId}/details/${id}/`;
     }
     catch{
         return "";
@@ -115,33 +118,14 @@ export async function obtenerUsuariosBitrix(){
 
 
 
-// Opciones de los campos tipo lista: { codigo: [{ ID, VALUE }] }
+/*
+Crea un elemento en el SPA (crm.item.add).
+fields usa los nombres estandar en camelCase (title, categoryId, assignedById)
+y los campos personalizados con su codigo original (UF_CRM_...),
+por eso se envia useOriginalUfNames = "Y".
+*/
 
-export async function obtenerOpcionesListas(codigos){
-
-    const response = await axios.get(
-        urlBitrix("crm.deal.fields.json")
-    );
-
-
-    const campos = response.data.result || {};
-
-    const opciones = {};
-
-
-    for(const codigo of codigos){
-        opciones[codigo] = campos[codigo]?.items || [];
-    }
-
-
-    return opciones;
-
-}
-
-
-
-
-export async function crearNegociacionBitrix(fields){
+export async function crearElementoBitrix(fields){
 
 
     console.log(
@@ -157,24 +141,34 @@ export async function crearNegociacionBitrix(fields){
 
         const response = await axios.post(
 
-            urlBitrix("crm.deal.add.json"),
+            urlBitrix("crm.item.add.json"),
 
-            { fields }
+            {
+                entityTypeId:DESTINO_BITRIX.entityTypeId,
+                useOriginalUfNames:"Y",
+                fields:{
+                    categoryId:DESTINO_BITRIX.categoryId,
+                    ...fields
+                }
+            }
 
         );
 
 
-        if(!response.data.result){
+        const id = response.data.result?.item?.id;
+
+
+        if(!id){
 
             throw new Error(
                 response.data.error_description ||
-                "No se pudo crear negociación"
+                "No se pudo crear el elemento en Bitrix"
             );
 
         }
 
 
-        return response.data.result;
+        return id;
 
     }
     catch(error){
