@@ -168,6 +168,30 @@ export default function UploadCSV({ base }) {
 
             filas = hoja ? hoja.data : [];
 
+
+
+            // La base CCB propia no trae columna "asesor": el asesor
+            // viene en la hoja FILTRO como "Generado por | NOMBRE"
+            if(!asesorId){
+
+                for(const h of hojas){
+
+                    const fila = h.data.find(
+                        f=>limpiarTexto(f[0]).toLowerCase() === "generado por"
+                    );
+
+                    if(fila && limpiarTexto(fila[1])){
+
+                        setAsesorId(limpiarTexto(fila[1]));
+
+                        break;
+
+                    }
+
+                }
+
+            }
+
         }
         else if(/\.csv$/i.test(file.name)){
 
@@ -910,17 +934,24 @@ columnas={[
 
 
 
-<TablaDetalle
+{
 
-titulo="Columnas del archivo que no se reconocieron"
+resultado.columnas.noMapeadas.length > 0 &&
 
-filas={resultado.columnas.noMapeadas.map(columna=>({ columna }))}
 
-columnas={[
-    ["columna","Columna"]
-]}
+<details className="detalle-carga">
 
-/>
+<summary>
+Columnas del archivo que no se envían a Bitrix ({resultado.columnas.noMapeadas.length})
+</summary>
+
+<p>
+{resultado.columnas.noMapeadas.join(", ")}
+</p>
+
+</details>
+
+}
 
 
 </>

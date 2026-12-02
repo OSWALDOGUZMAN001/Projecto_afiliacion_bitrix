@@ -75,9 +75,14 @@ export function limpiar(valor){
 }
 
 
+// "900.313.728" -> "900313728"; "000009003137281" -> "9003137281"
+// (la base CCB propia trae el NIT con ceros a la izquierda)
+
 export function normalizarNit(valor){
 
-    return limpiar(valor).replace(/[\s.]/g, "");
+    const nit = limpiar(valor).replace(/[\s.]/g, "");
+
+    return /^\d+$/.test(nit) ? nit.replace(/^0+(?=\d)/, "") : nit;
 
 }
 
@@ -180,6 +185,12 @@ function convertirValor(valor, tipo){
 
 
 
+// Valores que las bases usan para "vacío"
+const SIN_DATO = new Set([ "sin dato", "sin datos", "n a", "na", "no aplica", "null" ]);
+
+
+
+
 // ==================================
 // MAPEAR UNA FILA
 // ==================================
@@ -203,7 +214,7 @@ export function mapearFila(fila, columnasMapeadas){
 
         const valor = limpiar(fila[columna]);
 
-        if(!valor){
+        if(!valor || SIN_DATO.has(normalizar(valor))){
             continue;
         }
 
