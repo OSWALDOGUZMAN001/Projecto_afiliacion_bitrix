@@ -873,6 +873,22 @@ columnas={[
 
 <TablaDetalle
 
+titulo="Asesores actualizados desde Bitrix"
+
+filas={resultado.asesoresBitrix}
+
+columnas={[
+    ["asesor","Asesor"],
+    ["bitrixResponsableId","ID usuario Bitrix"],
+    ["accion","Acción"]
+]}
+
+/>
+
+
+
+<TablaDetalle
+
 titulo="Advertencias (negociación creada con campos vacíos)"
 
 filas={resultado.advertencias}

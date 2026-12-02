@@ -46,6 +46,75 @@ export function urlNegociacion(id){
 
 
 
+// ==================================
+// USUARIOS DE BITRIX
+// ==================================
+
+// Usuarios activos del portal; se guardan 30 minutos para no
+// consultarlos en cada fila. Requiere el permiso "user" en el webhook.
+
+const DURACION_CACHE_USUARIOS = 30 * 60 * 1000;
+
+let cacheUsuarios = null;
+
+
+export async function obtenerUsuariosBitrix(){
+
+    if(cacheUsuarios && Date.now() - cacheUsuarios.fecha < DURACION_CACHE_USUARIOS){
+        return cacheUsuarios.usuarios;
+    }
+
+
+    const usuarios = [];
+
+    let start = 0;
+
+
+    try{
+
+        // Maximo 100 paginas de 50 usuarios
+        for(let pagina = 0; pagina < 100 && start !== undefined; pagina++){
+
+            const response = await axios.post(
+
+                urlBitrix("user.get.json"),
+
+                {
+                    FILTER:{ ACTIVE:true },
+                    start
+                }
+
+            );
+
+            usuarios.push(...(response.data.result || []));
+
+            start = response.data.next;
+
+        }
+
+    }
+    catch(error){
+
+        const codigo = error.response?.data?.error;
+
+        throw new Error(
+            codigo === "insufficient_scope"
+                ? 'El webhook de Bitrix no tiene permiso de "Usuarios (user)"'
+                : error.response?.data?.error_description || error.message
+        );
+
+    }
+
+
+    cacheUsuarios = { usuarios, fecha:Date.now() };
+
+    return usuarios;
+
+}
+
+
+
+
 // Opciones de los campos tipo lista: { codigo: [{ ID, VALUE }] }
 
 export async function obtenerOpcionesListas(codigos){

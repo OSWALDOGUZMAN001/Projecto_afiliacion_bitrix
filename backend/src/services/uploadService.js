@@ -3,6 +3,7 @@ import prisma from "../utils/prisma.js";
 import {
     crearNegociacionBitrix,
     obtenerOpcionesListas,
+    obtenerUsuariosBitrix,
     urlNegociacion
 } from "./bitrixService.js";
 
@@ -70,10 +71,33 @@ function numeroEntero(valor){
 
 
 
+// "Paola Garcia" coincide con "Paola Marcela Garcia Lopez":
+// el primer nombre es igual y las demás palabras del nombre
+// más corto están todas en el más largo.
+
+function coincideNombre(nombreA, nombreB){
+
+    const [primeroA, ...restoA] = normalizar(nombreA).split(" ");
+
+    const [primeroB, ...restoB] = normalizar(nombreB).split(" ");
+
+    if(!primeroA || primeroA !== primeroB){
+        return false;
+    }
+
+    const [corto, largo] = restoA.length <= restoB.length
+        ? [restoA, restoB]
+        : [restoB, restoA];
+
+    return corto.length > 0 && corto.every(palabra=>largo.includes(palabra));
+
+}
+
+
+
+
 // El asesor puede venir como ID ("3") o como nombre.
-// En la tabla se guarda primer nombre y primer apellido ("Paola Garcia"),
-// en el archivo puede venir completo ("Paola Marcela Garcia Lopez"):
-// coincide si el primer nombre es igual y el apellido está entre las demás palabras.
+// En la tabla se guarda primer nombre y primer apellido ("Paola Garcia").
 // Devuelve { asesor } o { error }.
 
 function buscarAsesor(valor, asesores){
@@ -92,17 +116,7 @@ function buscarAsesor(valor, asesores){
     }
 
 
-    const [primerNombre, ...resto] = normalizar(texto).split(" ");
-
-    const candidatos = asesores.filter(a=>{
-
-        const [nombre, ...apellidos] = normalizar(a.nombre).split(" ");
-
-        return nombre === primerNombre &&
-            apellidos.length > 0 &&
-            apellidos.every(apellido=>resto.includes(apellido));
-
-    });
+    const candidatos = asesores.filter(a=>coincideNombre(texto, a.nombre));
 
 
     if(candidatos.length > 1){
@@ -115,6 +129,60 @@ function buscarAsesor(valor, asesores){
 
 
     return { asesor:candidatos[0] };
+
+}
+
+
+
+
+// Busca un usuario activo de Bitrix por nombre. Devuelve { usuario } o { error }.
+
+async function buscarUsuarioBitrix(nombre){
+
+    let usuarios;
+
+    try{
+        usuarios = await obtenerUsuariosBitrix();
+    }
+    catch(error){
+        return { error:error.message };
+    }
+
+
+    const candidatos = usuarios.filter(
+        u=>coincideNombre(nombre, `${u.NAME || ""} ${u.LAST_NAME || ""}`)
+    );
+
+
+    if(candidatos.length === 0){
+        return { error:`No hay un usuario activo en Bitrix llamado "${nombre}"` };
+    }
+
+    if(candidatos.length > 1){
+
+        return {
+            error:`"${nombre}" coincide con varios usuarios de Bitrix: ${candidatos.map(u=>`${u.NAME} ${u.LAST_NAME} (${u.ID})`).join(", ")}`
+        };
+
+    }
+
+
+    return { usuario:candidatos[0] };
+
+}
+
+
+
+
+// "Paola Marcela" + "García López" -> "Paola García"
+
+function nombreCorto(usuario){
+
+    const nombre = limpiar(usuario.NAME).split(/\s+/)[0];
+
+    const apellido = limpiar(usuario.LAST_NAME).split(/\s+/)[0];
+
+    return `${nombre} ${apellido}`.trim();
 
 }
 
@@ -158,6 +226,13 @@ export async function procesarEmpresas(
     const asesores = await prisma.asesor.findMany({
         where:{ activo:true }
     });
+
+
+    // Asesores creados o completados con datos de Bitrix en esta carga
+    const asesoresBitrix = [];
+
+    // Asesores sin responsable en Bitrix ya avisados (una advertencia por asesor)
+    const avisadosSinResponsable = new Set();
 
 
     const opcionesListas = await obtenerOpcionesListas(CODIGOS_LISTA);
@@ -261,7 +336,45 @@ export async function procesarEmpresas(
 
             const valorAsesor = datos.asesor ?? limpiar(asesorPorDefecto);
 
-            const { asesor, error:errorAsesor } = buscarAsesor(valorAsesor, asesores);
+            let { asesor, error:errorAsesor } = buscarAsesor(valorAsesor, asesores);
+
+
+            // No está en la tabla: se busca en Bitrix y se crea el asesor
+
+            if(!asesor && !errorAsesor && valorAsesor && !/^\d+$/.test(valorAsesor)){
+
+                const { usuario, error } = await buscarUsuarioBitrix(valorAsesor);
+
+
+                if(usuario){
+
+                    const { _max } = await prisma.asesor.aggregate({ _max:{ id:true } });
+
+                    asesor = await prisma.asesor.create({
+                        data:{
+                            id:(_max.id || 0) + 1,
+                            nombre:nombreCorto(usuario),
+                            bitrixResponsableId:Number(usuario.ID)
+                        }
+                    });
+
+                    asesores.push(asesor);
+
+                    asesoresBitrix.push({
+                        asesor:asesor.nombre,
+                        bitrixResponsableId:asesor.bitrixResponsableId,
+                        accion:"Creado desde Bitrix"
+                    });
+
+                }
+                else{
+
+                    errorAsesor =
+                        `El asesor "${valorAsesor}" no está registrado. ${error}`;
+
+                }
+
+            }
 
 
             if(!asesor){
@@ -274,6 +387,49 @@ export async function procesarEmpresas(
                 });
 
                 continue;
+
+            }
+
+
+
+
+            // Asesor sin ID de Bitrix: se busca por nombre y se guarda el ID
+
+            if(!asesor.bitrixResponsableId && !avisadosSinResponsable.has(asesor.id)){
+
+                const { usuario, error } = await buscarUsuarioBitrix(asesor.nombre);
+
+
+                if(usuario){
+
+                    const actualizado = await prisma.asesor.update({
+                        where:{ id:asesor.id },
+                        data:{ bitrixResponsableId:Number(usuario.ID) }
+                    });
+
+                    asesores[asesores.indexOf(asesor)] = actualizado;
+
+                    asesor = actualizado;
+
+                    asesoresBitrix.push({
+                        asesor:asesor.nombre,
+                        bitrixResponsableId:asesor.bitrixResponsableId,
+                        accion:"ID de Bitrix asignado"
+                    });
+
+                }
+                else{
+
+                    avisadosSinResponsable.add(asesor.id);
+
+                    advertencias.push({
+                        ...registro,
+                        campo:"Responsable",
+                        valor:asesor.nombre,
+                        motivo:`${error}. Sus negociaciones quedan a nombre del dueño del webhook`
+                    });
+
+                }
 
             }
 
@@ -434,6 +590,8 @@ export async function procesarEmpresas(
         errores,
 
         advertencias,
+
+        asesoresBitrix,
 
         columnas:{
 
