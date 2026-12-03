@@ -164,7 +164,7 @@ En el PC con Windows (PowerShell, con Docker encendido):
 ```powershell
 docker exec afiliaciones-db pg_dump -U admin -d afiliaciones --data-only --no-owner --exclude-table=_prisma_migrations -f /tmp/datos.sql
 docker cp afiliaciones-db:/tmp/datos.sql .
-scp datos.sql USUARIO@IP_DEL_SERVIDOR:/tmp/
+scp -P 9045 datos.sql USUARIO@192.160.1.77:/tmp/     # SSH del servidor en el puerto 9045
 ```
 
 En el servidor (tablas ya creadas en el paso 6; si ya corrió el seed, primero
