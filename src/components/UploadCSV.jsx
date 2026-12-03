@@ -3,7 +3,9 @@ import { useState } from "react";
 import Papa from "papaparse";
 
 
-const API_URL = "http://localhost:3000/api/companies";
+import { API_BASE } from "../lib/api.js";
+
+const API_URL = `${API_BASE}/api/companies`;
 
 
 // base: "CCB-PROPIOS" o "CCB-MAILING"

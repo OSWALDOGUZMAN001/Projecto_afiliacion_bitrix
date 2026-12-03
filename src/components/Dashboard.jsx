@@ -3,7 +3,9 @@ import { useEffect, useState } from "react";
 import StatsCard from "./StatsCard";
 
 
-const API_URL = "http://localhost:3000/api/companies/resumen";
+import { API_BASE } from "../lib/api.js";
+
+const API_URL = `${API_BASE}/api/companies/resumen`;
 
 
 // base: "CCB-PROPIOS" o "CCB-MAILING"

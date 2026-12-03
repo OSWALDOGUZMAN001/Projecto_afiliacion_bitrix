@@ -52,16 +52,29 @@ return {
 
 
 
+// Local: 0.0.0.0:3000. En el servidor HOST=127.0.0.1 (solo Apache lo ve)
+const PORT = Number(process.env.PORT) || 3000;
+
+const HOST = process.env.HOST || "0.0.0.0";
+
+
 app.listen({
 
-port:3000,
-host:"0.0.0.0"
+port:PORT,
+host:HOST
 
 })
 .then(()=>{
 
 console.log(
-"Servidor backend activo puerto 3000"
+`Servidor backend activo ${HOST}:${PORT}`
 );
+
+})
+.catch(error=>{
+
+console.error(error.message);
+
+process.exit(1);
 
 });
