@@ -1,11 +1,17 @@
+import "dotenv/config";
+
 import Fastify from "fastify";
 import cors from "@fastify/cors";
 
 import companiesRoutes from "../routes/companies.js";
+import asesoresRoutes from "../routes/asesores.js";
 
 
 const app = Fastify({
-    logger:true
+    logger:true,
+
+    // CSV grandes llegan como JSON
+    bodyLimit:20 * 1024 * 1024
 });
 
 
@@ -26,6 +32,14 @@ app.register(
 );
 
 
+app.register(
+    asesoresRoutes,
+    {
+        prefix:"/api/asesores"
+    }
+);
+
+
 
 app.get("/",async()=>{
 
@@ -38,16 +52,29 @@ return {
 
 
 
+// Local: 0.0.0.0:3000. En el servidor HOST=127.0.0.1 (solo Apache lo ve)
+const PORT = Number(process.env.PORT) || 3000;
+
+const HOST = process.env.HOST || "0.0.0.0";
+
+
 app.listen({
 
-port:3000,
-host:"0.0.0.0"
+port:PORT,
+host:HOST
 
 })
 .then(()=>{
 
 console.log(
-"Servidor backend activo puerto 3000"
+`Servidor backend activo ${HOST}:${PORT}`
 );
+
+})
+.catch(error=>{
+
+console.error(error.message);
+
+process.exit(1);
 
 });

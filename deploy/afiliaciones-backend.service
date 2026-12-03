@@ -1,0 +1,21 @@
+# Servicio del backend (arranca solo con el servidor y se reinicia si falla)
+# Copiar a /etc/systemd/system/afiliaciones-backend.service
+
+[Unit]
+Description=Afiliaciones Bitrix - backend
+After=network.target postgresql.service
+
+[Service]
+Type=simple
+User=afiliaciones
+WorkingDirectory=/opt/afiliaciones-bitrix/backend
+Environment=NODE_ENV=production
+# Lee backend/.env (DATABASE_URL, BITRIX_WEBHOOK, HOST, PORT)
+# Node 22 propio del proyecto (/opt/node22). Si se usa el Node del sistema:
+# ExecStart=/usr/bin/node src/server.js
+ExecStart=/opt/node22/bin/node src/server.js
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

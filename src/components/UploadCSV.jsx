@@ -1,12 +1,22 @@
 import { useState } from "react";
 
+import Papa from "papaparse";
 
-export default function UploadCSV() {
+
+import { API_BASE } from "../lib/api.js";
+
+const API_URL = `${API_BASE}/api/companies`;
+
+
+// base: "CCB-PROPIOS" o "CCB-MAILING"
+export default function UploadCSV({ base }) {
 
 
     const [archivo, setArchivo] = useState(null);
 
     const [empresas, setEmpresas] = useState([]);
+
+    const [asesorId, setAsesorId] = useState("");
 
     const [resultado, setResultado] = useState(null);
 
@@ -23,7 +33,7 @@ export default function UploadCSV() {
         if(!valor)
             return "";
 
-        return valor
+        return String(valor)
             .replace(/�/g,"")
             .trim();
 
@@ -34,147 +44,217 @@ export default function UploadCSV() {
 
 
     // ==================================
-    // LEER CSV
+    // FECHA EXCEL -> dd/mm/aaaa
     // ==================================
 
-    function leerCSV(file){
+    function textoCelda(valor){
 
+        if(valor instanceof Date){
 
-        const reader = new FileReader();
-
-
-
-        reader.onload = (e)=>{
-
-
-            let texto = e.target.result;
-
-
-
-            texto = texto.replace(/^\uFEFF/, "");
-
-
-
-            const lineas = texto
-
-                .split(/\r?\n/)
-
-                .filter(
-                    linea=>linea.trim()
-                );
-
-
-
-
-            if(lineas.length === 0)
-                return;
-
-
-
-
-            // Detectar separador
-
-            const separador = 
-                lineas[0].includes(";")
-                ?
-                ";"
-                :
-                ",";
-
-
-
-
-
-            console.log(
-                "SEPARADOR DETECTADO:",
-                separador
+            return valor.toLocaleDateString(
+                "es-CO",
+                { timeZone:"UTC" }
             );
 
+        }
 
+        return limpiarTexto(valor);
 
-
-            const headers = lineas[0]
-
-                .split(separador)
-
-                .map(
-                    h=>limpiarTexto(h)
-                );
-
-
-
-
-            console.log(
-                "COLUMNAS CSV:",
-                headers
-            );
+    }
 
 
 
 
 
-            const datos = lineas
-
-            .slice(1)
-
-            .map(linea=>{
 
 
-                const valores = linea
+    // ==================================
+    // FILAS -> OBJETOS
+    // El encabezado es la fila que tiene la columna "Identificación",
+    // sin importar en qué posición esté
+    // ==================================
 
-                    .split(separador)
+    function esEncabezadoNit(texto){
 
-                    .map(
-                        v=>limpiarTexto(v)
-                    );
+        const normalizado = String(texto ?? "")
+            .normalize("NFD")
+            .replace(/[\u0300-\u036f]/g, "")
+            .toLowerCase()
+            .trim();
+
+        return normalizado === "identificacion" || normalizado === "nit";
+
+    }
 
 
+    function filasAObjetos(filas){
+
+
+        const indiceEncabezado = filas
+            .slice(0, 20)
+            .findIndex(fila=>fila.some(esEncabezadoNit));
+
+
+        if(indiceEncabezado === -1)
+            return null;
+
+
+        const headers = filas[indiceEncabezado]
+            .map(h=>textoCelda(h).replace(/^\uFEFF/, ""));
+
+
+        return filas
+
+            .slice(indiceEncabezado + 1)
+
+            .map(fila=>{
 
                 let objeto = {};
 
+                headers.forEach((header,index)=>{
 
+                    if(header)
+                        objeto[header] = textoCelda(fila[index]);
 
-                headers.forEach(
-                    (header,index)=>{
-
-
-                        objeto[header] =
-                            valores[index] || "";
-
-                    }
-
-                );
-
-
+                });
 
                 return objeto;
 
+            })
 
-            });
+            .filter(objeto=>Object.values(objeto).some(Boolean));
+
+    }
 
 
 
 
 
-            console.log(
-                "DATOS LEIDOS:",
-                datos
+
+
+    // ==================================
+    // LEER ARCHIVO (Excel o CSV)
+    // ==================================
+
+    async function leerArchivo(file){
+
+
+        let filas;
+
+
+        if(/\.xlsx$/i.test(file.name)){
+
+
+            // Se carga solo en el navegador y solo al leer un Excel
+            const { default:readExcelFile } = await import("read-excel-file/browser");
+
+
+            // Numeros como texto: el NIT no pierde ceros ni precision
+            const hojas = await readExcelFile(
+                file,
+                { parseNumber:(valor)=>valor }
             );
 
 
-
-            setEmpresas(datos);
-
-
-        };
-
+            // Primera hoja que tenga la columna "Identificación"
+            const hoja = hojas.find(
+                h=>h.data.slice(0, 20).some(fila=>fila.some(esEncabezadoNit))
+            );
 
 
+            console.log(
+                "HOJA LEIDA:",
+                hoja?.sheet
+            );
 
-        reader.readAsText(
-            file,
-            "UTF-8"
+
+            filas = hoja ? hoja.data : [];
+
+
+
+            // La base CCB propia no trae columna "asesor": el asesor
+            // viene en la hoja FILTRO como "Generado por | NOMBRE"
+            if(!asesorId){
+
+                for(const h of hojas){
+
+                    const fila = h.data.find(
+                        f=>limpiarTexto(f[0]).toLowerCase() === "generado por"
+                    );
+
+                    if(fila && limpiarTexto(fila[1])){
+
+                        setAsesorId(limpiarTexto(fila[1]));
+
+                        break;
+
+                    }
+
+                }
+
+            }
+
+        }
+        else if(/\.csv$/i.test(file.name)){
+
+
+            // Excel en español guarda los CSV en ANSI (Windows-1252):
+            // si no es UTF-8 valido se lee como ANSI para no perder las tildes
+            const bytes = await file.arrayBuffer();
+
+            let texto;
+
+            try{
+                texto = new TextDecoder("utf-8", { fatal:true }).decode(bytes);
+            }
+            catch{
+                texto = new TextDecoder("windows-1252").decode(bytes);
+            }
+
+
+            // Papaparse detecta ";" o "," y respeta comillas
+            filas = Papa.parse(texto,{
+                skipEmptyLines:"greedy"
+            }).data;
+
+        }
+        else{
+
+            alert(
+                "Formato no soportado. Guarde el archivo como Excel (.xlsx) o CSV"
+            );
+
+            setEmpresas([]);
+
+            return;
+
+        }
+
+
+
+        const datos = filasAObjetos(filas);
+
+
+        if(!datos){
+
+            alert(
+                'No se encontró la columna "Identificación" en el archivo'
+            );
+
+            setEmpresas([]);
+
+            return;
+
+        }
+
+
+        console.log(
+            "DATOS LEIDOS:",
+            datos
         );
+
+
+        setEmpresas(datos);
 
 
     }
@@ -204,7 +284,9 @@ export default function UploadCSV() {
 
         setArchivo(file);
 
-        leerCSV(file);
+        setEmpresas([]);
+
+        leerArchivo(file);
 
         setResultado(null);
 
@@ -232,7 +314,7 @@ export default function UploadCSV() {
         ){
 
             alert(
-                "Debe seleccionar un archivo CSV"
+                "Debe seleccionar un archivo Excel o CSV"
             );
 
             return;
@@ -255,7 +337,7 @@ export default function UploadCSV() {
 
             await fetch(
 
-                "http://localhost:3000/api/companies",
+                API_URL,
 
                 {
 
@@ -276,6 +358,14 @@ export default function UploadCSV() {
 
                         nombreArchivo:
                         archivo.name,
+
+
+                        base,
+
+
+                        // Se usa solo si el archivo no trae columna "asesor"
+                        asesorId:
+                        asesorId || null,
 
 
                         empresas
@@ -306,6 +396,16 @@ export default function UploadCSV() {
 
 
             setResultado(data);
+
+
+            // Avisar al Dashboard para actualizar las tarjetas
+            if(data.success){
+
+                window.dispatchEvent(
+                    new CustomEvent("carga-finalizada", { detail:{ base } })
+                );
+
+            }
 
 
 
@@ -360,13 +460,13 @@ export default function UploadCSV() {
 
 
 <h2>
-Carga de afiliaciones
+Carga {base}
 </h2>
 
 
 
 <p>
-Importa un archivo CSV para validar empresas y procesarlas en Bitrix24.
+Importa un archivo Excel (.xlsx) o CSV para crear los registros en Bitrix24 (FIDELIZACIÓN · AFILIACIONES). El NIT se valida contra las dos bases.
 </p>
 
 
@@ -381,7 +481,7 @@ Importa un archivo CSV para validar empresas y procesarlas en Bitrix24.
 
 type="file"
 
-accept=".csv"
+accept=".xlsx,.csv"
 
 onChange={seleccionarArchivo}
 
@@ -394,7 +494,7 @@ onChange={seleccionarArchivo}
 ⬆️
 
 <h3>
-Arrastra tu archivo CSV aquí
+Arrastra tu archivo Excel o CSV aquí
 </h3>
 
 
@@ -428,6 +528,7 @@ archivo &&
 {archivo.name}
 </b>
 
+({empresas.length} registros)
 
 </div>
 
@@ -557,6 +658,26 @@ Object.values(empresa)
 
 
 
+<label className="asesor-field">
+
+Asesor por defecto, nombre o ID (solo si el archivo no trae columna "asesor")
+
+<input
+
+type="text"
+
+value={asesorId}
+
+onChange={e=>setAsesorId(e.target.value)}
+
+placeholder="Ej: Daniel Angel"
+
+/>
+
+</label>
+
+
+
 
 
 <button
@@ -612,7 +733,7 @@ resultado &&
 
 
 <h3>
-Resultado servidor
+Resultado de la importación
 </h3>
 
 
@@ -623,25 +744,7 @@ resultado.success
 
 ?
 
-<pre>
-
-{
-
-JSON.stringify(
-
-resultado.resultado,
-
-null,
-
-2
-
-)
-
-}
-
-
-</pre>
-
+<ResumenCarga resultado={resultado.resultado} />
 
 :
 
@@ -669,5 +772,262 @@ null,
 
 );
 
+
+}
+
+
+
+
+
+
+
+
+
+// ==================================
+// RESUMEN DE LA CARGA
+// ==================================
+
+function ResumenCarga({ resultado }){
+
+
+    const { resumen } = resultado;
+
+
+    return (
+
+<>
+
+
+<div className="result-grid">
+
+
+<div className="result-item">
+<span>Creados</span>
+<strong>{resumen.creados}</strong>
+</div>
+
+
+<div className="result-item">
+<span>Omitidos (Identificación en trámite)</span>
+<strong>{resumen.omitidos}</strong>
+</div>
+
+
+<div className="result-item">
+<span>Duplicados</span>
+<strong>{resumen.duplicados}</strong>
+</div>
+
+
+<div className="result-item">
+<span>Errores</span>
+<strong>{resumen.errores}</strong>
+</div>
+
+
+</div>
+
+
+
+
+<TablaDetalle
+
+titulo="Duplicados (ya cargados en esta u otra base)"
+
+filas={resultado.duplicados}
+
+columnas={[
+    ["fila","Fila"],
+    ["nit","NIT"],
+    ["razonSocial","Razón social"],
+    ["asesor","Asesor"],
+    ["base","Base"],
+    ["mensaje","Mensaje"]
+]}
+
+/>
+
+
+
+<TablaDetalle
+
+titulo="Omitidos"
+
+filas={resultado.omitidos}
+
+columnas={[
+    ["fila","Fila"],
+    ["nit","NIT"],
+    ["razonSocial","Razón social"],
+    ["motivo","Motivo"]
+]}
+
+/>
+
+
+
+<TablaDetalle
+
+titulo="Errores"
+
+filas={resultado.errores}
+
+columnas={[
+    ["fila","Fila"],
+    ["nit","NIT"],
+    ["razonSocial","Razón social"],
+    ["motivo","Motivo"]
+]}
+
+/>
+
+
+
+<TablaDetalle
+
+titulo="Creados en Bitrix"
+
+filas={resultado.creados}
+
+columnas={[
+    ["fila","Fila"],
+    ["nit","NIT"],
+    ["razonSocial","Razón social"],
+    ["asesor","Asesor"],
+    ["bitrixId","ID Bitrix"],
+    ["empresa","Empresa"],
+    ["contacto","Contacto"],
+    ["enlace","Ver en Bitrix"]
+]}
+
+/>
+
+
+
+<TablaDetalle
+
+titulo="Asesores actualizados desde Bitrix"
+
+filas={resultado.asesoresBitrix}
+
+columnas={[
+    ["asesor","Asesor"],
+    ["bitrixResponsableId","ID usuario Bitrix"],
+    ["accion","Acción"]
+]}
+
+/>
+
+
+
+<TablaDetalle
+
+titulo="Advertencias (registro creado con campos vacíos)"
+
+filas={resultado.advertencias}
+
+columnas={[
+    ["fila","Fila"],
+    ["nit","NIT"],
+    ["campo","Campo Bitrix"],
+    ["valor","Valor del archivo"],
+    ["motivo","Motivo"]
+]}
+
+/>
+
+
+
+{
+
+resultado.columnas.noMapeadas.length > 0 &&
+
+
+<details className="detalle-carga">
+
+<summary>
+Columnas del archivo que no se envían a Bitrix ({resultado.columnas.noMapeadas.length})
+</summary>
+
+<p>
+{resultado.columnas.noMapeadas.join(", ")}
+</p>
+
+</details>
+
+}
+
+
+</>
+
+    );
+
+}
+
+
+
+
+function TablaDetalle({ titulo, filas, columnas }){
+
+
+    if(!filas || filas.length === 0)
+        return null;
+
+
+    return (
+
+<div className="detalle-carga">
+
+
+<h4>
+{titulo} ({filas.length})
+</h4>
+
+
+<div className="table-container">
+
+<table>
+
+<thead>
+<tr>
+{
+columnas.map(([clave,nombre])=>(
+<th key={clave}>{nombre}</th>
+))
+}
+</tr>
+</thead>
+
+
+<tbody>
+{
+filas.map((fila,index)=>(
+<tr key={index}>
+{
+columnas.map(([clave])=>(
+<td key={clave}>
+{
+clave === "enlace" && fila[clave]
+?
+<a href={fila[clave]} target="_blank" rel="noreferrer">Abrir</a>
+:
+fila[clave]
+}
+</td>
+))
+}
+</tr>
+))
+}
+</tbody>
+
+</table>
+
+</div>
+
+
+</div>
+
+    );
 
 }
