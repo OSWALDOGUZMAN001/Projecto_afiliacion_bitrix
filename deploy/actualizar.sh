@@ -8,7 +8,13 @@ set -euo pipefail
 APP=/opt/afiliaciones-bitrix
 RAMA="${1:-master}"
 
-como_app(){ sudo -u afiliaciones -H "$@"; }
+# Subcarpeta donde Apache publica la página (ver afiliaciones-apache.conf)
+BASE_PATH="${BASE_PATH:-/Afiliaciones}"
+
+# Node 22 propio de este proyecto si existe (no toca el Node de otros proyectos)
+NODE_DIR=/opt/node22/bin
+
+como_app(){ sudo -u afiliaciones -H env "PATH=$NODE_DIR:$PATH" "BASE_PATH=$BASE_PATH" "$@"; }
 
 cd "$APP"
 
@@ -17,7 +23,9 @@ como_app git fetch origin "$RAMA"
 como_app git checkout "$RAMA"
 como_app git pull --ff-only origin "$RAMA"
 
-echo "== Página (frontend)"
+echo "== Página (frontend) en $BASE_PATH"
+node_ok=$(como_app node -e 'const [a,b]=process.versions.node.split(".").map(Number);console.log(a>22||(a===22&&b>=12)?"si":"no")')
+[ "$node_ok" = si ] || { echo "Se necesita Node 22.12 o superior (ver DESPLIEGUE.md, paso 1)"; exit 1; }
 como_app npm ci
 como_app npm run build
 

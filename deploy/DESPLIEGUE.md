@@ -1,48 +1,69 @@
-# Despliegue en el servidor (Ubuntu Server 24.04 + Apache)
+# Despliegue en el servidor (Ubuntu Server 24.04 + Apache compartido)
 
-Servidor: `192.160.1.77`
+El servidor ya tiene otros proyectos (por ejemplo `integra.comfacundi.com.co/Contratos/`).
+Esta instalación **no los toca**:
 
-Cómo queda montado:
+| Qué | Cómo se evita afectar lo existente |
+|---|---|
+| Apache | No se crea un sitio nuevo ni se desactiva ninguno. Se agregan 2 rutas (`/Afiliaciones` y `/Afiliaciones/api`) dentro del sitio que ya existe. |
+| Node.js | Se instala aparte en `/opt/node22`. El Node del sistema (si otros proyectos lo usan) no cambia. |
+| PostgreSQL | Si ya está instalado, solo se crea una base y un usuario nuevos. No se reinstala. |
+| Puerto | El backend usa `127.0.0.1:3000` (solo visible dentro del servidor). Si 3000 está ocupado, se usa otro. |
+| Paquetes | No se ejecuta `apt upgrade`. |
 
 ```
-Navegador ──► Apache :80 ──┬─ /      ► /opt/afiliaciones-bitrix/dist   (página)
-                           └─ /api   ► Node 127.0.0.1:3000             (backend)
-                                          └─► PostgreSQL 16 (local)
-                                          └─► Bitrix24 (webhook)
+https://integra.comfacundi.com.co/Afiliaciones/       ► /opt/afiliaciones-bitrix/dist
+https://integra.comfacundi.com.co/Afiliaciones/api    ► Node 127.0.0.1:3000 ► PostgreSQL / Bitrix24
 ```
 
 El equipo local sigue funcionando igual (`npm run dev` + backend en `localhost:3000`).
-Nada de esto cambia el local.
-
-Todos los comandos se ejecutan en el servidor con un usuario que tenga `sudo`.
 
 ---
+
+## 0. Revisar el servidor antes de instalar (no cambia nada)
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/OSWALDOGUZMAN001/projecto_afiliacion_bitrix/master/deploy/verificar.sh -o /tmp/verificar.sh
+sudo bash /tmp/verificar.sh
+```
+
+Fíjese en:
+
+- **Puertos en uso**: si aparece `:3000`, elija otro libre (ej. `3010`) para `PORT` (paso 4) y para
+  `afiliaciones-apache.conf`.
+- **PostgreSQL**: si dice "no instalado", se instala en el paso 1. Si ya está, se usa el mismo.
+  Si aparece `:5432` ocupado por Docker u otro programa, avise antes de seguir.
+- **Apache: sitios**: busque el archivo del sitio `integra.comfacundi.com.co`
+  (ej. `/etc/apache2/sites-enabled/integra-le-ssl.conf:1`). Ahí se agrega el Include (paso 7).
+- **Rutas /Afiliaciones ya usadas**: debe decir "ninguna".
 
 ## 1. Paquetes
 
 ```bash
 sudo apt update
-sudo apt install -y git curl postgresql apache2
+sudo apt install -y git curl xz-utils
 
-# Node.js 22 (Astro 7 necesita 22.12 o superior)
-curl -fsSL https://deb.nodesource.com/setup_22.x | sudo -E bash -
-sudo apt install -y nodejs
-node -v
+# Solo si el paso 0 dijo que PostgreSQL no está instalado:
+sudo apt install -y postgresql
 
-# Módulos de Apache para reenviar /api al backend
-sudo a2enmod proxy proxy_http
+# Node 22 solo para este proyecto, en /opt/node22 (no reemplaza el Node del sistema)
+curl -fsSL https://nodejs.org/dist/v22.12.0/node-v22.12.0-linux-x64.tar.xz -o /tmp/node22.tar.xz
+sudo mkdir -p /opt/node22
+sudo tar -xJf /tmp/node22.tar.xz -C /opt/node22 --strip-components=1
+/opt/node22/bin/node -v          # v22.12.0
+
+# Módulos de Apache para reenviar /api (si ya estaban activos no pasa nada)
+sudo a2enmod proxy proxy_http alias
 ```
 
 ## 2. Base de datos
 
-Cambie `CLAVE_SEGURA` por una contraseña propia (no use `admin123`).
+Cambie `CLAVE_SEGURA` por una contraseña propia (sin `@ : / # ?`).
 
 ```bash
 sudo -u postgres psql -c "CREATE USER afiliaciones WITH PASSWORD 'CLAVE_SEGURA';"
 sudo -u postgres psql -c "CREATE DATABASE afiliaciones OWNER afiliaciones;"
 ```
-
-PostgreSQL queda escuchando solo dentro del servidor (no se abre el puerto 5432).
 
 ## 3. Usuario y código
 
@@ -62,17 +83,12 @@ Aquí va el webhook de Bitrix. Este archivo **no** se sube a GitHub.
 sudo -u afiliaciones nano /opt/afiliaciones-bitrix/backend/.env
 ```
 
-Contenido:
-
 ```
 DATABASE_URL="postgresql://afiliaciones:CLAVE_SEGURA@localhost:5432/afiliaciones"
 BITRIX_WEBHOOK="https://comfacundi.bitrix24.es/rest/USUARIO/TOKEN/"
 HOST="127.0.0.1"
 PORT=3000
 ```
-
-Si la contraseña tiene caracteres como `@ : / # ?`, use una sin ellos o cámbielos en la URL
-(`@` → `%40`).
 
 ```bash
 sudo chmod 600 /opt/afiliaciones-bitrix/backend/.env
@@ -90,41 +106,44 @@ sudo systemctl enable afiliaciones-backend
 
 ```bash
 sudo bash /opt/afiliaciones-bitrix/deploy/actualizar.sh
+cd /opt/afiliaciones-bitrix/backend && sudo -u afiliaciones -H env PATH=/opt/node22/bin:$PATH npm run seed
 ```
 
-Esto descarga el código, instala dependencias, genera la página, crea las tablas
-(`prisma migrate deploy`) y arranca el backend.
+El seed carga los asesores (solo la primera vez; si va a pasar los datos del local, vea el punto 9).
 
-Cargue los asesores (solo la primera vez; si va a pasar los datos del local, vea el punto 9):
+## 7. Agregar las rutas al sitio de Apache existente
 
-```bash
-cd /opt/afiliaciones-bitrix/backend && sudo -u afiliaciones -H npm run seed
-```
+1. Copia de seguridad del archivo del sitio (el que vio en el paso 0):
 
-## 7. Sitio en Apache
+   ```bash
+   sudo cp /etc/apache2/sites-available/ARCHIVO.conf /root/ARCHIVO.conf.respaldo
+   ```
 
-```bash
-sudo cp /opt/afiliaciones-bitrix/deploy/afiliaciones.conf /etc/apache2/sites-available/
-sudo a2ensite afiliaciones
-sudo a2dissite 000-default      # solo si el servidor no tiene otros sitios en el puerto 80
-sudo apache2ctl configtest
-sudo systemctl reload apache2
-```
+2. Ábralo y, **dentro** de `<VirtualHost ...>` (en el de `:443` y, si existe, también en el de `:80`),
+   agregue esta línea. Si el bloque ya tiene un `ProxyPass /`, póngala **antes**:
 
-Si el servidor ya tiene otro sitio en el puerto 80, use otro puerto: en `afiliaciones.conf`
-cambie `<VirtualHost *:80>` por `<VirtualHost *:8080>` y agregue `Listen 8080` en
-`/etc/apache2/ports.conf`.
+   ```apache
+   Include /opt/afiliaciones-bitrix/deploy/afiliaciones-apache.conf
+   ```
 
-Si el firewall está activo: `sudo ufw allow 'Apache'` (o `sudo ufw allow 8080/tcp`).
+3. Validar y recargar (recargar no corta las conexiones de los otros proyectos):
+
+   ```bash
+   sudo apache2ctl configtest      # debe decir: Syntax OK
+   sudo systemctl reload apache2
+   ```
+
+   Si `configtest` muestra un error, **no recargue**: quite la línea o restaure el respaldo.
 
 ## 8. Comprobar
 
 ```bash
-curl http://127.0.0.1:3000/                     # {"status":"API funcionando",...}
-curl http://192.160.1.77/api/companies/resumen?base=CCB-MAILING
+curl http://127.0.0.1:3000/                    # {"status":"API funcionando",...}
+curl "https://integra.comfacundi.com.co/Afiliaciones/api/companies/resumen?base=CCB-MAILING"
 ```
 
-En el navegador: `http://192.160.1.77/`
+En el navegador: `https://integra.comfacundi.com.co/Afiliaciones/`
+Y confirme que los otros proyectos (ej. `/Contratos/`) siguen abriendo.
 
 Registros del backend:
 
@@ -137,19 +156,19 @@ sudo journalctl -u afiliaciones-backend -f
 ## 9. (Opcional) Pasar al servidor lo que ya se cargó en el local
 
 El servidor y el local tienen **bases de datos distintas**: un NIT cargado desde el local
-no aparece como duplicado en el servidor. Cuando termine la aceptación, pase los datos
-del local al servidor y desde ahí trabaje solo en el servidor.
+no aparece como duplicado en el servidor. Al terminar la aceptación, pase los datos del
+local al servidor y desde ahí trabaje solo en el servidor.
 
 En el PC con Windows (PowerShell, con Docker encendido):
 
 ```powershell
 docker exec afiliaciones-db pg_dump -U admin -d afiliaciones --data-only --no-owner --exclude-table=_prisma_migrations -f /tmp/datos.sql
 docker cp afiliaciones-db:/tmp/datos.sql .
-scp datos.sql USUARIO@192.160.1.77:/tmp/
+scp datos.sql USUARIO@IP_DEL_SERVIDOR:/tmp/
 ```
 
-En el servidor (con las tablas ya creadas por el paso 6 y **sin** haber corrido el seed;
-si ya lo corrió, primero `sudo -u postgres psql -d afiliaciones -c 'TRUNCATE "Asesor","Empresa","Carga" CASCADE;'`):
+En el servidor (tablas ya creadas en el paso 6; si ya corrió el seed, primero
+`sudo -u postgres psql -d afiliaciones -c 'TRUNCATE "Asesor","Empresa","Carga" CASCADE;'`):
 
 ```bash
 sudo -u postgres psql -d afiliaciones -v ON_ERROR_STOP=1 -c 'SET session_replication_role = replica;' -f /tmp/datos.sql
@@ -161,6 +180,18 @@ rm /tmp/datos.sql
 ## Actualizar después de cambios
 
 ```bash
-sudo bash /opt/afiliaciones-bitrix/deploy/actualizar.sh            # rama master
-sudo bash /opt/afiliaciones-bitrix/deploy/actualizar.sh importacion-asesores   # otra rama
+sudo bash /opt/afiliaciones-bitrix/deploy/actualizar.sh                         # rama master
+sudo bash /opt/afiliaciones-bitrix/deploy/actualizar.sh importacion-asesores    # otra rama
+```
+
+## Quitarlo por completo (sin afectar lo demás)
+
+```bash
+# Quitar la línea Include del sitio de Apache, luego:
+sudo apache2ctl configtest && sudo systemctl reload apache2
+sudo systemctl disable --now afiliaciones-backend
+sudo rm /etc/systemd/system/afiliaciones-backend.service
+sudo -u postgres psql -c "DROP DATABASE afiliaciones;" -c "DROP USER afiliaciones;"
+sudo rm -rf /opt/afiliaciones-bitrix /opt/node22
+sudo userdel -r afiliaciones
 ```
