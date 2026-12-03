@@ -6,6 +6,8 @@ import {
     urlElemento
 } from "./bitrixService.js";
 
+import { vincularEmpresaYContacto } from "./relacionadosService.js";
+
 import {
     resolverColumnas,
     mapearFila,
@@ -463,15 +465,36 @@ export async function procesarEmpresas(
 
 
 
-            // 6. Crear negociacion en Bitrix
+            // 6. Empresa y contacto (representante legal) en Bitrix.
+            //    Si falla algo queda como advertencia y se sigue con el SPA.
 
-            const bitrixId = await crearElementoBitrix(
-                armarElemento(datos, camposBitrix, asesor, base)
-            );
+            const relacionados = await vincularEmpresaYContacto(datos, asesor);
+
+            for(const aviso of relacionados.advertencias){
+                advertencias.push({ ...registro, ...aviso });
+            }
 
 
 
-            // 7. Guardar localmente solo si Bitrix la creo
+            // 7. Crear elemento en el SPA, vinculado a la empresa y al contacto
+
+            const bitrixId = await crearElementoBitrix({
+
+                ...armarElemento(datos, camposBitrix, asesor, base),
+
+                ...(relacionados.companyId
+                    ? { companyId:relacionados.companyId }
+                    : {}),
+
+                ...(relacionados.contactId
+                    ? { contactIds:[ relacionados.contactId ] }
+                    : {})
+
+            });
+
+
+
+            // 8. Guardar localmente solo si Bitrix la creo
 
             await prisma.empresa.create({
 
@@ -524,7 +547,9 @@ export async function procesarEmpresas(
                 ...registro,
                 asesor:asesor.nombre,
                 bitrixId:String(bitrixId),
-                enlace:urlElemento(bitrixId)
+                enlace:urlElemento(bitrixId),
+                empresa:relacionados.empresa || "No creada",
+                contacto:relacionados.contacto || "No creado"
             });
 
 

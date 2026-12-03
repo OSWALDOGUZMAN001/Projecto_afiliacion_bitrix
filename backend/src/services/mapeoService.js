@@ -162,7 +162,7 @@ export function resolverColumnas(columnas){
 
 
 
-function convertirValor(valor, tipo){
+export function convertirValor(valor, tipo){
 
     if(tipo === "integer" || tipo === "double"){
 

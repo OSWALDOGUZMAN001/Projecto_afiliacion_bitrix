@@ -190,3 +190,75 @@ export async function crearElementoBitrix(fields){
     }
 
 }
+
+
+
+
+// ==================================
+// EMPRESAS Y CONTACTOS DEL CRM
+// ==================================
+
+// tipo: "company" | "contact"
+
+async function llamarBitrix(metodo, datos){
+
+    try{
+
+        const response = await axios.post(urlBitrix(`${metodo}.json`), datos);
+
+        if(response.data.error){
+            throw new Error(response.data.error_description || response.data.error);
+        }
+
+        return response.data;
+
+    }
+    catch(error){
+
+        throw new Error(
+            error.response?.data?.error_description ||
+            error.response?.data?.error ||
+            error.message
+        );
+
+    }
+
+}
+
+
+// Devuelve el ID del primer registro que cumple el filtro, o null
+
+export async function buscarEntidadBitrix(tipo, filtro){
+
+    const { result } = await llamarBitrix(`crm.${tipo}.list`, {
+        filter:filtro,
+        select:[ "ID" ],
+        order:{ ID:"ASC" }
+    });
+
+    return result?.[0]?.ID ? Number(result[0].ID) : null;
+
+}
+
+
+// fields en formato de crm.company.add / crm.contact.add
+// (TITLE, NAME, PHONE: [{ VALUE, VALUE_TYPE }], UF_CRM_...)
+
+export async function crearEntidadBitrix(tipo, fields){
+
+    console.log(`========== ${tipo.toUpperCase()} ENVIADO BITRIX ==========`);
+
+    console.log(JSON.stringify(fields, null, 2));
+
+    const { result } = await llamarBitrix(`crm.${tipo}.add`, {
+        fields,
+        params:{ REGISTER_SONET_EVENT:"N" }
+    });
+
+    if(!result){
+        throw new Error(`No se pudo crear el ${tipo === "company" ? "empresa" : "contacto"} en Bitrix`);
+    }
+
+    return Number(result);
+
+}

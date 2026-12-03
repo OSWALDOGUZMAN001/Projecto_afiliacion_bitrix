@@ -893,6 +893,8 @@ columnas={[
     ["razonSocial","Razón social"],
     ["asesor","Asesor"],
     ["bitrixId","ID Bitrix"],
+    ["empresa","Empresa"],
+    ["contacto","Contacto"],
     ["enlace","Ver en Bitrix"]
 ]}
 
