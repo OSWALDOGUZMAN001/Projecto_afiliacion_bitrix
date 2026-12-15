@@ -1178,7 +1178,7 @@ function BarraProgreso({ progreso }){
 {procesados === 0
     ? "Preparando la carga..."
     : procesados < total
-        ? `Procesando registro ${procesados} de ${total}`
+        ? `${procesados} de ${total} registros procesados`
         : "Terminando..."}
 
 </span>
