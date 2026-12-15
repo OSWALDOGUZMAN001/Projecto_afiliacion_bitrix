@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 import Papa from "papaparse";
 
@@ -21,6 +21,21 @@ export default function UploadCSV({ base }) {
     const [resultado, setResultado] = useState(null);
 
     const [procesando, setProcesando] = useState(false);
+
+    // Bases con reparto automático (CCB-MAILING): grupos de asesores
+    const [grupos, setGrupos] = useState([]);
+
+    const [grupo, setGrupo] = useState("");
+
+
+    useEffect(()=>{
+
+        fetch(`${API_URL}/grupos?base=${encodeURIComponent(base)}`)
+            .then(r=>r.json())
+            .then(d=>setGrupos(d.grupos || []))
+            .catch(()=>setGrupos([]));
+
+    }, [base]);
 
 
 
@@ -322,6 +337,17 @@ export default function UploadCSV({ base }) {
         }
 
 
+        if(grupos.length && !grupo){
+
+            alert(
+                "Seleccione el grupo de asesores al que se reparte la carga"
+            );
+
+            return;
+
+        }
+
+
 
 
 
@@ -361,6 +387,11 @@ export default function UploadCSV({ base }) {
 
 
                         base,
+
+
+                        // Grupo de reparto automático (solo CCB-MAILING)
+                        grupo:
+                        grupos.length ? grupo : null,
 
 
                         // Se usa solo si el archivo no trae columna "asesor"
@@ -658,6 +689,38 @@ Object.values(empresa)
 
 
 
+{grupos.length > 0 ? (
+
+<label className="asesor-field">
+
+Grupo de asesores (los registros se reparten automáticamente entre ellos)
+
+<select
+
+value={grupo}
+
+onChange={e=>setGrupo(e.target.value)}
+
+>
+
+<option value="">Seleccione un grupo</option>
+
+{grupos.map(g=>(
+
+<option key={g.nombre} value={g.nombre}>
+
+{g.nombre}: {g.asesores.join(", ")}
+
+</option>
+
+))}
+
+</select>
+
+</label>
+
+) : (
+
 <label className="asesor-field">
 
 Asesor por defecto, nombre o ID (solo si el archivo no trae columna "asesor")
@@ -675,6 +738,8 @@ placeholder="Ej: Daniel Angel"
 />
 
 </label>
+
+)}
 
 
 
@@ -898,6 +963,22 @@ columnas={[
     ["empresa","Empresa"],
     ["contacto","Contacto"],
     ["enlace","Ver en Bitrix"]
+]}
+
+/>
+
+
+
+<TablaDetalle
+
+titulo={`Reparto ${resultado.grupo || ""}`}
+
+filas={resultado.reparto || []}
+
+columnas={[
+    ["asesor","Asesor"],
+    ["asignados","Asignados en esta carga"],
+    ["totalBase","Total en la base"]
 ]}
 
 />

@@ -33,6 +33,31 @@ export default async function companiesRoutes(app){
 
 
 
+    // Grupos de asesores de una base con reparto automático (CCB-MAILING)
+
+    app.get("/grupos", async(request)=>{
+
+        const grupos = BASES[request.query.base]?.grupos || {};
+
+        const ids = Object.values(grupos).flat();
+
+        const asesores = await prisma.asesor.findMany({
+            where:{ id:{ in:ids } }
+        });
+
+        return {
+            grupos:Object.entries(grupos).map(([nombre, miembros])=>({
+                nombre,
+                asesores:miembros.map(
+                    id=>asesores.find(a=>a.id === id)?.nombre || `ID ${id} (no registrado)`
+                )
+            }))
+        };
+
+    });
+
+
+
     app.post("/", async(request)=>{
 
 
@@ -43,7 +68,8 @@ export default async function companiesRoutes(app){
                 nombreArchivo,
                 empresas,
                 asesorId,
-                base
+                base,
+                grupo
             } = request.body;
 
 
@@ -75,7 +101,8 @@ export default async function companiesRoutes(app){
                     nombreArchivo,
                     empresas,
                     asesorId,
-                    base
+                    base,
+                    grupo
                 );
 
 

@@ -582,7 +582,8 @@ pre{
 }
 
 
-.asesor-field input{
+.asesor-field input,
+.asesor-field select{
 
     max-width:220px;
 
@@ -591,6 +592,15 @@ pre{
     border:1px solid var(--border);
 
     border-radius:10px;
+
+}
+
+
+.asesor-field select{
+
+    max-width:min(560px, 100%);
+
+    background:#fff;
 
 }
 

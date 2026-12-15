@@ -190,8 +190,97 @@ function nombreCorto(usuario){
 
 
 /*
+Reparto automático entre los asesores de un grupo (base CCB-MAILING).
+Cada registro va al asesor del grupo con menos empresas creadas en esa
+base (contando cargas anteriores); en empate, el primero de la lista.
+Así el reparto queda parejo aunque se suban varias sábanas.
+*/
+
+async function crearReparto(base, grupo, asesores){
+
+    const grupos = BASES[base].grupos;
+
+    if(!grupos[grupo]){
+
+        throw new Error(
+            `Seleccione el grupo de asesores: ${Object.keys(grupos).join(" o ")}`
+        );
+
+    }
+
+
+    const ids = grupos[grupo];
+
+    const faltantes = ids.filter(id=>!asesores.some(a=>a.id === id));
+
+    if(faltantes.length){
+
+        throw new Error(
+            `Los asesores con ID ${faltantes.join(", ")} del grupo ${grupo} no están registrados o están inactivos (ejecute npm run seed)`
+        );
+
+    }
+
+
+    const conteos = await prisma.empresa.groupBy({
+        by:[ "asesorId" ],
+        where:{ asesorId:{ in:ids }, baseDatos:base, estado:"CREADO" },
+        _count:{ _all:true }
+    });
+
+    const total = new Map(ids.map(id=>[ id, 0 ]));
+
+    for(const c of conteos){
+        total.set(c.asesorId, c._count._all);
+    }
+
+    // Asignados en esta carga
+    const enCarga = new Map(ids.map(id=>[ id, 0 ]));
+
+
+    return {
+
+        grupo,
+
+        // Asesor al que le toca el siguiente registro
+        siguiente(){
+
+            const id = ids.reduce((menor, id)=>total.get(id) < total.get(menor) ? id : menor);
+
+            return asesores.find(a=>a.id === id);
+
+        },
+
+        // Se cuenta solo cuando el registro se creó en Bitrix
+        contar(id){
+
+            total.set(id, total.get(id) + 1);
+
+            enCarga.set(id, enCarga.get(id) + 1);
+
+        },
+
+        resumen(){
+
+            return ids.map(id=>({
+                asesor:asesores.find(a=>a.id === id).nombre,
+                asignados:enCarga.get(id),
+                totalBase:total.get(id)
+            }));
+
+        }
+
+    };
+
+}
+
+
+
+
+/*
 empresas:          filas del archivo tal como vienen (columna -> valor)
 asesorPorDefecto:  ID o nombre para filas sin columna de asesor
+grupo:             grupo de asesores (solo bases con reparto, ej. CCB-MAILING)
 */
 
 export async function procesarEmpresas(
@@ -202,7 +291,9 @@ export async function procesarEmpresas(
 
     asesorPorDefecto,
 
-    base
+    base,
+
+    grupo
 
 ){
 
@@ -228,6 +319,12 @@ export async function procesarEmpresas(
     const asesores = await prisma.asesor.findMany({
         where:{ activo:true }
     });
+
+
+    // CCB-MAILING: reparto automático entre los asesores del grupo
+    const reparto = BASES[base].grupos
+        ? await crearReparto(base, grupo, asesores)
+        : null;
 
 
     // Asesores creados o completados con datos de Bitrix en esta carga
@@ -335,11 +432,15 @@ export async function procesarEmpresas(
 
 
 
-            // 4. Asesor asignado
+            // 4. Asesor asignado: reparto del grupo, o el de la sábana
 
-            const valorAsesor = datos.asesor ?? limpiar(asesorPorDefecto);
+            const valorAsesor = reparto
+                ? ""
+                : datos.asesor ?? limpiar(asesorPorDefecto);
 
-            let { asesor, error:errorAsesor } = buscarAsesor(valorAsesor, asesores);
+            let { asesor, error:errorAsesor } = reparto
+                ? { asesor:reparto.siguiente() }
+                : buscarAsesor(valorAsesor, asesores);
 
 
             // No está en la tabla: se busca en Bitrix y se crea el asesor
@@ -543,6 +644,9 @@ export async function procesarEmpresas(
             });
 
 
+            reparto?.contar(asesor.id);
+
+
             creados.push({
                 ...registro,
                 asesor:asesor.nombre,
@@ -599,6 +703,10 @@ export async function procesarEmpresas(
         cargaId:carga.id,
 
         base,
+
+        grupo:reparto?.grupo || null,
+
+        reparto:reparto?.resumen() || [],
 
         total:empresas.length,
 

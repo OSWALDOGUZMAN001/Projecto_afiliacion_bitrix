@@ -204,7 +204,17 @@ export const BASES = {
 
     "CCB-MAILING":{
         // 30111 = "CCB - Mailing"
-        origen:"30111"
+        origen:"30111",
+
+        // Al subir se elige el grupo y los registros se reparten
+        // automáticamente entre sus asesores (ID de la tabla Asesor).
+        // Se ignora la columna "asesor" de la sábana.
+        grupos:{
+            // Paola Garcia, Willian Quintero, Carlos Casas, Javier Garcia
+            "Afiliaciones 1":[ 1, 2, 4, 11 ],
+            // Mateo Ardila, Felipe Montenegro, Santiago Valencia, Ivan Gutierrez
+            "Afiliaciones 2":[ 7, 8, 10, 12 ]
+        }
     }
 
 };
