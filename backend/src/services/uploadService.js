@@ -281,6 +281,7 @@ async function crearReparto(base, grupo, asesores){
 empresas:          filas del archivo tal como vienen (columna -> valor)
 asesorPorDefecto:  ID o nombre para filas sin columna de asesor
 grupo:             grupo de asesores (solo bases con reparto, ej. CCB-MAILING)
+alAvanzar:         se llama después de cada fila con el avance (barra de progreso)
 */
 
 export async function procesarEmpresas(
@@ -293,7 +294,9 @@ export async function procesarEmpresas(
 
     base,
 
-    grupo
+    grupo,
+
+    alAvanzar = ()=>{}
 
 ){
 
@@ -668,6 +671,18 @@ export async function procesarEmpresas(
             errores.push({
                 ...registro,
                 motivo:error.message
+            });
+
+        }
+        finally{
+
+            // También corre en los "continue" (omitidos, duplicados, errores)
+            alAvanzar({
+                procesados:index + 1,
+                creados:creados.length,
+                duplicados:duplicados.length,
+                omitidos:omitidos.length,
+                errores:errores.length
             });
 
         }

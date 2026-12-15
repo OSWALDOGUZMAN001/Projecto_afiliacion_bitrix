@@ -605,6 +605,88 @@ pre{
 }
 
 
+/* BARRA DE PROGRESO DE LA CARGA */
+
+.progreso-carga{
+
+    margin-top:18px;
+
+    padding:16px 18px;
+
+    border:1px solid var(--border);
+
+    border-radius:12px;
+
+    background:#fff;
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:10px;
+
+    font-size:14px;
+
+}
+
+
+.progreso-texto{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    gap:12px;
+
+}
+
+
+.progreso-barra{
+
+    height:12px;
+
+    border-radius:999px;
+
+    background:#e5e7eb;
+
+    overflow:hidden;
+
+}
+
+
+.progreso-relleno{
+
+    height:100%;
+
+    border-radius:999px;
+
+    background:#2563eb;
+
+    transition:width .4s ease;
+
+}
+
+
+.progreso-detalle{
+
+    display:flex;
+
+    flex-wrap:wrap;
+
+    gap:6px 18px;
+
+    color:#475569;
+
+}
+
+
+.progreso-carga small{
+
+    color:#64748b;
+
+}
+
+
 .detalle-carga{
 
     margin-top:22px;

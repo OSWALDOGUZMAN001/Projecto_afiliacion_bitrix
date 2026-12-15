@@ -1,6 +1,13 @@
 import { procesarEmpresas } from "../src/services/uploadService.js";
 import prisma from "../src/utils/prisma.js";
 import { BASES } from "../src/config/mapeoCampos.js";
+import {
+    idValido,
+    iniciarProgreso,
+    actualizarProgreso,
+    terminarProgreso,
+    obtenerProgreso
+} from "../src/services/progresoService.js";
 
 
 export default async function companiesRoutes(app){
@@ -58,7 +65,26 @@ export default async function companiesRoutes(app){
 
 
 
+    // Avance de una carga en curso (barra de progreso)
+
+    app.get("/progreso/:id", async(request)=>{
+
+        const progreso = idValido(request.params.id)
+            ? obtenerProgreso(request.params.id)
+            : null;
+
+        return progreso || { encontrado:false };
+
+    });
+
+
+
     app.post("/", async(request)=>{
+
+        const idProgreso = idValido(request.body?.idProgreso)
+            ? request.body.idProgreso
+            : null;
+
 
 
         try {
@@ -71,6 +97,11 @@ export default async function companiesRoutes(app){
                 base,
                 grupo
             } = request.body;
+
+
+            if(idProgreso && Array.isArray(empresas)){
+                iniciarProgreso(idProgreso, empresas.length);
+            }
 
 
 
@@ -102,7 +133,8 @@ export default async function companiesRoutes(app){
                     empresas,
                     asesorId,
                     base,
-                    grupo
+                    grupo,
+                    avance=>idProgreso && actualizarProgreso(idProgreso, avance)
                 );
 
 
@@ -131,6 +163,13 @@ export default async function companiesRoutes(app){
 
             };
 
+
+        }
+        finally{
+
+            if(idProgreso){
+                terminarProgreso(idProgreso);
+            }
 
         }
 

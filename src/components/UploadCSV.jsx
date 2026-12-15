@@ -22,6 +22,9 @@ export default function UploadCSV({ base }) {
 
     const [procesando, setProcesando] = useState(false);
 
+    // Avance de la carga en curso: { total, procesados, creados, ... }
+    const [progreso, setProgreso] = useState(null);
+
     // Bases con reparto automático (CCB-MAILING): grupos de asesores
     const [grupos, setGrupos] = useState([]);
 
@@ -351,6 +354,33 @@ export default function UploadCSV({ base }) {
 
 
 
+        // Identificador de esta carga para consultar su avance
+        const idProgreso =
+            Date.now().toString(36) + Math.random().toString(36).slice(2, 10);
+
+        setProgreso({ total:empresas.length, procesados:0 });
+
+        // Se consulta el avance cada segundo mientras el backend procesa
+        const consultaAvance = setInterval(async()=>{
+
+            try{
+
+                const r = await fetch(`${API_URL}/progreso/${idProgreso}`);
+
+                const avance = await r.json();
+
+                if(avance.total){
+                    setProgreso(avance);
+                }
+
+            }
+            catch{
+                // Sin conexión momentánea: se intenta en el siguiente segundo
+            }
+
+        }, 1000);
+
+
         try{
 
 
@@ -387,6 +417,9 @@ export default function UploadCSV({ base }) {
 
 
                         base,
+
+
+                        idProgreso,
 
 
                         // Grupo de reparto automático (solo CCB-MAILING)
@@ -468,7 +501,11 @@ export default function UploadCSV({ base }) {
 
         finally{
 
+            clearInterval(consultaAvance);
+
             setProcesando(false);
+
+            setProgreso(null);
 
         }
 
@@ -761,7 +798,7 @@ procesando
 
 ?
 
-"⏳ Procesando..."
+"Procesando..."
 
 :
 
@@ -773,6 +810,10 @@ procesando
 
 
 </button>
+
+
+
+{procesando && progreso && <BarraProgreso progreso={progreso} />}
 
 
 
@@ -1105,6 +1146,79 @@ fila[clave]
 </table>
 
 </div>
+
+
+</div>
+
+    );
+
+}
+
+
+
+
+// Barra de avance mientras el backend crea los registros en Bitrix
+
+function BarraProgreso({ progreso }){
+
+    const { total, procesados = 0 } = progreso;
+
+    const porcentaje = total ? Math.round(procesados * 100 / total) : 0;
+
+
+    return (
+
+<div className="progreso-carga" role="status" aria-live="polite">
+
+
+<div className="progreso-texto">
+
+<span>
+
+{procesados === 0
+    ? "Preparando la carga..."
+    : procesados < total
+        ? `Procesando registro ${procesados} de ${total}`
+        : "Terminando..."}
+
+</span>
+
+<strong>{porcentaje}%</strong>
+
+</div>
+
+
+<div
+className="progreso-barra"
+role="progressbar"
+aria-valuemin={0}
+aria-valuemax={100}
+aria-valuenow={porcentaje}
+>
+
+<div className="progreso-relleno" style={{ width:`${porcentaje}%` }} />
+
+</div>
+
+
+{procesados > 0 && (
+
+<div className="progreso-detalle">
+
+<span>Creados: {progreso.creados}</span>
+
+<span>Duplicados: {progreso.duplicados}</span>
+
+<span>Omitidos: {progreso.omitidos}</span>
+
+<span>Errores: {progreso.errores}</span>
+
+</div>
+
+)}
+
+
+<small>Puede tardar unos segundos por registro. No cierre ni recargue la página.</small>
 
 
 </div>
