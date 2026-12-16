@@ -1,78 +1,82 @@
-# Despliegue en el servidor (Ubuntu Server 24.04 + Apache compartido)
+# Despliegue en el servidor (Ubuntu Server 24.04 + Apache + MariaDB)
 
-El servidor ya tiene otros proyectos (por ejemplo `integra.comfacundi.com.co/Contratos/`).
+Servidor `integra.comfacundi.com.co` (192.160.1.77, SSH en el puerto 9045).
+Ya tiene otros proyectos (GLPI, `/Contratos/`, `/Gestionhoras/`, `/MercurioApi/`).
 Esta instalación **no los toca**:
 
 | Qué | Cómo se evita afectar lo existente |
 |---|---|
-| Apache | No se crea un sitio nuevo ni se desactiva ninguno. Se agregan 2 rutas (`/Afiliaciones` y `/Afiliaciones/api`) dentro del sitio que ya existe. |
-| Node.js | Se instala aparte en `/opt/node22`. El Node del sistema (si otros proyectos lo usan) no cambia. |
-| PostgreSQL | Si ya está instalado, solo se crea una base y un usuario nuevos. No se reinstala. |
-| Puerto | El backend usa `127.0.0.1:3000` (solo visible dentro del servidor). Si 3000 está ocupado, se usa otro. |
+| Apache | No se crea un sitio nuevo ni se desactiva ninguno. Se agregan 2 rutas (`/Afiliaciones` y `/Afiliaciones/api`) dentro de `00-integra.conf`. |
+| Node.js | Se instala aparte en `/opt/node22`. No reemplaza ningún Node del sistema. |
+| MariaDB | Se usa el MariaDB que ya está instalado: solo se crea una base `afiliaciones` y un usuario propio con permisos únicamente sobre esa base. No se tocan las bases de los otros proyectos. |
+| Puerto | El backend usa `127.0.0.1:3000` (solo visible dentro del servidor). |
 | Paquetes | No se ejecuta `apt upgrade`. |
 
 ```
 https://integra.comfacundi.com.co/Afiliaciones/       ► /opt/afiliaciones-bitrix/dist
-https://integra.comfacundi.com.co/Afiliaciones/api    ► Node 127.0.0.1:3000 ► PostgreSQL / Bitrix24
+https://integra.comfacundi.com.co/Afiliaciones/api    ► Node 127.0.0.1:3000 ► MariaDB / Bitrix24
 ```
 
-El equipo local sigue funcionando igual (`npm run dev` + backend en `localhost:3000`).
+El equipo local sigue funcionando igual, con PostgreSQL en Docker
+(`npm run dev` + backend en `localhost:3000`). El servidor usa el esquema
+`backend/prisma/mariadb/schema.prisma`; `actualizar.sh` lo elige solo cuando
+`DATABASE_URL` empieza por `mysql://`.
+
+Los comandos se ejecutan en el servidor como root (o con `sudo`).
 
 ---
 
 ## 0. Revisar el servidor antes de instalar (no cambia nada)
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/OSWALDOGUZMAN001/projecto_afiliacion_bitrix/master/deploy/verificar.sh -o /tmp/verificar.sh
+curl -fsSL https://raw.githubusercontent.com/OSWALDOGUZMAN001/projecto_afiliacion_bitrix/importacion-asesores/deploy/verificar.sh -o /tmp/verificar.sh
 sudo bash /tmp/verificar.sh
 ```
 
-Fíjese en:
-
-- **Puertos en uso**: si aparece `:3000`, elija otro libre (ej. `3010`) para `PORT` (paso 4) y para
-  `afiliaciones-apache.conf`.
-- **PostgreSQL**: si dice "no instalado", se instala en el paso 1. Si ya está, se usa el mismo.
-  Si aparece `:5432` ocupado por Docker u otro programa, avise antes de seguir.
-- **Apache: sitios**: busque el archivo del sitio `integra.comfacundi.com.co`
-  (ej. `/etc/apache2/sites-enabled/integra-le-ssl.conf:1`). Ahí se agrega el Include (paso 7).
+- **Puertos en uso**: si aparece `:3000`, use otro libre (ej. `3010`) en `PORT` (paso 4) y en
+  `deploy/afiliaciones-apache.conf`.
 - **Rutas /Afiliaciones ya usadas**: debe decir "ninguna".
 
-## 1. Paquetes
+## 1. Paquetes y Node
 
 ```bash
-sudo apt update
-sudo apt install -y git curl xz-utils
+apt update
+apt install -y git curl xz-utils
 
-# Solo si el paso 0 dijo que PostgreSQL no está instalado:
-sudo apt install -y postgresql
-
-# Node 22 solo para este proyecto, en /opt/node22 (no reemplaza el Node del sistema)
+# Node 22 solo para este proyecto, en /opt/node22
 curl -fsSL https://nodejs.org/dist/v22.23.5/node-v22.23.5-linux-x64.tar.xz -o /tmp/node22.tar.xz
-sudo mkdir -p /opt/node22
-sudo tar -xJf /tmp/node22.tar.xz -C /opt/node22 --strip-components=1
+mkdir -p /opt/node22
+tar -xJf /tmp/node22.tar.xz -C /opt/node22 --strip-components=1
 /opt/node22/bin/node -v          # v22.23.5
 
-# Módulos de Apache para reenviar /api (si ya estaban activos no pasa nada)
-sudo a2enmod proxy proxy_http alias
+# Módulos de Apache para reenviar /api (no recarga Apache todavía)
+a2enmod proxy proxy_http alias
 ```
 
-## 2. Base de datos
+## 2. Base de datos en el MariaDB existente
 
-Cambie `CLAVE_SEGURA` por una contraseña propia (sin `@ : / # ?`).
+Cambie `CLAVE_SEGURA` por una contraseña propia (sin `@ : / # ? '`).
 
 ```bash
-sudo -u postgres psql -c "CREATE USER afiliaciones WITH PASSWORD 'CLAVE_SEGURA';"
-sudo -u postgres psql -c "CREATE DATABASE afiliaciones OWNER afiliaciones;"
+mysql -e "CREATE DATABASE afiliaciones CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;"
+mysql -e "CREATE USER 'afiliaciones'@'localhost' IDENTIFIED BY 'CLAVE_SEGURA';"
+mysql -e "GRANT ALL PRIVILEGES ON afiliaciones.* TO 'afiliaciones'@'localhost'; FLUSH PRIVILEGES;"
 ```
 
-## 3. Usuario y código
+Si `mysql` pide contraseña o dice "Access denied", use `mysql -u root -p -e "..."`
+con la clave de root de MariaDB.
+
+El usuario `afiliaciones` solo puede entrar desde el propio servidor (`localhost`) y solo
+ve la base `afiliaciones`.
+
+## 3. Usuario del sistema y código
 
 ```bash
-sudo useradd --system --create-home --home-dir /home/afiliaciones --shell /bin/bash afiliaciones
-sudo mkdir -p /opt/afiliaciones-bitrix
-sudo chown afiliaciones: /opt/afiliaciones-bitrix
+useradd --system --create-home --home-dir /home/afiliaciones --shell /bin/bash afiliaciones
+mkdir -p /opt/afiliaciones-bitrix
+chown afiliaciones: /opt/afiliaciones-bitrix
 
-sudo -u afiliaciones -H git clone https://github.com/OSWALDOGUZMAN001/projecto_afiliacion_bitrix.git /opt/afiliaciones-bitrix
+sudo -u afiliaciones -H git clone -b importacion-asesores https://github.com/OSWALDOGUZMAN001/projecto_afiliacion_bitrix.git /opt/afiliaciones-bitrix
 ```
 
 ## 4. Configuración del backend (`backend/.env`)
@@ -84,71 +88,76 @@ sudo -u afiliaciones nano /opt/afiliaciones-bitrix/backend/.env
 ```
 
 ```
-DATABASE_URL="postgresql://afiliaciones:CLAVE_SEGURA@localhost:5432/afiliaciones"
+DATABASE_URL="mysql://afiliaciones:CLAVE_SEGURA@localhost:3306/afiliaciones"
 BITRIX_WEBHOOK="https://comfacundi.bitrix24.es/rest/USUARIO/TOKEN/"
 HOST="127.0.0.1"
 PORT=3000
 ```
 
 ```bash
-sudo chmod 600 /opt/afiliaciones-bitrix/backend/.env
+chmod 600 /opt/afiliaciones-bitrix/backend/.env
 ```
 
 ## 5. Servicio del backend
 
 ```bash
-sudo cp /opt/afiliaciones-bitrix/deploy/afiliaciones-backend.service /etc/systemd/system/
-sudo systemctl daemon-reload
-sudo systemctl enable afiliaciones-backend
+cp /opt/afiliaciones-bitrix/deploy/afiliaciones-backend.service /etc/systemd/system/
+systemctl daemon-reload
+systemctl enable afiliaciones-backend
 ```
 
 ## 6. Instalar, compilar y arrancar
 
 ```bash
-sudo bash /opt/afiliaciones-bitrix/deploy/actualizar.sh
-cd /opt/afiliaciones-bitrix/backend && sudo -u afiliaciones -H env PATH=/opt/node22/bin:$PATH npm run seed
+bash /opt/afiliaciones-bitrix/deploy/actualizar.sh importacion-asesores
 ```
 
-El seed carga los asesores (solo la primera vez; si va a pasar los datos del local, vea el punto 9).
+Debe mostrar `Esquema: prisma/mariadb/schema.prisma` y terminar con el backend `active (running)`.
 
-## 7. Agregar las rutas al sitio de Apache existente
+Cargue los asesores (si va a pasar los datos del local con el punto 9, puede omitirlo):
 
-1. Copia de seguridad del archivo del sitio (el que vio en el paso 0):
+```bash
+cd /opt/afiliaciones-bitrix/backend && sudo -u afiliaciones -H env PATH=/opt/node22/bin:$PATH npm run seed
+curl http://127.0.0.1:3000/          # {"status":"API funcionando",...}
+```
 
-   ```bash
-   sudo cp /etc/apache2/sites-available/ARCHIVO.conf /root/ARCHIVO.conf.respaldo
-   ```
+## 7. Agregar las rutas a `00-integra.conf`
 
-2. Ábralo y, **dentro** de `<VirtualHost ...>` (en el de `:443` y, si existe, también en el de `:80`),
-   agregue esta línea. Si el bloque ya tiene un `ProxyPass /`, póngala **antes**:
+Solo en el bloque `:443` (el `:80` únicamente redirige a https).
 
-   ```apache
-   Include /opt/afiliaciones-bitrix/deploy/afiliaciones-apache.conf
-   ```
+```bash
+# Respaldo
+cp -L /etc/apache2/sites-enabled/00-integra.conf /root/00-integra.conf.respaldo
 
-3. Validar y recargar (recargar no corta las conexiones de los otros proyectos):
+# Agrega el Include antes de "SSLEngine on" (solo existe en el bloque :443)
+sed -i --follow-symlinks '/^\s*SSLEngine on/i\    Include /opt/afiliaciones-bitrix/deploy/afiliaciones-apache.conf\n' /etc/apache2/sites-enabled/00-integra.conf
 
-   ```bash
-   sudo apache2ctl configtest      # debe decir: Syntax OK
-   sudo systemctl reload apache2
-   ```
+grep -n "Include\|SSLEngine" /etc/apache2/sites-enabled/00-integra.conf
+apache2ctl configtest            # debe decir: Syntax OK
+```
 
-   Si `configtest` muestra un error, **no recargue**: quite la línea o restaure el respaldo.
+Solo si dice **Syntax OK**:
+
+```bash
+systemctl reload apache2         # no corta las conexiones de los otros proyectos
+```
+
+Si sale un error, **no recargue** y restaure el respaldo:
+
+```bash
+cp /root/00-integra.conf.respaldo "$(readlink -f /etc/apache2/sites-enabled/00-integra.conf)"
+```
 
 ## 8. Comprobar
 
-```bash
-curl http://127.0.0.1:3000/                    # {"status":"API funcionando",...}
-curl "https://integra.comfacundi.com.co/Afiliaciones/api/companies/resumen?base=CCB-MAILING"
-```
-
-En el navegador: `https://integra.comfacundi.com.co/Afiliaciones/`
-Y confirme que los otros proyectos (ej. `/Contratos/`) siguen abriendo.
+- `https://integra.comfacundi.com.co/Afiliaciones/`
+- Que GLPI y `https://integra.comfacundi.com.co/Contratos/` sigan abriendo.
 
 Registros del backend:
 
 ```bash
-sudo journalctl -u afiliaciones-backend -f
+journalctl -u afiliaciones-backend -n 50
+journalctl -u afiliaciones-backend -f      # en vivo
 ```
 
 ---
@@ -159,39 +168,51 @@ El servidor y el local tienen **bases de datos distintas**: un NIT cargado desde
 no aparece como duplicado en el servidor. Al terminar la aceptación, pase los datos del
 local al servidor y desde ahí trabaje solo en el servidor.
 
-En el PC con Windows (PowerShell, con Docker encendido):
+Los scripts copian asesores, cargas y empresas entre motores distintos
+(PostgreSQL local → MariaDB servidor). Se pueden correr dos veces: lo que ya existe se omite.
+
+En el PC con Windows (carpeta `backend`, con Docker encendido):
 
 ```powershell
-docker exec afiliaciones-db pg_dump -U admin -d afiliaciones --data-only --no-owner --exclude-table=_prisma_migrations -f /tmp/datos.sql
-docker cp afiliaciones-db:/tmp/datos.sql .
-scp -P 9045 datos.sql USUARIO@192.160.1.77:/tmp/     # SSH del servidor en el puerto 9045
+npm run exportar
+scp -P 9045 datos-afiliaciones.json USUARIO@192.160.1.77:/tmp/
+del datos-afiliaciones.json
 ```
 
-En el servidor (tablas ya creadas en el paso 6; si ya corrió el seed, primero
-`sudo -u postgres psql -d afiliaciones -c 'TRUNCATE "Asesor","Empresa","Carga" CASCADE;'`):
+En el servidor:
 
 ```bash
-sudo -u postgres psql -d afiliaciones -v ON_ERROR_STOP=1 -c 'SET session_replication_role = replica;' -f /tmp/datos.sql
-rm /tmp/datos.sql
+cd /opt/afiliaciones-bitrix/backend
+cp /tmp/datos-afiliaciones.json . && chown afiliaciones: datos-afiliaciones.json
+sudo -u afiliaciones -H env PATH=/opt/node22/bin:$PATH npm run importar -- datos-afiliaciones.json
+rm datos-afiliaciones.json /tmp/datos-afiliaciones.json
 ```
+
+El archivo tiene datos de empresas: bórrelo después de importar (no se sube a GitHub).
 
 ---
 
 ## Actualizar después de cambios
 
 ```bash
-sudo bash /opt/afiliaciones-bitrix/deploy/actualizar.sh                         # rama master
-sudo bash /opt/afiliaciones-bitrix/deploy/actualizar.sh importacion-asesores    # otra rama
+bash /opt/afiliaciones-bitrix/deploy/actualizar.sh importacion-asesores   # mientras no se fusione a master
+bash /opt/afiliaciones-bitrix/deploy/actualizar.sh                        # después: rama master
+```
+
+## Copia de seguridad de la base
+
+```bash
+mysqldump --single-transaction afiliaciones > /root/afiliaciones-$(date +%F).sql
 ```
 
 ## Quitarlo por completo (sin afectar lo demás)
 
 ```bash
-# Quitar la línea Include del sitio de Apache, luego:
-sudo apache2ctl configtest && sudo systemctl reload apache2
-sudo systemctl disable --now afiliaciones-backend
-sudo rm /etc/systemd/system/afiliaciones-backend.service
-sudo -u postgres psql -c "DROP DATABASE afiliaciones;" -c "DROP USER afiliaciones;"
-sudo rm -rf /opt/afiliaciones-bitrix /opt/node22
-sudo userdel -r afiliaciones
+# Quitar la línea Include de 00-integra.conf, luego:
+apache2ctl configtest && systemctl reload apache2
+systemctl disable --now afiliaciones-backend
+rm /etc/systemd/system/afiliaciones-backend.service
+mysql -e "DROP DATABASE afiliaciones; DROP USER 'afiliaciones'@'localhost';"
+rm -rf /opt/afiliaciones-bitrix /opt/node22
+userdel -r afiliaciones
 ```

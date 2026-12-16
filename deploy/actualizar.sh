@@ -31,9 +31,20 @@ como_app npm run build
 
 echo "== Backend"
 cd "$APP/backend"
+
+# Motor según DATABASE_URL de backend/.env:
+# mysql://      -> MariaDB/MySQL (prisma/mariadb/schema.prisma)
+# postgresql:// -> PostgreSQL    (prisma/schema.prisma)
+if grep -Eq '^DATABASE_URL="?mysql://' .env; then
+    ESQUEMA=prisma/mariadb/schema.prisma
+else
+    ESQUEMA=prisma/schema.prisma
+fi
+echo "   Esquema: $ESQUEMA"
+
 como_app npm ci
-como_app npx prisma migrate deploy
-como_app npx prisma generate
+como_app npx prisma migrate deploy --schema "$ESQUEMA"
+como_app npx prisma generate --schema "$ESQUEMA"
 
 echo "== Reiniciando backend"
 systemctl restart afiliaciones-backend

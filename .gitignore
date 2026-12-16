@@ -22,3 +22,6 @@ pnpm-debug.log*
 
 # jetbrains setting folder
 .idea/
+
+# exportaciones de datos (npm run exportar): tienen datos de empresas
+datos-afiliaciones*.json

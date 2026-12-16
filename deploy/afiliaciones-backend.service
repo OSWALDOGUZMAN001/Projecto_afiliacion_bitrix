@@ -3,7 +3,7 @@
 
 [Unit]
 Description=Afiliaciones Bitrix - backend
-After=network.target postgresql.service
+After=network.target mariadb.service postgresql.service
 
 [Service]
 Type=simple

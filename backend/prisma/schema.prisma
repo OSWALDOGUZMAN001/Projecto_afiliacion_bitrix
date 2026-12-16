@@ -1,3 +1,6 @@
+// PostgreSQL (equipo local). El servidor usa prisma/mariadb/schema.prisma:
+// si se cambia un modelo, cambiarlo en los dos archivos.
+
 generator client {
   provider = "prisma-client-js"
 }
