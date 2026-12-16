@@ -7,6 +7,9 @@ import { API_BASE } from "../lib/api.js";
 
 const API_URL = `${API_BASE}/api/companies`;
 
+// Valor del selector de asignación para "Asesor específico"
+const ASESOR_ESPECIFICO = "__asesor__";
+
 
 // base: "CCB-PROPIOS" o "CCB-MAILING"
 export default function UploadCSV({ base }) {
@@ -25,18 +28,27 @@ export default function UploadCSV({ base }) {
     // Avance de la carga en curso: { total, procesados, creados, ... }
     const [progreso, setProgreso] = useState(null);
 
-    // Bases con reparto automático (CCB-MAILING): grupos de asesores
+    // Asignación de asesores:
+    // grupo = nombre del grupo (reparto automático) o ASESOR_ESPECIFICO
     const [grupos, setGrupos] = useState([]);
 
     const [grupo, setGrupo] = useState("");
 
+    // Asesores registrados, para sugerir nombres en "Asesor específico"
+    const [asesores, setAsesores] = useState([]);
+
 
     useEffect(()=>{
 
-        fetch(`${API_URL}/grupos?base=${encodeURIComponent(base)}`)
+        fetch(`${API_URL}/grupos`)
             .then(r=>r.json())
             .then(d=>setGrupos(d.grupos || []))
             .catch(()=>setGrupos([]));
+
+        fetch(`${API_BASE}/api/asesores`)
+            .then(r=>r.json())
+            .then(d=>setAsesores(Array.isArray(d) ? d.filter(a=>a.activo !== false) : []))
+            .catch(()=>setAsesores([]));
 
     }, [base]);
 
@@ -204,6 +216,9 @@ export default function UploadCSV({ base }) {
 
                         setAsesorId(limpiarTexto(fila[1]));
 
+                        // Se propone ese asesor si aún no se eligió asignación
+                        setGrupo(actual=>actual || ASESOR_ESPECIFICO);
+
                         break;
 
                     }
@@ -340,10 +355,21 @@ export default function UploadCSV({ base }) {
         }
 
 
-        if(grupos.length && !grupo){
+        if(!grupo){
 
             alert(
-                "Seleccione el grupo de asesores al que se reparte la carga"
+                "Seleccione a quién se asigna la carga: un grupo de asesores o un asesor específico"
+            );
+
+            return;
+
+        }
+
+
+        if(grupo === ASESOR_ESPECIFICO && !asesorId.trim()){
+
+            alert(
+                "Escriba el nombre o ID del asesor"
             );
 
             return;
@@ -422,14 +448,14 @@ export default function UploadCSV({ base }) {
                         idProgreso,
 
 
-                        // Grupo de reparto automático (solo CCB-MAILING)
+                        // Grupo: reparto automático entre sus asesores
                         grupo:
-                        grupos.length ? grupo : null,
+                        grupo !== ASESOR_ESPECIFICO ? grupo : null,
 
 
-                        // Se usa solo si el archivo no trae columna "asesor"
+                        // Asesor específico para toda la carga
                         asesorId:
-                        asesorId || null,
+                        grupo === ASESOR_ESPECIFICO ? asesorId.trim() : null,
 
 
                         empresas
@@ -726,11 +752,9 @@ Object.values(empresa)
 
 
 
-{grupos.length > 0 ? (
-
 <label className="asesor-field">
 
-Grupo de asesores (los registros se reparten automáticamente entre ellos)
+Asignar la carga a
 
 <select
 
@@ -740,31 +764,36 @@ onChange={e=>setGrupo(e.target.value)}
 
 >
 
-<option value="">Seleccione un grupo</option>
+<option value="">Seleccione un grupo o un asesor</option>
 
 {grupos.map(g=>(
 
 <option key={g.nombre} value={g.nombre}>
 
-{g.nombre}: {g.asesores.join(", ")}
+{g.nombre} (reparto automático): {g.asesores.join(", ")}
 
 </option>
 
 ))}
 
+<option value={ASESOR_ESPECIFICO}>Asesor específico (toda la carga a una persona)</option>
+
 </select>
 
 </label>
 
-) : (
+
+{grupo === ASESOR_ESPECIFICO && (
 
 <label className="asesor-field">
 
-Asesor por defecto, nombre o ID (solo si el archivo no trae columna "asesor")
+Asesor (nombre o ID; si no está registrado se busca en Bitrix)
 
 <input
 
 type="text"
+
+list={`asesores-${base}`}
 
 value={asesorId}
 
@@ -773,6 +802,16 @@ onChange={e=>setAsesorId(e.target.value)}
 placeholder="Ej: Daniel Angel"
 
 />
+
+<datalist id={`asesores-${base}`}>
+
+{asesores.map(a=>(
+
+<option key={a.id} value={a.nombre} />
+
+))}
+
+</datalist>
 
 </label>
 
@@ -1019,7 +1058,7 @@ filas={resultado.reparto || []}
 columnas={[
     ["asesor","Asesor"],
     ["asignados","Asignados en esta carga"],
-    ["totalBase","Total en la base"]
+    ["total","Total asignado (ambas bases)"]
 ]}
 
 />

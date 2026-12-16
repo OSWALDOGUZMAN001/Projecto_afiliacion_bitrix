@@ -22,6 +22,7 @@ import {
 
 import {
     BASES,
+    GRUPOS_ASESORES,
     CAMPO_BASE_DATOS,
     CAMPO_ORIGEN
 } from "../config/mapeoCampos.js";
@@ -190,15 +191,15 @@ function nombreCorto(usuario){
 
 
 /*
-Reparto automático entre los asesores de un grupo (base CCB-MAILING).
-Cada registro va al asesor del grupo con menos empresas creadas en esa
-base (contando cargas anteriores); en empate, el primero de la lista.
-Así el reparto queda parejo aunque se suban varias sábanas.
+Reparto automático entre los asesores de un grupo.
+Cada registro va al asesor del grupo con menos empresas creadas
+(sumando las dos bases y las cargas anteriores); en empate, el primero
+de la lista. Así el reparto queda parejo aunque se suban varias sábanas.
 */
 
-async function crearReparto(base, grupo, asesores){
+async function crearReparto(grupo, asesores){
 
-    const grupos = BASES[base].grupos;
+    const grupos = GRUPOS_ASESORES;
 
     if(!grupos[grupo]){
 
@@ -224,7 +225,7 @@ async function crearReparto(base, grupo, asesores){
 
     const conteos = await prisma.empresa.groupBy({
         by:[ "asesorId" ],
-        where:{ asesorId:{ in:ids }, baseDatos:base, estado:"CREADO" },
+        where:{ asesorId:{ in:ids }, estado:"CREADO" },
         _count:{ _all:true }
     });
 
@@ -265,7 +266,7 @@ async function crearReparto(base, grupo, asesores){
             return ids.map(id=>({
                 asesor:asesores.find(a=>a.id === id).nombre,
                 asignados:enCarga.get(id),
-                totalBase:total.get(id)
+                total:total.get(id)
             }));
 
         }
@@ -279,8 +280,9 @@ async function crearReparto(base, grupo, asesores){
 
 /*
 empresas:          filas del archivo tal como vienen (columna -> valor)
-asesorPorDefecto:  ID o nombre para filas sin columna de asesor
-grupo:             grupo de asesores (solo bases con reparto, ej. CCB-MAILING)
+asesorPorDefecto:  asesor específico (ID o nombre) para toda la carga
+grupo:             grupo de asesores para repartir la carga
+                   (si no viene ninguno de los dos, se usa la columna "asesor")
 alAvanzar:         se llama después de cada fila con el avance (barra de progreso)
 */
 
@@ -324,9 +326,9 @@ export async function procesarEmpresas(
     });
 
 
-    // CCB-MAILING: reparto automático entre los asesores del grupo
-    const reparto = BASES[base].grupos
-        ? await crearReparto(base, grupo, asesores)
+    // Reparto automático entre los asesores del grupo elegido
+    const reparto = grupo
+        ? await crearReparto(grupo, asesores)
         : null;
 
 
@@ -435,11 +437,12 @@ export async function procesarEmpresas(
 
 
 
-            // 4. Asesor asignado: reparto del grupo, o el de la sábana
+            // 4. Asesor asignado: reparto del grupo, el asesor específico
+            //    elegido al subir o, si no se eligió, la columna de la sábana
 
             const valorAsesor = reparto
                 ? ""
-                : datos.asesor ?? limpiar(asesorPorDefecto);
+                : limpiar(asesorPorDefecto) || datos.asesor || "";
 
             let { asesor, error:errorAsesor } = reparto
                 ? { asesor:reparto.siguiente() }

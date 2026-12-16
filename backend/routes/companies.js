@@ -1,6 +1,6 @@
 import { procesarEmpresas } from "../src/services/uploadService.js";
 import prisma from "../src/utils/prisma.js";
-import { BASES } from "../src/config/mapeoCampos.js";
+import { BASES, GRUPOS_ASESORES } from "../src/config/mapeoCampos.js";
 import {
     idValido,
     iniciarProgreso,
@@ -40,11 +40,11 @@ export default async function companiesRoutes(app){
 
 
 
-    // Grupos de asesores de una base con reparto automático (CCB-MAILING)
+    // Grupos de asesores para el reparto automático
 
-    app.get("/grupos", async(request)=>{
+    app.get("/grupos", async()=>{
 
-        const grupos = BASES[request.query.base]?.grupos || {};
+        const grupos = GRUPOS_ASESORES;
 
         const ids = Object.values(grupos).flat();
 
