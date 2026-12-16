@@ -47,10 +47,10 @@ sudo apt install -y git curl xz-utils
 sudo apt install -y postgresql
 
 # Node 22 solo para este proyecto, en /opt/node22 (no reemplaza el Node del sistema)
-curl -fsSL https://nodejs.org/dist/v22.12.0/node-v22.12.0-linux-x64.tar.xz -o /tmp/node22.tar.xz
+curl -fsSL https://nodejs.org/dist/v22.23.5/node-v22.23.5-linux-x64.tar.xz -o /tmp/node22.tar.xz
 sudo mkdir -p /opt/node22
 sudo tar -xJf /tmp/node22.tar.xz -C /opt/node22 --strip-components=1
-/opt/node22/bin/node -v          # v22.12.0
+/opt/node22/bin/node -v          # v22.23.5
 
 # Módulos de Apache para reenviar /api (si ya estaban activos no pasa nada)
 sudo a2enmod proxy proxy_http alias
