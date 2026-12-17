@@ -51,4 +51,4 @@ systemctl restart afiliaciones-backend
 sleep 2
 systemctl --no-pager --lines=5 status afiliaciones-backend
 
-echo "== Listo: $(git -C "$APP" log -1 --format='%h %s')"
+echo "== Listo: $(como_app git -C "$APP" log -1 --format='%h %s')"
