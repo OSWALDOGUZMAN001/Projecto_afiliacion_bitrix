@@ -165,7 +165,7 @@ Devuelve { companyId, contactId, empresa, contacto, advertencias }
 empresa / contacto: "Creada" | "Existente" | "Creado" | "Existente" | "" (no se pudo)
 */
 
-export async function vincularEmpresaYContacto(datos, asesor){
+export async function vincularEmpresaYContacto(datos, asesor, responsableId){
 
     const advertencias = [];
 
@@ -178,8 +178,8 @@ export async function vincularEmpresaYContacto(datos, asesor){
         contacto:""
     };
 
-    const responsable = asesor.bitrixResponsableId
-        ? { ASSIGNED_BY_ID:asesor.bitrixResponsableId }
+    const responsable = responsableId
+        ? { ASSIGNED_BY_ID:responsableId }
         : {};
 
 

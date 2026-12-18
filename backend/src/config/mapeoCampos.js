@@ -223,6 +223,21 @@ export const GRUPOS_ASESORES = {
 };
 
 
+// Opción que reparte entre los asesores de todos los grupos
+export const GRUPO_TODOS = "Todas las afiliaciones";
+
+
+/*
+Asesor de respaldo (ID de la tabla Asesor): 13 = Daniel Angel.
+- Si al asesor asignado no se le encuentra usuario en Bitrix, la tarjeta,
+  la empresa y el contacto quedan con Daniel Angel como responsable
+  (el registro se sigue contando para el asesor asignado).
+- Si el asesor escrito no está registrado ni existe en Bitrix,
+  la carga se asigna a Daniel Angel.
+*/
+export const ASESOR_RESPALDO_ID = 13;
+
+
 // (AFI) Asesor: se llena con el nombre del asesor asignado
 export const CAMPO_NOMBRE_ASESOR = "UF_CRM_66D62A1EDD402";
 

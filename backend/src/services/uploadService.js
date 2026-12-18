@@ -23,12 +23,14 @@ import {
 import {
     BASES,
     GRUPOS_ASESORES,
+    GRUPO_TODOS,
+    ASESOR_RESPALDO_ID,
     CAMPO_BASE_DATOS,
     CAMPO_ORIGEN
 } from "../config/mapeoCampos.js";
 
 
-function armarElemento(datos, camposBitrix, asesor, base){
+function armarElemento(datos, camposBitrix, asesor, base, responsableId){
 
     return {
 
@@ -38,8 +40,8 @@ function armarElemento(datos, camposBitrix, asesor, base){
 
         // Responsable: solo si el asesor tiene ID de Bitrix cargado;
         // si no, Bitrix deja como responsable al dueño del webhook
-        ...(asesor.bitrixResponsableId
-            ? { assignedById:asesor.bitrixResponsableId }
+        ...(responsableId
+            ? { assignedById:responsableId }
             : {}),
 
         ...camposBitrix,
@@ -197,9 +199,20 @@ Cada registro va al asesor del grupo con menos empresas creadas
 de la lista. Así el reparto queda parejo aunque se suban varias sábanas.
 */
 
+// Grupos para elegir al subir, incluido "Todas las afiliaciones"
+export function gruposDisponibles(){
+
+    return {
+        ...GRUPOS_ASESORES,
+        [GRUPO_TODOS]:[ ...new Set(Object.values(GRUPOS_ASESORES).flat()) ]
+    };
+
+}
+
+
 async function crearReparto(grupo, asesores){
 
-    const grupos = GRUPOS_ASESORES;
+    const grupos = gruposDisponibles();
 
     if(!grupos[grupo]){
 
@@ -335,8 +348,65 @@ export async function procesarEmpresas(
     // Asesores creados o completados con datos de Bitrix en esta carga
     const asesoresBitrix = [];
 
-    // Asesores sin responsable en Bitrix ya avisados (una advertencia por asesor)
+    // Asesores sin usuario en Bitrix ya buscados (una advertencia por asesor)
     const avisadosSinResponsable = new Set();
+
+    // Nombres no encontrados que se pasaron a Daniel Angel (una advertencia por nombre)
+    const avisadosRespaldo = new Set();
+
+
+    // ID de usuario de Bitrix del asesor. Si no lo tiene, se busca por
+    // nombre una sola vez por carga y se guarda.
+    async function idBitrix(asesor, registro){
+
+        if(asesor.bitrixResponsableId){
+            return asesor.bitrixResponsableId;
+        }
+
+        if(avisadosSinResponsable.has(asesor.id)){
+            return null;
+        }
+
+
+        const { usuario, error } = await buscarUsuarioBitrix(asesor.nombre);
+
+
+        if(!usuario){
+
+            avisadosSinResponsable.add(asesor.id);
+
+            const respaldo = asesores.find(a=>a.id === ASESOR_RESPALDO_ID);
+
+            advertencias.push({
+                ...registro,
+                campo:"Responsable",
+                valor:asesor.nombre,
+                motivo:asesor.id === ASESOR_RESPALDO_ID || !respaldo
+                    ? `${error}. Sus registros quedan a nombre del dueño del webhook`
+                    : `${error}. En Bitrix sus registros quedan con ${respaldo.nombre} como responsable`
+            });
+
+            return null;
+
+        }
+
+
+        const actualizado = await prisma.asesor.update({
+            where:{ id:asesor.id },
+            data:{ bitrixResponsableId:Number(usuario.ID) }
+        });
+
+        asesores[asesores.findIndex(a=>a.id === asesor.id)] = actualizado;
+
+        asesoresBitrix.push({
+            asesor:actualizado.nombre,
+            bitrixResponsableId:actualizado.bitrixResponsableId,
+            accion:"ID de Bitrix asignado"
+        });
+
+        return actualizado.bitrixResponsableId;
+
+    }
 
 
 
@@ -487,6 +557,36 @@ export async function procesarEmpresas(
             }
 
 
+            // No registrado ni en Bitrix: se asigna a Daniel Angel
+            // (si el nombre coincide con varios, se deja el error para corregirlo)
+
+            const respaldo = asesores.find(a=>a.id === ASESOR_RESPALDO_ID);
+
+            if(!asesor && respaldo && !/coincide con varios/.test(errorAsesor || "")){
+
+                asesor = respaldo;
+
+                const clave = valorAsesor || "(sin asesor)";
+
+                if(!avisadosRespaldo.has(clave)){
+
+                    avisadosRespaldo.add(clave);
+
+                    advertencias.push({
+                        ...registro,
+                        campo:"Asesor",
+                        valor:valorAsesor,
+                        motivo:(errorAsesor || (valorAsesor
+                            ? `El asesor "${valorAsesor}" no está registrado`
+                            : "Registro sin asesor asignado")) +
+                            `. Se asignó a ${respaldo.nombre}`
+                    });
+
+                }
+
+            }
+
+
             if(!asesor){
 
                 errores.push({
@@ -503,44 +603,13 @@ export async function procesarEmpresas(
 
 
 
-            // Asesor sin ID de Bitrix: se busca por nombre y se guarda el ID
+            // Responsable en Bitrix: el asesor; si no tiene usuario en
+            // Bitrix, Daniel Angel (el registro sigue contando para el asesor)
 
-            if(!asesor.bitrixResponsableId && !avisadosSinResponsable.has(asesor.id)){
+            let responsableId = await idBitrix(asesor, registro);
 
-                const { usuario, error } = await buscarUsuarioBitrix(asesor.nombre);
-
-
-                if(usuario){
-
-                    const actualizado = await prisma.asesor.update({
-                        where:{ id:asesor.id },
-                        data:{ bitrixResponsableId:Number(usuario.ID) }
-                    });
-
-                    asesores[asesores.indexOf(asesor)] = actualizado;
-
-                    asesor = actualizado;
-
-                    asesoresBitrix.push({
-                        asesor:asesor.nombre,
-                        bitrixResponsableId:asesor.bitrixResponsableId,
-                        accion:"ID de Bitrix asignado"
-                    });
-
-                }
-                else{
-
-                    avisadosSinResponsable.add(asesor.id);
-
-                    advertencias.push({
-                        ...registro,
-                        campo:"Responsable",
-                        valor:asesor.nombre,
-                        motivo:`${error}. Sus negociaciones quedan a nombre del dueño del webhook`
-                    });
-
-                }
-
+            if(!responsableId && respaldo && asesor.id !== respaldo.id){
+                responsableId = await idBitrix(respaldo, registro);
             }
 
 
@@ -575,7 +644,7 @@ export async function procesarEmpresas(
             // 6. Empresa y contacto (representante legal) en Bitrix.
             //    Si falla algo queda como advertencia y se sigue con el SPA.
 
-            const relacionados = await vincularEmpresaYContacto(datos, asesor);
+            const relacionados = await vincularEmpresaYContacto(datos, asesor, responsableId);
 
             for(const aviso of relacionados.advertencias){
                 advertencias.push({ ...registro, ...aviso });
@@ -587,7 +656,7 @@ export async function procesarEmpresas(
 
             const bitrixId = await crearElementoBitrix({
 
-                ...armarElemento(datos, camposBitrix, asesor, base),
+                ...armarElemento(datos, camposBitrix, asesor, base, responsableId),
 
                 ...(relacionados.companyId
                     ? { companyId:relacionados.companyId }

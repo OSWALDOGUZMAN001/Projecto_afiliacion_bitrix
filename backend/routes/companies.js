@@ -1,6 +1,6 @@
-import { procesarEmpresas } from "../src/services/uploadService.js";
+import { procesarEmpresas, gruposDisponibles } from "../src/services/uploadService.js";
 import prisma from "../src/utils/prisma.js";
-import { BASES, GRUPOS_ASESORES } from "../src/config/mapeoCampos.js";
+import { BASES } from "../src/config/mapeoCampos.js";
 import {
     idValido,
     iniciarProgreso,
@@ -44,7 +44,7 @@ export default async function companiesRoutes(app){
 
     app.get("/grupos", async()=>{
 
-        const grupos = GRUPOS_ASESORES;
+        const grupos = gruposDisponibles();
 
         const ids = Object.values(grupos).flat();
 
