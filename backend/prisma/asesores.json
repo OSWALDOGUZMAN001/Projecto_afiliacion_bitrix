@@ -10,6 +10,6 @@
   { "id": 9,  "nombre": "Alexander Prieto",  "bitrixResponsableId": null },
   { "id": 10, "nombre": "Santiago Valencia", "bitrixResponsableId": 419751 },
   { "id": 11, "nombre": "Javier Garcia",     "bitrixResponsableId": 452481 },
-  { "id": 12, "nombre": "Ivan Gutierrez",    "bitrixResponsableId": null },
+  { "id": 12, "nombre": "Ivan Rodriguez",    "bitrixResponsableId": 116634 },
   { "id": 13, "nombre": "Daniel Angel",      "bitrixResponsableId": 406781 }
 ]

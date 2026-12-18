@@ -218,7 +218,7 @@ entre sus asesores, o se elige un asesor específico para toda la carga.
 export const GRUPOS_ASESORES = {
     // Paola Garcia, William Quintero, Carlos Casas, Javier Garcia
     "Afiliaciones 1":[ 1, 2, 4, 11 ],
-    // Mateo Ardila, Felipe Montenegro, Santiago Valencia, Ivan Gutierrez
+    // Mateo Ardila, Felipe Montenegro, Santiago Valencia, Ivan Rodriguez
     "Afiliaciones 2":[ 7, 8, 10, 12 ]
 };
 
