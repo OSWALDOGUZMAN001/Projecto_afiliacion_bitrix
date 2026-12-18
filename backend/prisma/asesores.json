@@ -1,6 +1,6 @@
 [
   { "id": 1,  "nombre": "Paola Garcia",      "bitrixResponsableId": null },
-  { "id": 2,  "nombre": "Willian Quintero",  "bitrixResponsableId": null },
+  { "id": 2,  "nombre": "William Quintero",  "bitrixResponsableId": 277  },
   { "id": 3,  "nombre": "Juliana Perez",     "bitrixResponsableId": null },
   { "id": 4,  "nombre": "Carlos Casas",      "bitrixResponsableId": null },
   { "id": 5,  "nombre": "Laura Jimenez",     "bitrixResponsableId": null },
