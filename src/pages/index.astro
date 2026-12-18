@@ -2,8 +2,7 @@
 import Layout from "../layouts/Layout.astro";
 
 import Header from "../components/Header";
-import Dashboard from "../components/Dashboard";
-import UploadCSV from "../components/UploadCSV";
+import PanelBases from "../components/PanelBases";
 ---
 
 
@@ -16,17 +15,7 @@ import UploadCSV from "../components/UploadCSV";
 <Header client:load />
 
 
-<Dashboard client:load />
-
-
-
-<div class="card upload-section">
-
-
-<UploadCSV client:load />
-
-
-</div>
+<PanelBases client:load />
 
 
 </div>
