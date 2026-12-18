@@ -216,7 +216,7 @@ Al subir se elige un grupo y los registros se reparten automáticamente
 entre sus asesores, o se elige un asesor específico para toda la carga.
 */
 export const GRUPOS_ASESORES = {
-    // Paola Garcia, Willian Quintero, Carlos Casas, Javier Garcia
+    // Paola Garcia, William Quintero, Carlos Casas, Javier Garcia
     "Afiliaciones 1":[ 1, 2, 4, 11 ],
     // Mateo Ardila, Felipe Montenegro, Santiago Valencia, Ivan Gutierrez
     "Afiliaciones 2":[ 7, 8, 10, 12 ]
