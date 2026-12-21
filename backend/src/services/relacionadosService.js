@@ -188,9 +188,9 @@ export async function vincularEmpresaYContacto(datos, asesor, responsableId){
 
     try{
 
-        resultado.companyId = await buscarEntidadBitrix("company", {
-            [EMPRESA.campos.nit]:datos.nit
-        });
+        resultado.companyId = await buscarEntidadBitrix(
+            "company", EMPRESA.campos.nit, datos.nit
+        );
 
 
         if(resultado.companyId){
@@ -267,9 +267,9 @@ export async function vincularEmpresaYContacto(datos, asesor, responsableId){
         ) ?? datos.documentoRepLegal;
 
 
-        resultado.contactId = await buscarEntidadBitrix("contact", {
-            [CONTACTO.campos.documentoRepLegal]:documento
-        });
+        resultado.contactId = await buscarEntidadBitrix(
+            "contact", CONTACTO.campos.documentoRepLegal, documento
+        );
 
 
         if(resultado.contactId){

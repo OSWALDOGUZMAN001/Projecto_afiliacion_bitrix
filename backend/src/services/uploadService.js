@@ -727,8 +727,12 @@ export async function procesarEmpresas(
                 asesor:asesor.nombre,
                 bitrixId:String(bitrixId),
                 enlace:urlElemento(bitrixId),
-                empresa:relacionados.empresa || "No creada",
-                contacto:relacionados.contacto || "No creado"
+                empresa:relacionados.empresa
+                    ? `${relacionados.empresa} (ID ${relacionados.companyId})`
+                    : "No creada",
+                contacto:relacionados.contacto
+                    ? `${relacionados.contacto} (ID ${relacionados.contactId})`
+                    : "No creado"
             });
 
 

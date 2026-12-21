@@ -228,15 +228,47 @@ async function llamarBitrix(metodo, datos){
 
 // Devuelve el ID del primer registro que cumple el filtro, o null
 
-export async function buscarEntidadBitrix(tipo, filtro){
+// "900.313.728-1", "0009003137281", 9003137281 -> "9003137281"
+function soloDigitos(valor){
+
+    return String(valor ?? "")
+        .replace(/\.0+$/, "")
+        .replace(/\D/g, "")
+        .replace(/^0+/, "");
+
+}
+
+
+/*
+Busca un registro cuyo campo sea EXACTAMENTE el documento indicado
+(se comparan solo los dígitos). Devuelve su ID o null.
+
+Se pide a Bitrix con "=" (igual), y además se revisa cada resultado:
+si Bitrix devolviera otros registros (filtro aproximado o ignorado),
+no se vinculan.
+*/
+
+export async function buscarEntidadBitrix(tipo, campo, valor){
+
+    const buscado = soloDigitos(valor);
+
+    if(!buscado){
+        return null;
+    }
+
 
     const { result } = await llamarBitrix(`crm.${tipo}.list`, {
-        filter:filtro,
-        select:[ "ID" ],
+        filter:{ [`=${campo}`]:valor },
+        select:[ "ID", campo ],
         order:{ ID:"ASC" }
     });
 
-    return result?.[0]?.ID ? Number(result[0].ID) : null;
+
+    const encontrado = (result || []).find(
+        r=>soloDigitos(Array.isArray(r[campo]) ? r[campo][0] : r[campo]) === buscado
+    );
+
+    return encontrado ? Number(encontrado.ID) : null;
 
 }
 
