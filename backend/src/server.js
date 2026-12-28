@@ -10,8 +10,8 @@ import asesoresRoutes from "../routes/asesores.js";
 const app = Fastify({
     logger:true,
 
-    // CSV grandes llegan como JSON
-    bodyLimit:20 * 1024 * 1024
+    // Archivos grandes llegan como JSON (8000+ filas ~ 6 MB en formato compacto)
+    bodyLimit:60 * 1024 * 1024
 });
 
 

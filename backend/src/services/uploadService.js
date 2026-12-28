@@ -297,6 +297,8 @@ asesorPorDefecto:  asesor específico (ID o nombre) para toda la carga
 grupo:             grupo de asesores para repartir la carga
                    (si no viene ninguno de los dos, se usa la columna "asesor")
 alAvanzar:         se llama después de cada fila con el avance (barra de progreso)
+debeCancelar:      se consulta antes de cada fila; si devuelve true la carga
+                   se detiene (lo ya creado queda guardado)
 */
 
 export async function procesarEmpresas(
@@ -311,7 +313,9 @@ export async function procesarEmpresas(
 
     grupo,
 
-    alAvanzar = ()=>{}
+    alAvanzar = ()=>{},
+
+    debeCancelar = ()=>false
 
 ){
 
@@ -428,7 +432,19 @@ export async function procesarEmpresas(
 
 
 
+    let cancelado = false;
+
+
     for(const [index, fila] of empresas.entries()){
+
+
+        if(debeCancelar()){
+
+            cancelado = true;
+
+            break;
+
+        }
 
 
         // Fila 1 del archivo son los encabezados
@@ -794,6 +810,11 @@ export async function procesarEmpresas(
         cargaId:carga.id,
 
         base,
+
+        // Detenida por el usuario antes de terminar
+        cancelado,
+
+        procesados:creados.length + omitidos.length + duplicados.length + errores.length,
 
         grupo:reparto?.grupo || null,
 

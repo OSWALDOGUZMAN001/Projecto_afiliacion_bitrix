@@ -28,6 +28,118 @@ export default function UploadCSV({ base }) {
     // Avance de la carga en curso: { total, procesados, creados, ... }
     const [progreso, setProgreso] = useState(null);
 
+    // ID de la carga que se procesa en el servidor (se consulta su avance)
+    const [idCarga, setIdCarga] = useState(null);
+
+
+    // Al abrir la página: si hay una carga de esta base en proceso, se retoma
+    useEffect(()=>{
+
+        fetch(`${API_URL}/en-curso`)
+            .then(r=>r.json())
+            .then(c=>{
+
+                if(c.id && c.base === base){
+                    setProcesando(true);
+                    setProgreso(c);
+                    setIdCarga(c.id);
+                }
+
+            })
+            .catch(()=>{});
+
+    }, [base]);
+
+
+    // Mientras hay una carga en el servidor: avance cada 2 s y,
+    // al terminar, el resultado completo
+    useEffect(()=>{
+
+        if(!idCarga){
+            return;
+        }
+
+
+        let activo = true;
+
+        let pidiendoResultado = false;
+
+
+        async function consultar(){
+
+            if(pidiendoResultado){
+                return;
+            }
+
+            try{
+
+                const avance = await (await fetch(`${API_URL}/progreso/${idCarga}`)).json();
+
+                if(!activo){
+                    return;
+                }
+
+
+                if(avance.encontrado === false){
+
+                    setResultado({
+                        success:false,
+                        error:"La carga ya no está en el servidor (puede que se haya reiniciado). " +
+                            "Vuelva a subir el archivo: los NIT ya creados saldrán como duplicados y se seguirá con los que faltan."
+                    });
+
+                    terminarSeguimiento();
+
+                    return;
+
+                }
+
+
+                setProgreso(avance);
+
+
+                if(avance.terminado){
+
+                    pidiendoResultado = true;
+
+                    const data = await (await fetch(`${API_URL}/progreso/${idCarga}/resultado`)).json();
+
+                    if(!activo){
+                        return;
+                    }
+
+                    setResultado(data);
+
+                    if(data.success){
+                        window.dispatchEvent(
+                            new CustomEvent("carga-finalizada", { detail:{ base } })
+                        );
+                    }
+
+                    terminarSeguimiento();
+
+                }
+
+            }
+            catch{
+                // Sin conexión momentánea: se intenta en la siguiente consulta
+                pidiendoResultado = false;
+            }
+
+        }
+
+
+        consultar();
+
+        const intervalo = setInterval(consultar, 2000);
+
+        return ()=>{
+            activo = false;
+            clearInterval(intervalo);
+        };
+
+    }, [idCarga]);
+
     // Asignación de asesores:
     // grupo = nombre del grupo (reparto automático) o ASESOR_ESPECIFICO
     const [grupos, setGrupos] = useState([]);
@@ -384,157 +496,113 @@ export default function UploadCSV({ base }) {
         const idProgreso =
             Date.now().toString(36) + Math.random().toString(36).slice(2, 10);
 
+
+        // Formato compacto: los nombres de columna van una sola vez
+        // (un archivo de 8000 filas pasa de ~15 MB a ~6 MB)
+        const columnas = [ ...new Set(empresas.flatMap(e=>Object.keys(e))) ];
+
+        const filas = empresas.map(e=>columnas.map(c=>e[c] ?? ""));
+
+
+        setResultado(null);
+
+        setProcesando(true);
+
         setProgreso({ total:empresas.length, procesados:0 });
-
-        // Se consulta el avance cada segundo mientras el backend procesa
-        const consultaAvance = setInterval(async()=>{
-
-            try{
-
-                const r = await fetch(`${API_URL}/progreso/${idProgreso}`);
-
-                const avance = await r.json();
-
-                if(avance.total){
-                    setProgreso(avance);
-                }
-
-            }
-            catch{
-                // Sin conexión momentánea: se intenta en el siguiente segundo
-            }
-
-        }, 1000);
 
 
         try{
 
+            const response = await fetch(API_URL, {
 
-            setProcesando(true);
+                method:"POST",
 
+                headers:{ "Content-Type":"application/json" },
 
+                body:JSON.stringify({
 
+                    nombreArchivo:archivo.name,
 
-            const response =
+                    base,
 
-            await fetch(
+                    idProgreso,
 
-                API_URL,
+                    // Grupo: reparto automático entre sus asesores
+                    grupo:grupo !== ASESOR_ESPECIFICO ? grupo : null,
 
-                {
+                    // Asesor específico para toda la carga
+                    asesorId:grupo === ASESOR_ESPECIFICO ? asesorId.trim() : null,
 
-                    method:"POST",
+                    columnas,
 
+                    filas
 
-                    headers:{
-
-                        "Content-Type":
-                        "application/json"
-
-                    },
-
-
-                    body:
-
-                    JSON.stringify({
-
-                        nombreArchivo:
-                        archivo.name,
-
-
-                        base,
-
-
-                        idProgreso,
-
-
-                        // Grupo: reparto automático entre sus asesores
-                        grupo:
-                        grupo !== ASESOR_ESPECIFICO ? grupo : null,
-
-
-                        // Asesor específico para toda la carga
-                        asesorId:
-                        grupo === ASESOR_ESPECIFICO ? asesorId.trim() : null,
-
-
-                        empresas
-
-                    })
-
-                }
-
-            );
-
-
-
-
-
-
-            const data =
-                await response.json();
-
-
-
-
-
-            console.log(
-                "RESPUESTA BACKEND:",
-                data
-            );
-
-
-
-            setResultado(data);
-
-
-            // Avisar al Dashboard para actualizar las tarjetas
-            if(data.success){
-
-                window.dispatchEvent(
-                    new CustomEvent("carga-finalizada", { detail:{ base } })
-                );
-
-            }
-
-
-
-        }
-
-        catch(error){
-
-
-
-            console.error(
-                error
-            );
-
-
-
-            setResultado({
-
-                success:false,
-
-                error:
-                "No se pudo conectar con el servidor"
+                })
 
             });
 
 
+            const data = response.status === 413
+                ? { success:false, error:"El archivo es demasiado grande para enviarlo de una vez" }
+                : await response.json();
+
+
+            if(!data.success){
+
+                setResultado(data);
+
+                terminarSeguimiento();
+
+                return;
+
+            }
+
+
+            // La carga sigue en el servidor: se consulta su avance
+            setIdCarga(data.idProgreso);
+
+        }
+        catch(error){
+
+            console.error(error);
+
+            setResultado({
+                success:false,
+                error:"No se pudo conectar con el servidor"
+            });
+
+            terminarSeguimiento();
 
         }
 
+    }
 
-        finally{
 
-            clearInterval(consultaAvance);
 
-            setProcesando(false);
+    function terminarSeguimiento(){
 
-            setProgreso(null);
+        setIdCarga(null);
 
+        setProcesando(false);
+
+        setProgreso(null);
+
+    }
+
+
+
+    async function detenerCarga(){
+
+        if(!idCarga || !confirm("¿Detener la carga? Lo que ya se creó en Bitrix se conserva.")){
+            return;
         }
 
+        try{
+            await fetch(`${API_URL}/progreso/${idCarga}/cancelar`, { method:"POST" });
+        }
+        catch{
+            alert("No se pudo conectar con el servidor");
+        }
 
     }
 
@@ -852,7 +920,12 @@ procesando
 
 
 
-{procesando && progreso && <BarraProgreso progreso={progreso} />}
+{procesando && progreso && (
+    <BarraProgreso
+        progreso={progreso}
+        onDetener={idCarga ? detenerCarga : null}
+    />
+)}
 
 
 
@@ -941,6 +1014,16 @@ function ResumenCarga({ resultado }){
     return (
 
 <>
+
+
+{resultado.cancelado && (
+
+<p className="aviso-detenida">
+Carga detenida: se procesaron {resultado.procesados.toLocaleString("es-CO")} de {resultado.total.toLocaleString("es-CO")} registros.
+Lo creado se conserva; para seguir, suba el mismo archivo y los ya cargados saldrán como duplicados.
+</p>
+
+)}
 
 
 <div className="result-grid">
@@ -1128,11 +1211,44 @@ Columnas del archivo que no se envían a Bitrix ({resultado.columnas.noMapeadas.
 
 
 
+// Filas que se muestran en pantalla; el resto se descarga en CSV
+const MAX_FILAS_TABLA = 300;
+
+
+// Descarga la lista completa como CSV (se abre en Excel, separado por ;)
+function descargarCSV(titulo, filas, columnas){
+
+    const celda = v=>`"${String(v ?? "").replace(/"/g, '""')}"`;
+
+    const contenido = [
+        columnas.map(([, nombre])=>celda(nombre)).join(";"),
+        ...filas.map(f=>columnas.map(([clave])=>celda(f[clave])).join(";"))
+    ].join("\r\n");
+
+    // BOM para que Excel lea bien las tildes
+    const blob = new Blob([ "\uFEFF" + contenido ], { type:"text/csv;charset=utf-8" });
+
+    const enlace = document.createElement("a");
+
+    enlace.href = URL.createObjectURL(blob);
+
+    enlace.download = `${titulo.replace(/[^\wáéíóúñÁÉÍÓÚÑ -]+/g, "").trim() || "detalle"}.csv`;
+
+    enlace.click();
+
+    URL.revokeObjectURL(enlace.href);
+
+}
+
+
 function TablaDetalle({ titulo, filas, columnas }){
 
 
     if(!filas || filas.length === 0)
         return null;
+
+
+    const visibles = filas.slice(0, MAX_FILAS_TABLA);
 
 
     return (
@@ -1141,8 +1257,21 @@ function TablaDetalle({ titulo, filas, columnas }){
 
 
 <h4>
-{titulo} ({filas.length})
+{titulo} ({filas.length.toLocaleString("es-CO")})
 </h4>
+
+
+<p className="detalle-acciones">
+
+{filas.length > MAX_FILAS_TABLA && (
+    <span>Se muestran los primeros {MAX_FILAS_TABLA}. </span>
+)}
+
+<button type="button" onClick={()=>descargarCSV(titulo, filas, columnas)}>
+Descargar lista completa (CSV)
+</button>
+
+</p>
 
 
 <div className="table-container">
@@ -1162,7 +1291,7 @@ columnas.map(([clave,nombre])=>(
 
 <tbody>
 {
-filas.map((fila,index)=>(
+visibles.map((fila,index)=>(
 <tr key={index}>
 {
 columnas.map(([clave])=>(
@@ -1196,13 +1325,39 @@ fila[clave]
 
 
 
-// Barra de avance mientras el backend crea los registros en Bitrix
 
-function BarraProgreso({ progreso }){
+// "1 h 25 min", "12 min", "menos de 1 min"
+function formatoTiempo(ms){
 
-    const { total, procesados = 0 } = progreso;
+    const minutos = Math.round(ms / 60000);
 
-    const porcentaje = total ? Math.round(procesados * 100 / total) : 0;
+    if(minutos < 1){
+        return "menos de 1 min";
+    }
+
+    const horas = Math.floor(minutos / 60);
+
+    return horas
+        ? `${horas} h ${minutos % 60} min`
+        : `${minutos} min`;
+
+}
+
+
+
+
+// Barra de avance mientras el servidor crea los registros en Bitrix
+
+function BarraProgreso({ progreso, onDetener }){
+
+    const { total, procesados = 0, transcurridoMs } = progreso;
+
+    const porcentaje = total ? Math.floor(procesados * 100 / total) : 0;
+
+    // Tiempo restante según el ritmo hasta ahora (desde el 5.º registro)
+    const restante = transcurridoMs && procesados >= 5 && procesados < total
+        ? transcurridoMs / procesados * (total - procesados)
+        : null;
 
 
     return (
@@ -1214,11 +1369,13 @@ function BarraProgreso({ progreso }){
 
 <span>
 
-{procesados === 0
-    ? "Preparando la carga..."
-    : procesados < total
-        ? `${procesados} de ${total} registros procesados`
-        : "Terminando..."}
+{progreso.cancelando
+    ? "Deteniendo la carga..."
+    : procesados === 0
+        ? "Preparando la carga..."
+        : procesados < total
+            ? `${procesados.toLocaleString("es-CO")} de ${total.toLocaleString("es-CO")} registros procesados`
+            : "Terminando..."}
 
 </span>
 
@@ -1252,12 +1409,26 @@ aria-valuenow={porcentaje}
 
 <span>Errores: {progreso.errores}</span>
 
+{restante !== null && <span>Tiempo restante aprox.: {formatoTiempo(restante)}</span>}
+
 </div>
 
 )}
 
 
-<small>Puede tardar unos segundos por registro. No cierre ni recargue la página.</small>
+<small>
+La carga se procesa en el servidor: puede cerrar o recargar esta página y,
+al volver a abrirla, verá el avance.
+</small>
+
+
+{onDetener && !progreso.cancelando && (
+
+<button type="button" className="boton-detener" onClick={onDetener}>
+Detener carga
+</button>
+
+)}
 
 
 </div>
@@ -1265,3 +1436,4 @@ aria-valuenow={porcentaje}
     );
 
 }
+

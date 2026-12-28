@@ -216,3 +216,25 @@ mysql -e "DROP DATABASE afiliaciones; DROP USER 'afiliaciones'@'localhost';"
 rm -rf /opt/afiliaciones-bitrix /opt/node22
 userdel -r afiliaciones
 ```
+
+## Archivos grandes (miles de registros)
+
+- La carga se procesa **en segundo plano en el servidor**: la página puede
+  cerrarse o recargarse; al volver a abrirla se ve el avance. Hay un botón
+  **Detener carga** (lo ya creado se conserva).
+- Solo se procesa **una carga a la vez** (para no pasar el límite de llamadas
+  de Bitrix). Si se intenta otra, la página avisa cuál está en curso.
+- Bitrix permite unas 2 llamadas por segundo y cada registro usa unas 4
+  (buscar empresa, buscar contacto, crearlos y crear el elemento): cuente
+  **unos 2 segundos por registro** (8.000 registros ≈ 4 a 5 horas). Si Bitrix
+  responde "límite de llamadas", el backend espera y reintenta solo.
+- **No reinicie el backend** (`systemctl restart afiliaciones-backend` ni
+  `actualizar.sh`) mientras haya una carga: se detendría. Si pasa, suba el
+  mismo archivo otra vez: los NIT ya creados salen como duplicados y sigue con
+  los que faltan.
+- Límite del archivo: 60 MB (Apache `LimitRequestBody` y Fastify `bodyLimit`).
+  Si cambia `deploy/afiliaciones-apache.conf`, ejecute
+  `apache2ctl configtest && systemctl reload apache2`.
+- Para ver cada registro enviado a Bitrix en el log, agregue `BITRIX_DEBUG=1`
+  en `backend/.env` y reinicie el backend (por defecto no se registra, para no
+  llenar el log en cargas grandes).
