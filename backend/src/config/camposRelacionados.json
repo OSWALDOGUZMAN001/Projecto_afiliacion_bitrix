@@ -1,0 +1,4978 @@
+{
+ "Contactos": [
+  {
+   "codigo": "UF_CRM_1604195716963",
+   "nombre": "Nivel académico (BE)",
+   "tipo": "enumeration",
+   "multiple": false,
+   "opciones": [
+    {
+     "ID": "2901",
+     "VALUE": "Básica Primaria (1-5)"
+    },
+    {
+     "ID": "2903",
+     "VALUE": "Básica Secundaria (6-9)"
+    },
+    {
+     "ID": "2905",
+     "VALUE": "Bachiller Académico (10-11)"
+    },
+    {
+     "ID": "2907",
+     "VALUE": "Técnico Laboral"
+    },
+    {
+     "ID": "2909",
+     "VALUE": "Técnico Profesional"
+    },
+    {
+     "ID": "2911",
+     "VALUE": "Tecnológica"
+    },
+    {
+     "ID": "2913",
+     "VALUE": "Universitaria"
+    },
+    {
+     "ID": "2915",
+     "VALUE": "Especialización"
+    },
+    {
+     "ID": "2917",
+     "VALUE": "Maestría"
+    },
+    {
+     "ID": "2919",
+     "VALUE": "Doctorado"
+    }
+   ]
+  },
+  {
+   "codigo": "UF_CRM_1604262990",
+   "nombre": "Categoría Afiliado",
+   "tipo": "enumeration",
+   "multiple": false,
+   "opciones": [
+    {
+     "ID": "69",
+     "VALUE": "Categoría A"
+    },
+    {
+     "ID": "71",
+     "VALUE": "Categoría B"
+    },
+    {
+     "ID": "73",
+     "VALUE": "Categoría C"
+    },
+    {
+     "ID": "75",
+     "VALUE": "Categoría D"
+    }
+   ]
+  },
+  {
+   "codigo": "UF_CRM_1604263056",
+   "nombre": "Fecha de Nacimiento",
+   "tipo": "date",
+   "multiple": false
+  },
+  {
+   "codigo": "UF_CRM_1604264698425",
+   "nombre": "Total de hijos",
+   "tipo": "double",
+   "multiple": false
+  },
+  {
+   "codigo": "UF_CRM_1606929331",
+   "nombre": "Documento de identidad DEF",
+   "tipo": "double",
+   "multiple": false
+  },
+  {
+   "codigo": "UF_CRM_1607006738",
+   "nombre": "CONSULTAS PRQSF",
+   "tipo": "string",
+   "multiple": false
+  },
+  {
+   "codigo": "UF_CRM_1608658778",
+   "nombre": "Estado de afiliación",
+   "tipo": "enumeration",
+   "multiple": false,
+   "opciones": [
+    {
+     "ID": "1141",
+     "VALUE": "Activo"
+    },
+    {
+     "ID": "1143",
+     "VALUE": "Inactivo"
+    },
+    {
+     "ID": "1145",
+     "VALUE": "Reportado"
+    },
+    {
+     "ID": "1147",
+     "VALUE": "Muerte"
+    }
+   ]
+  },
+  {
+   "codigo": "UF_CRM_1608659202",
+   "nombre": "Tiene Beneficiarios",
+   "tipo": "boolean",
+   "multiple": false
+  },
+  {
+   "codigo": "UF_CRM_1608659466",
+   "nombre": "Total conyuges",
+   "tipo": "double",
+   "multiple": false
+  },
+  {
+   "codigo": "UF_CRM_1608660129",
+   "nombre": "Tipo de contrato",
+   "tipo": "enumeration",
+   "multiple": false,
+   "opciones": [
+    {
+     "ID": "1149",
+     "VALUE": "Fijo"
+    },
+    {
+     "ID": "1151",
+     "VALUE": "Indefinido"
+    },
+    {
+     "ID": "1381",
+     "VALUE": "Obra o Labor"
+    }
+   ]
+  },
+  {
+   "codigo": "UF_CRM_1608670997",
+   "nombre": "Segundo Apellido",
+   "tipo": "string",
+   "multiple": false
+  },
+  {
+   "codigo": "UF_CRM_1608750534",
+   "nombre": "Tipo de Documento DEF",
+   "tipo": "enumeration",
+   "multiple": false,
+   "opciones": [
+    {
+     "ID": "1351",
+     "VALUE": "Cédula de Ciudadanía"
+    },
+    {
+     "ID": "1355",
+     "VALUE": "Cedula de extranjería"
+    },
+    {
+     "ID": "1357",
+     "VALUE": "Pasaporte"
+    },
+    {
+     "ID": "1349",
+     "VALUE": "Permiso especial de permanencia"
+    },
+    {
+     "ID": "1353",
+     "VALUE": "Tarjeta de identidad"
+    },
+    {
+     "ID": "12089",
+     "VALUE": "NIT"
+    },
+    {
+     "ID": "12091",
+     "VALUE": "Registro de nacimiento"
+    },
+    {
+     "ID": "1359",
+     "VALUE": "Otros Documentos"
+    }
+   ]
+  },
+  {
+   "codigo": "UF_CRM_1608751211",
+   "nombre": "Estado Civil",
+   "tipo": "enumeration",
+   "multiple": false,
+   "opciones": [
+    {
+     "ID": "1223",
+     "VALUE": "Soltero"
+    },
+    {
+     "ID": "1225",
+     "VALUE": "Casado"
+    },
+    {
+     "ID": "1227",
+     "VALUE": "Viudo"
+    },
+    {
+     "ID": "1229",
+     "VALUE": "Divorciado"
+    },
+    {
+     "ID": "1231",
+     "VALUE": "Unión Libre"
+    },
+    {
+     "ID": "1329",
+     "VALUE": "Separado"
+    }
+   ]
+  },
+  {
+   "codigo": "UF_CRM_1608751323",
+   "nombre": "Tipo de cotizante",
+   "tipo": "enumeration",
+   "multiple": false,
+   "opciones": [
+    {
+     "ID": "1245",
+     "VALUE": "Afiliado con requisitos cumplidos para pension"
+    },
+    {
+     "ID": "1247",
+     "VALUE": "Afiliado participe"
+    },
+    {
+     "ID": "1249",
+     "VALUE": "Aportante régimen subsidio"
+    },
+    {
+     "ID": "1251",
+     "VALUE": "Aprendiz SENA"
+    },
+    {
+     "ID": "1253",
+     "VALUE": "Beneficiario del programa de reincorporación según decreto 899 de 2017"
+    },
+    {
+     "ID": "1255",
+     "VALUE": "Beneficiario fondo de solidaridad pensional"
+    },
+    {
+     "ID": "1257",
+     "VALUE": "Beneficiario. mecanismo protección al cesante"
+    },
+    {
+     "ID": "1259",
+     "VALUE": "Concejal Edil. Honorarios amparado salud"
+    },
+    {
+     "ID": "1261",
+     "VALUE": "Concejal municipal. Honorarios amparado salud"
+    },
+    {
+     "ID": "1263",
+     "VALUE": "Concejal municipal. Honorarios no amparados por salud"
+    },
+    {
+     "ID": "1265",
+     "VALUE": "Cooperador o pre OCCP. de traba. Asociación"
+    },
+    {
+     "ID": "1267",
+     "VALUE": "Cotizante de pago solo salud"
+    },
+    {
+     "ID": "1269",
+     "VALUE": "Cotizante independiente. Sin ingreso"
+    },
+    {
+     "ID": "1271",
+     "VALUE": "Dependiente"
+    },
+    {
+     "ID": "1273",
+     "VALUE": "Dependiente ent o Univ. publica"
+    },
+    {
+     "ID": "1275",
+     "VALUE": "Dependiente. Ent. Benef. Sist. Gral. Parti"
+    },
+    {
+     "ID": "1277",
+     "VALUE": "Desempleado con subsidio"
+    },
+    {
+     "ID": "1279",
+     "VALUE": "EDIL juntas administración local no beneficiaria del fondo de solidaridad pensional"
+    },
+    {
+     "ID": "1281",
+     "VALUE": "Empleada domestica"
+    },
+    {
+     "ID": "1283",
+     "VALUE": "Estudiante (régimen especial)"
+    },
+    {
+     "ID": "1285",
+     "VALUE": "Estudiante postgrado salud"
+    },
+    {
+     "ID": "1287",
+     "VALUE": "Estudiantes de prácticas laborales en el sector publico"
+    },
+    {
+     "ID": "1289",
+     "VALUE": "Exempleado público con reconocimiento S/VI"
+    },
+    {
+     "ID": "1291",
+     "VALUE": "Exempleado publico vinculado x empleado principal"
+    },
+    {
+     "ID": "1293",
+     "VALUE": "Funcionario público sin tope máximo. IBC"
+    },
+    {
+     "ID": "1295",
+     "VALUE": "Independiente"
+    },
+    {
+     "ID": "1297",
+     "VALUE": "Independiente agremiado"
+    },
+    {
+     "ID": "1299",
+     "VALUE": "Independiente con contrato de prestación de servicios"
+    },
+    {
+     "ID": "1301",
+     "VALUE": "Independiente voluntario a riesgos laborales"
+    },
+    {
+     "ID": "1303",
+     "VALUE": "Madre comunitaria con cobertura"
+    },
+    {
+     "ID": "1305",
+     "VALUE": "Madre comunitaria sin cobertura familiar"
+    },
+    {
+     "ID": "1307",
+     "VALUE": "No se encuentra"
+    },
+    {
+     "ID": "1309",
+     "VALUE": "Pensionado"
+    },
+    {
+     "ID": "1311",
+     "VALUE": "Pensionado x sustitución"
+    },
+    {
+     "ID": "1313",
+     "VALUE": "Plan 25 años"
+    },
+    {
+     "ID": "1315",
+     "VALUE": "Profesor establecimientos particular"
+    },
+    {
+     "ID": "1317",
+     "VALUE": "Pre pensionado de entidad en liquidación"
+    }
+   ]
+  },
+  {
+   "codigo": "UF_CRM_1609546532",
+   "nombre": "Dirección DEF",
+   "tipo": "string",
+   "multiple": false
+  },
+  {
+   "codigo": "UF_CRM_1609546713",
+   "nombre": "Ciudad",
+   "tipo": "string",
+   "multiple": false
+  },
+  {
+   "codigo": "UF_CRM_1609546787",
+   "nombre": "Capacidad del trabajador",
+   "tipo": "enumeration",
+   "multiple": false,
+   "opciones": [
+    {
+     "ID": "1383",
+     "VALUE": "Normal"
+    }
+   ]
+  },
+  {
+   "codigo": "UF_CRM_1609547018",
+   "nombre": "Sexo",
+   "tipo": "enumeration",
+   "multiple": false,
+   "opciones": [
+    {
+     "ID": "1385",
+     "VALUE": "Femenino"
+    },
+    {
+     "ID": "1387",
+     "VALUE": "Masculino"
+    },
+    {
+     "ID": "2799",
+     "VALUE": "Prefiero no responder"
+    }
+   ]
+  },
+  {
+   "codigo": "UF_CRM_1609547189",
+   "nombre": "Tipo Vivienda",
+   "tipo": "enumeration",
+   "multiple": false,
+   "opciones": [
+    {
+     "ID": "1389",
+     "VALUE": "Arrendada"
+    },
+    {
+     "ID": "1391",
+     "VALUE": "Familiar"
+    },
+    {
+     "ID": "1393",
+     "VALUE": "No"
+    },
+    {
+     "ID": "1395",
+     "VALUE": "Propia"
+    }
+   ]
+  },
+  {
+   "codigo": "UF_CRM_1622148707",
+   "nombre": "Primer apellido",
+   "tipo": "string",
+   "multiple": false
+  },
+  {
+   "codigo": "UF_CRM_1622154160",
+   "nombre": "Personas a Cargo",
+   "tipo": "double",
+   "multiple": false
+  },
+  {
+   "codigo": "UF_CRM_1622154285",
+   "nombre": "NIT o Cédula_",
+   "tipo": "double",
+   "multiple": false
+  },
+  {
+   "codigo": "UF_CRM_1664806715841",
+   "nombre": "Email",
+   "tipo": "string",
+   "multiple": false
+  },
+  {
+   "codigo": "UF_CRM_1664806912320",
+   "nombre": "Fecha de terminacion",
+   "tipo": "date",
+   "multiple": false
+  },
+  {
+   "codigo": "UF_CRM_1664806933961",
+   "nombre": "Fecha de Afiliación",
+   "tipo": "date",
+   "multiple": false
+  },
+  {
+   "codigo": "UF_CRM_1664814353928",
+   "nombre": "NIT",
+   "tipo": "string",
+   "multiple": false
+  },
+  {
+   "codigo": "UF_CRM_1666800271505",
+   "nombre": "Numero de afiliados",
+   "tipo": "string",
+   "multiple": false
+  },
+  {
+   "codigo": "UF_CRM_1666800499964",
+   "nombre": "Total de afiliados",
+   "tipo": "double",
+   "multiple": false
+  },
+  {
+   "codigo": "UF_CRM_1681486585",
+   "nombre": "Documento de identidad del trabajador (CC)",
+   "tipo": "string",
+   "multiple": false
+  },
+  {
+   "codigo": "UF_CRM_1697654881852",
+   "nombre": "Ingresos Flia. Actuales Aprox (*)",
+   "tipo": "money",
+   "multiple": false
+  },
+  {
+   "codigo": "UF_CRM_1716774760501",
+   "nombre": "Cédula del Cliente",
+   "tipo": "string",
+   "multiple": false
+  },
+  {
+   "codigo": "UF_CRM_1728504015",
+   "nombre": "SI ACEPTA TTO DATOS",
+   "tipo": "boolean",
+   "multiple": false
+  },
+  {
+   "codigo": "UF_CRM_1728506908",
+   "nombre": "Origen del contacto",
+   "tipo": "string",
+   "multiple": false
+  },
+  {
+   "codigo": "UF_CRM_1753219507",
+   "nombre": "Salario Def",
+   "tipo": "money",
+   "multiple": false
+  },
+  {
+   "codigo": "UF_CRM_1753219649",
+   "nombre": "Certificado laboral",
+   "tipo": "file",
+   "multiple": false
+  },
+  {
+   "codigo": "UF_CRM_1753219689",
+   "nombre": "Fotocopia de Cédula.",
+   "tipo": "file",
+   "multiple": false
+  },
+  {
+   "codigo": "UF_CRM_5FD770CDA8340",
+   "nombre": "Línea  de servicio",
+   "tipo": "enumeration",
+   "multiple": false,
+   "opciones": [
+    {
+     "ID": "1077",
+     "VALUE": "Afiliación"
+    },
+    {
+     "ID": "1079",
+     "VALUE": "Agencia de Viajes"
+    },
+    {
+     "ID": "1081",
+     "VALUE": "Educación"
+    },
+    {
+     "ID": "1083",
+     "VALUE": "Evento"
+    },
+    {
+     "ID": "1085",
+     "VALUE": "Crédito"
+    },
+    {
+     "ID": "1087",
+     "VALUE": "Recreación"
+    },
+    {
+     "ID": "8467",
+     "VALUE": "Deportes"
+    },
+    {
+     "ID": "9141",
+     "VALUE": "Proy vivienda"
+    },
+    {
+     "ID": "9151",
+     "VALUE": "Escuela de música"
+    },
+    {
+     "ID": "9183",
+     "VALUE": "Hotel Riviera de Ricaurte"
+    },
+    {
+     "ID": "9193",
+     "VALUE": "Servicio al Cliente"
+    }
+   ]
+  },
+  {
+   "codigo": "UF_CRM_5FD770CE09888",
+   "nombre": "Formulario de solicitud o vinculación",
+   "tipo": "file",
+   "multiple": false
+  },
+  {
+   "codigo": "UF_CRM_5FD770CE293A9",
+   "nombre": "Boleta de pago",
+   "tipo": "file",
+   "multiple": false
+  },
+  {
+   "codigo": "UF_CRM_5FD770CE35FB3",
+   "nombre": "RFQ o solicitud especifica",
+   "tipo": "file",
+   "multiple": false
+  },
+  {
+   "codigo": "UF_CRM_5FD770CE5D0F4",
+   "nombre": "Documentos Anexos",
+   "tipo": "file",
+   "multiple": true
+  },
+  {
+   "codigo": "UF_CRM_60058D10D10E0",
+   "nombre": "NIT o Cédula",
+   "tipo": "file",
+   "multiple": false
+  },
+  {
+   "codigo": "UF_CRM_60058D13B17E7",
+   "nombre": "PIPELINE  AFILIACIONES",
+   "tipo": "string",
+   "multiple": false
+  },
+  {
+   "codigo": "UF_CRM_60058D13EC027",
+   "nombre": "Tipo afiliado",
+   "tipo": "enumeration",
+   "multiple": false,
+   "opciones": [
+    {
+     "ID": "2067",
+     "VALUE": "Empresa"
+    },
+    {
+     "ID": "6591",
+     "VALUE": "Afiliado"
+    },
+    {
+     "ID": "2069",
+     "VALUE": "Beneficiario"
+    },
+    {
+     "ID": "2071",
+     "VALUE": "Independiente"
+    },
+    {
+     "ID": "2073",
+     "VALUE": "Pensionado"
+    },
+    {
+     "ID": "8053",
+     "VALUE": "Convenio"
+    },
+    {
+     "ID": "6609",
+     "VALUE": "Anebre"
+    },
+    {
+     "ID": "6589",
+     "VALUE": "Particular"
+    },
+    {
+     "ID": "8055",
+     "VALUE": "Servicio doméstico"
+    },
+    {
+     "ID": "8057",
+     "VALUE": "Facultativos"
+    },
+    {
+     "ID": "8059",
+     "VALUE": "Colombianos en el exterior"
+    },
+    {
+     "ID": "8061",
+     "VALUE": "Madres comunitarias"
+    }
+   ]
+  },
+  {
+   "codigo": "UF_CRM_601342EB31F6A",
+   "nombre": "Fotocopia de Cédula",
+   "tipo": "file",
+   "multiple": false
+  },
+  {
+   "codigo": "UF_CRM_60B8CE3D51E18",
+   "nombre": "Nivel académico",
+   "tipo": "enumeration",
+   "multiple": true,
+   "opciones": [
+    {
+     "ID": "3613",
+     "VALUE": "Primaria"
+    },
+    {
+     "ID": "3615",
+     "VALUE": "Bachillerato"
+    },
+    {
+     "ID": "3617",
+     "VALUE": "Técnico"
+    },
+    {
+     "ID": "3619",
+     "VALUE": "Tecnólogo"
+    },
+    {
+     "ID": "3621",
+     "VALUE": "Profesional"
+    },
+    {
+     "ID": "3623",
+     "VALUE": "Postgrado"
+    }
+   ]
+  },
+  {
+   "codigo": "UF_CRM_60B8CE3E1E786",
+   "nombre": "Teléfono - Celular 2025",
+   "tipo": "double",
+   "multiple": false
+  },
+  {
+   "codigo": "UF_CRM_60B8CE3F0F114",
+   "nombre": "Nombre de la empresa",
+   "tipo": "string",
+   "multiple": false
+  },
+  {
+   "codigo": "UF_CRM_60B8CE40AE2DE",
+   "nombre": "Celular",
+   "tipo": "double",
+   "multiple": false
+  },
+  {
+   "codigo": "UF_CRM_67C214DE47003",
+   "nombre": "Edad",
+   "tipo": "double",
+   "multiple": false
+  },
+  {
+   "codigo": "UF_CRM_67C214DE65767",
+   "nombre": "(AFI) Asesor",
+   "tipo": "string",
+   "multiple": false
+  },
+  {
+   "codigo": "UF_CRM_67C214DE7A858",
+   "nombre": "Tipo de Vinculación",
+   "tipo": "enumeration",
+   "multiple": false,
+   "opciones": [
+    {
+     "ID": "9201",
+     "VALUE": "Titular"
+    },
+    {
+     "ID": "9203",
+     "VALUE": "Codeudor"
+    }
+   ]
+  },
+  {
+   "codigo": "UF_CRM_67C214DE91015",
+   "nombre": "Valor solicitado",
+   "tipo": "money",
+   "multiple": false
+  },
+  {
+   "codigo": "UF_CRM_67C214DEA5CCE",
+   "nombre": "Cantidad de Cuotas",
+   "tipo": "enumeration",
+   "multiple": false,
+   "opciones": [
+    {
+     "ID": "9205",
+     "VALUE": "6"
+    },
+    {
+     "ID": "9207",
+     "VALUE": "7"
+    },
+    {
+     "ID": "9209",
+     "VALUE": "8"
+    },
+    {
+     "ID": "9211",
+     "VALUE": "9"
+    },
+    {
+     "ID": "9213",
+     "VALUE": "10"
+    },
+    {
+     "ID": "9215",
+     "VALUE": "11"
+    },
+    {
+     "ID": "9217",
+     "VALUE": "12"
+    },
+    {
+     "ID": "9219",
+     "VALUE": "13"
+    },
+    {
+     "ID": "9221",
+     "VALUE": "14"
+    },
+    {
+     "ID": "9223",
+     "VALUE": "15"
+    },
+    {
+     "ID": "9225",
+     "VALUE": "16"
+    },
+    {
+     "ID": "9227",
+     "VALUE": "17"
+    },
+    {
+     "ID": "9229",
+     "VALUE": "18"
+    },
+    {
+     "ID": "9231",
+     "VALUE": "19"
+    },
+    {
+     "ID": "9233",
+     "VALUE": "20"
+    },
+    {
+     "ID": "9235",
+     "VALUE": "21"
+    },
+    {
+     "ID": "9237",
+     "VALUE": "22"
+    },
+    {
+     "ID": "9239",
+     "VALUE": "23"
+    },
+    {
+     "ID": "9241",
+     "VALUE": "24"
+    },
+    {
+     "ID": "9243",
+     "VALUE": "25"
+    },
+    {
+     "ID": "9245",
+     "VALUE": "26"
+    },
+    {
+     "ID": "9247",
+     "VALUE": "27"
+    },
+    {
+     "ID": "9249",
+     "VALUE": "28"
+    },
+    {
+     "ID": "9251",
+     "VALUE": "29"
+    },
+    {
+     "ID": "9253",
+     "VALUE": "30"
+    },
+    {
+     "ID": "9255",
+     "VALUE": "31"
+    },
+    {
+     "ID": "9257",
+     "VALUE": "32"
+    },
+    {
+     "ID": "9259",
+     "VALUE": "33"
+    },
+    {
+     "ID": "9261",
+     "VALUE": "34"
+    },
+    {
+     "ID": "9263",
+     "VALUE": "35"
+    },
+    {
+     "ID": "9265",
+     "VALUE": "36"
+    },
+    {
+     "ID": "9267",
+     "VALUE": "37"
+    },
+    {
+     "ID": "9269",
+     "VALUE": "38"
+    },
+    {
+     "ID": "9271",
+     "VALUE": "39"
+    },
+    {
+     "ID": "9273",
+     "VALUE": "40"
+    },
+    {
+     "ID": "9275",
+     "VALUE": "41"
+    },
+    {
+     "ID": "9277",
+     "VALUE": "42"
+    },
+    {
+     "ID": "9279",
+     "VALUE": "43"
+    },
+    {
+     "ID": "9281",
+     "VALUE": "44"
+    },
+    {
+     "ID": "9283",
+     "VALUE": "45"
+    },
+    {
+     "ID": "9285",
+     "VALUE": "46"
+    },
+    {
+     "ID": "9287",
+     "VALUE": "47"
+    },
+    {
+     "ID": "9289",
+     "VALUE": "48"
+    }
+   ]
+  },
+  {
+   "codigo": "UF_CRM_67C214DEC44F2",
+   "nombre": "Línea de crédito",
+   "tipo": "enumeration",
+   "multiple": false,
+   "opciones": [
+    {
+     "ID": "9291",
+     "VALUE": "Libre inversión"
+    },
+    {
+     "ID": "9293",
+     "VALUE": "Compra de cartera"
+    },
+    {
+     "ID": "9295",
+     "VALUE": "Crédito fácil"
+    },
+    {
+     "ID": "9297",
+     "VALUE": "Educativo"
+    },
+    {
+     "ID": "9299",
+     "VALUE": "Turismo"
+    },
+    {
+     "ID": "9301",
+     "VALUE": "Vehículo"
+    }
+   ]
+  },
+  {
+   "codigo": "UF_CRM_67C214DEE17BD",
+   "nombre": "Proyecto",
+   "tipo": "enumeration",
+   "multiple": false,
+   "opciones": [
+    {
+     "ID": "9303",
+     "VALUE": "Mirador de San Isidro"
+    },
+    {
+     "ID": "9305",
+     "VALUE": "Avanza Plus"
+    },
+    {
+     "ID": "9307",
+     "VALUE": "Studio 48"
+    },
+    {
+     "ID": "9309",
+     "VALUE": "Terrazas de San Miguel"
+    }
+   ]
+  },
+  {
+   "codigo": "UF_CRM_67C214DF04BC0",
+   "nombre": "AF- Correo electrónico",
+   "tipo": "string",
+   "multiple": false
+  },
+  {
+   "codigo": "UF_CRM_67C214DF1F75F",
+   "nombre": "Dirección de Domicilio",
+   "tipo": "string",
+   "multiple": false
+  },
+  {
+   "codigo": "UF_CRM_67C214DF35418",
+   "nombre": "Estratos Socioeconómicos",
+   "tipo": "enumeration",
+   "multiple": false,
+   "opciones": [
+    {
+     "ID": "9311",
+     "VALUE": "1"
+    },
+    {
+     "ID": "9313",
+     "VALUE": "2"
+    },
+    {
+     "ID": "9315",
+     "VALUE": "3"
+    },
+    {
+     "ID": "9317",
+     "VALUE": "4"
+    },
+    {
+     "ID": "9319",
+     "VALUE": "5"
+    },
+    {
+     "ID": "9321",
+     "VALUE": "6"
+    }
+   ]
+  },
+  {
+   "codigo": "UF_CRM_67C214DF4B94C",
+   "nombre": "¿Vivienda arrendada?",
+   "tipo": "boolean",
+   "multiple": false
+  },
+  {
+   "codigo": "UF_CRM_67C214DF91570",
+   "nombre": "Teléfono Arrendador",
+   "tipo": "double",
+   "multiple": false
+  },
+  {
+   "codigo": "UF_CRM_67C214DFEF299",
+   "nombre": "(MER) Lista campaña",
+   "tipo": "enumeration",
+   "multiple": false,
+   "opciones": [
+    {
+     "ID": "12503",
+     "VALUE": "PENSIONADOS"
+    },
+    {
+     "ID": "9435",
+     "VALUE": "CONVENIOS"
+    },
+    {
+     "ID": "14405",
+     "VALUE": "REMARKETING"
+    },
+    {
+     "ID": "9961",
+     "VALUE": "SERVICIO AL CLIENTE"
+    },
+    {
+     "ID": "9357",
+     "VALUE": "Créditos"
+    },
+    {
+     "ID": "9343",
+     "VALUE": "Recorrido Hotel Riviera"
+    },
+    {
+     "ID": "9349",
+     "VALUE": "Escuelas deportivas"
+    },
+    {
+     "ID": "9355",
+     "VALUE": "Escuela de Música"
+    },
+    {
+     "ID": "9359",
+     "VALUE": "Excel"
+    },
+    {
+     "ID": "9371",
+     "VALUE": "Sin asignar"
+    },
+    {
+     "ID": "9375",
+     "VALUE": "Viernes 100% subsidiado"
+    },
+    {
+     "ID": "9381",
+     "VALUE": "Zona recreativa"
+    },
+    {
+     "ID": "9383",
+     "VALUE": "Canto y técnica vocal"
+    },
+    {
+     "ID": "9389",
+     "VALUE": "Downtown"
+    },
+    {
+     "ID": "9393",
+     "VALUE": "BlackFriday2024"
+    },
+    {
+     "ID": "9399",
+     "VALUE": "Guitarra"
+    },
+    {
+     "ID": "9401",
+     "VALUE": "Acordeón"
+    },
+    {
+     "ID": "9403",
+     "VALUE": "Piano"
+    },
+    {
+     "ID": "9405",
+     "VALUE": "Velitas 2X1 2024"
+    },
+    {
+     "ID": "9425",
+     "VALUE": "PASADIA"
+    },
+    {
+     "ID": "9427",
+     "VALUE": "Otros servicios Comfacundi"
+    },
+    {
+     "ID": "9429",
+     "VALUE": "RECORRIDO PLANES TURISTICOS"
+    },
+    {
+     "ID": "9439",
+     "VALUE": "NATACION - ZONA RECREATIVA"
+    },
+    {
+     "ID": "9441",
+     "VALUE": "2X1 ZONA RECREATIVA"
+    },
+    {
+     "ID": "9443",
+     "VALUE": "POWER BI"
+    },
+    {
+     "ID": "9449",
+     "VALUE": "Santa Marta"
+    },
+    {
+     "ID": "9451",
+     "VALUE": "Eje Cafetero"
+    },
+    {
+     "ID": "9453",
+     "VALUE": "CURSO NATACIÓN NIÑOS"
+    },
+    {
+     "ID": "9455",
+     "VALUE": "CURSO NATACION ADULTOS"
+    },
+    {
+     "ID": "9459",
+     "VALUE": "CLASES PERSONALIZADAS NATACIÓN"
+    },
+    {
+     "ID": "9461",
+     "VALUE": "PASAPORTE AL AHORRO"
+    },
+    {
+     "ID": "9465",
+     "VALUE": "PERCUSIÓN"
+    },
+    {
+     "ID": "9467",
+     "VALUE": "EXCEL BÁSICO"
+    },
+    {
+     "ID": "9469",
+     "VALUE": "EXCEL INTERMEDIO"
+    },
+    {
+     "ID": "9471",
+     "VALUE": "EXCEL AVANZADO"
+    },
+    {
+     "ID": "9473",
+     "VALUE": "INGLÉS BASICO"
+    },
+    {
+     "ID": "9475",
+     "VALUE": "INGLÉS INTERMERDIO"
+    },
+    {
+     "ID": "9479",
+     "VALUE": "DECLARACION DE RENTA"
+    },
+    {
+     "ID": "9477",
+     "VALUE": "INGLÉS AVANZADO"
+    },
+    {
+     "ID": "9481",
+     "VALUE": "CAMINATA"
+    },
+    {
+     "ID": "9483",
+     "VALUE": "EVENTOS SOCIALES"
+    },
+    {
+     "ID": "9489",
+     "VALUE": "HOTELES TEQUENDAMA"
+    },
+    {
+     "ID": "9487",
+     "VALUE": "AQUAFIESTAS"
+    },
+    {
+     "ID": "10391",
+     "VALUE": "PYTHON"
+    },
+    {
+     "ID": "11555",
+     "VALUE": "COMFAKIDS"
+    },
+    {
+     "ID": "12481",
+     "VALUE": "CARIBE EN VACAS"
+    },
+    {
+     "ID": "14627",
+     "VALUE": "REMARKETING RIVIERA"
+    },
+    {
+     "ID": "14873",
+     "VALUE": "ATENCIÓN AL CLIENTE POR MEDIOS TECNOLOGICOS"
+    },
+    {
+     "ID": "14881",
+     "VALUE": "ALDEA FUQUENENCE"
+    },
+    {
+     "ID": "14985",
+     "VALUE": "SAN ANDRES"
+    },
+    {
+     "ID": "14987",
+     "VALUE": "PUNTA CANA"
+    },
+    {
+     "ID": "14989",
+     "VALUE": "AVISTAMIENTO DE BALLENAS"
+    },
+    {
+     "ID": "15773",
+     "VALUE": "EUROPA2026"
+    },
+    {
+     "ID": "16021",
+     "VALUE": "LENGUA DE SEÑAS"
+    },
+    {
+     "ID": "16029",
+     "VALUE": "ZONAS HÚMEDAS"
+    },
+    {
+     "ID": "16433",
+     "VALUE": "GESTIÓN DE COSTOS"
+    },
+    {
+     "ID": "16553",
+     "VALUE": "PERU"
+    },
+    {
+     "ID": "16555",
+     "VALUE": "COMFADAYS"
+    },
+    {
+     "ID": "16571",
+     "VALUE": "PRIMEROS AUXILIOS"
+    },
+    {
+     "ID": "16619",
+     "VALUE": "LUCES NAVIDEÑAS"
+    },
+    {
+     "ID": "16635",
+     "VALUE": "FINANZAS PERSONALES"
+    },
+    {
+     "ID": "16637",
+     "VALUE": "CIBERSEGURIDAD"
+    },
+    {
+     "ID": "17799",
+     "VALUE": "PANAMA"
+    },
+    {
+     "ID": "17801",
+     "VALUE": "CARNAVAL DE BARRANQUILLA"
+    },
+    {
+     "ID": "17827",
+     "VALUE": "SEGURIDAD VIAL"
+    },
+    {
+     "ID": "17829",
+     "VALUE": "INTELIGENCIA ARTIFICIAL"
+    },
+    {
+     "ID": "17839",
+     "VALUE": "SANGIL"
+    },
+    {
+     "ID": "17867",
+     "VALUE": "CANCUN"
+    },
+    {
+     "ID": "17875",
+     "VALUE": "TORNEO BOLOS"
+    },
+    {
+     "ID": "17887",
+     "VALUE": "TURQUIA 2X1"
+    },
+    {
+     "ID": "17895",
+     "VALUE": "METODOLOGIAS AGILES"
+    },
+    {
+     "ID": "17903",
+     "VALUE": "HOTELES AFILIADOS"
+    },
+    {
+     "ID": "17915",
+     "VALUE": "COVEÑAS"
+    },
+    {
+     "ID": "17917",
+     "VALUE": "MEDELLIN NAPOLES"
+    },
+    {
+     "ID": "17927",
+     "VALUE": "PLANES SEMANA SANTA"
+    },
+    {
+     "ID": "17935",
+     "VALUE": "PARTIDOS MUNDIAL"
+    },
+    {
+     "ID": "17943",
+     "VALUE": "NEUROMARKETING"
+    },
+    {
+     "ID": "17961",
+     "VALUE": "MUNDIALITO COMFACUNDI"
+    },
+    {
+     "ID": "17973",
+     "VALUE": "EMPRENDIMIENTO"
+    },
+    {
+     "ID": "17975",
+     "VALUE": "SEMINARIO DE LOGISTICA"
+    },
+    {
+     "ID": "18041",
+     "VALUE": "ADMINISTRACIÓN EN RRHH"
+    }
+   ]
+  },
+  {
+   "codigo": "UF_CRM_67C214E01DAB4",
+   "nombre": "Unidad de servicio",
+   "tipo": "enumeration",
+   "multiple": false,
+   "opciones": [
+    {
+     "ID": "9491",
+     "VALUE": "Hotel los Puentes"
+    },
+    {
+     "ID": "9493",
+     "VALUE": "Mirador de Sumapaz"
+    },
+    {
+     "ID": "9495",
+     "VALUE": "Hotel Riviera"
+    },
+    {
+     "ID": "9497",
+     "VALUE": "Hotel Refugio"
+    },
+    {
+     "ID": "9499",
+     "VALUE": "Educación"
+    },
+    {
+     "ID": "9501",
+     "VALUE": "Escuela de música artes y saberes"
+    },
+    {
+     "ID": "9503",
+     "VALUE": "Deportes"
+    },
+    {
+     "ID": "9505",
+     "VALUE": "Recreación"
+    },
+    {
+     "ID": "9507",
+     "VALUE": "Agencia de Viajes"
+    },
+    {
+     "ID": "9509",
+     "VALUE": "Pensionados"
+    },
+    {
+     "ID": "9511",
+     "VALUE": "Créditos"
+    },
+    {
+     "ID": "9513",
+     "VALUE": "Eventos"
+    },
+    {
+     "ID": "9515",
+     "VALUE": "Zona recreativa"
+    },
+    {
+     "ID": "9517",
+     "VALUE": "Convenios"
+    },
+    {
+     "ID": "10399",
+     "VALUE": "Servicio al Cliente"
+    },
+    {
+     "ID": "9519",
+     "VALUE": "Sin elegir"
+    },
+    {
+     "ID": "9521",
+     "VALUE": "Proyectos de vivienda"
+    },
+    {
+     "ID": "9523",
+     "VALUE": "Otros servicios Comfacundi"
+    }
+   ]
+  },
+  {
+   "codigo": "UF_CRM_67C214E0355B7",
+   "nombre": "Canal de Ingreso",
+   "tipo": "enumeration",
+   "multiple": false,
+   "opciones": [
+    {
+     "ID": "21775",
+     "VALUE": "ASESOR CIAL"
+    },
+    {
+     "ID": "21777",
+     "VALUE": "BASE DE DATOS PROPIA"
+    },
+    {
+     "ID": "21779",
+     "VALUE": "BUSCADORES WEB"
+    },
+    {
+     "ID": "21781",
+     "VALUE": "PORTALES INMOBILIARIOS"
+    },
+    {
+     "ID": "21783",
+     "VALUE": "PRENSA"
+    },
+    {
+     "ID": "21785",
+     "VALUE": "RADIO"
+    },
+    {
+     "ID": "21787",
+     "VALUE": "REDES SOCIALES"
+    },
+    {
+     "ID": "21789",
+     "VALUE": "REFERIDOS"
+    },
+    {
+     "ID": "21791",
+     "VALUE": "SALA VENTAS"
+    },
+    {
+     "ID": "21793",
+     "VALUE": "VOLANTEO"
+    }
+   ]
+  },
+  {
+   "codigo": "UF_CRM_67C214E070291",
+   "nombre": "Fecha Inicial del servicio",
+   "tipo": "datetime",
+   "multiple": false
+  },
+  {
+   "codigo": "UF_CRM_67C214E086E6C",
+   "nombre": "Fecha final del servicio",
+   "tipo": "datetime",
+   "multiple": false
+  },
+  {
+   "codigo": "UF_CRM_67C214E09B677",
+   "nombre": "Número de reserva",
+   "tipo": "string",
+   "multiple": false
+  },
+  {
+   "codigo": "UF_CRM_67C214E0B251A",
+   "nombre": "Número de comprobante",
+   "tipo": "string",
+   "multiple": false
+  },
+  {
+   "codigo": "UF_CRM_67C214E0C9AA6",
+   "nombre": "Requiero asesoría en:",
+   "tipo": "enumeration",
+   "multiple": false,
+   "opciones": [
+    {
+     "ID": "9551",
+     "VALUE": "Evento empresarial, Evento social, otro ,  Alquilar un espacio"
+    }
+   ]
+  },
+  {
+   "codigo": "UF_CRM_67C75D27EBD16",
+   "nombre": "Nuevo número",
+   "tipo": "double",
+   "multiple": false
+  },
+  {
+   "codigo": "UF_CRM_680A98C0DE042",
+   "nombre": "Área a la que Corresponde",
+   "tipo": "enumeration",
+   "multiple": false,
+   "opciones": [
+    {
+     "ID": "11983",
+     "VALUE": "Agencia de Viajes"
+    },
+    {
+     "ID": "11985",
+     "VALUE": "Aportes y Subsidios"
+    },
+    {
+     "ID": "11987",
+     "VALUE": "Atención al Cliente"
+    },
+    {
+     "ID": "11989",
+     "VALUE": "Créditos"
+    },
+    {
+     "ID": "11991",
+     "VALUE": "Educación"
+    },
+    {
+     "ID": "11993",
+     "VALUE": "Recreación y Deportes"
+    },
+    {
+     "ID": "11995",
+     "VALUE": "Vivienda"
+    }
+   ]
+  },
+  {
+   "codigo": "UF_CRM_680A98C10C352",
+   "nombre": "Ciudad",
+   "tipo": "string",
+   "multiple": false
+  },
+  {
+   "codigo": "UF_CRM_680A98C11E13A",
+   "nombre": "Teléfono del arrendador",
+   "tipo": "string",
+   "multiple": false
+  },
+  {
+   "codigo": "UF_CRM_680A98C1304BF",
+   "nombre": "nit",
+   "tipo": "double",
+   "multiple": false
+  },
+  {
+   "codigo": "UF_CRM_680A98C145BB9",
+   "nombre": "Teléfono Empresa.",
+   "tipo": "double",
+   "multiple": false
+  },
+  {
+   "codigo": "UF_CRM_680A98C15808D",
+   "nombre": "Extensión",
+   "tipo": "string",
+   "multiple": false
+  },
+  {
+   "codigo": "UF_CRM_680A98C16D182",
+   "nombre": "Instagram_WZ",
+   "tipo": "string",
+   "multiple": false
+  },
+  {
+   "codigo": "UF_CRM_680A98C79C645",
+   "nombre": "VK_WZ",
+   "tipo": "string",
+   "multiple": false
+  },
+  {
+   "codigo": "UF_CRM_680A98C7AC87F",
+   "nombre": "TelegramUsername_WZ",
+   "tipo": "string",
+   "multiple": false
+  },
+  {
+   "codigo": "UF_CRM_680A98C7BD4A2",
+   "nombre": "TelegramId_WZ",
+   "tipo": "string",
+   "multiple": false
+  },
+  {
+   "codigo": "UF_CRM_680A98C7CD4E0",
+   "nombre": "Canon / Valor Arriendo",
+   "tipo": "money",
+   "multiple": false
+  },
+  {
+   "codigo": "UF_CRM_680A98C7DE0D7",
+   "nombre": "Nombre Arrendador",
+   "tipo": "string",
+   "multiple": false
+  },
+  {
+   "codigo": "UF_CRM_680A98C7ECD6A",
+   "nombre": "Total Gastos",
+   "tipo": "money",
+   "multiple": false
+  },
+  {
+   "codigo": "UF_CRM_680A98C80A3F3",
+   "nombre": "Nombre y apellidos",
+   "tipo": "string",
+   "multiple": false
+  },
+  {
+   "codigo": "UF_CRM_680A98C81A00F",
+   "nombre": "Nombre y apellidos completos",
+   "tipo": "string",
+   "multiple": false
+  },
+  {
+   "codigo": "UF_CRM_680A98C82D4A5",
+   "nombre": "Servicio de Interés",
+   "tipo": "enumeration",
+   "multiple": true,
+   "opciones": [
+    {
+     "ID": "11997",
+     "VALUE": "GIMNASIO"
+    },
+    {
+     "ID": "11999",
+     "VALUE": "PISCINA"
+    },
+    {
+     "ID": "12001",
+     "VALUE": "ESCUELAS DEPORTIVAS"
+    },
+    {
+     "ID": "12003",
+     "VALUE": "SAUNA"
+    },
+    {
+     "ID": "12005",
+     "VALUE": "TURCO"
+    },
+    {
+     "ID": "12007",
+     "VALUE": "SPA"
+    },
+    {
+     "ID": "12009",
+     "VALUE": "ZUMBA"
+    },
+    {
+     "ID": "12011",
+     "VALUE": "RUMBATERIAPIA"
+    }
+   ]
+  },
+  {
+   "codigo": "UF_CRM_680A98C83DBF6",
+   "nombre": "Categoría",
+   "tipo": "enumeration",
+   "multiple": false,
+   "opciones": [
+    {
+     "ID": "12013",
+     "VALUE": "Categoría A"
+    },
+    {
+     "ID": "12015",
+     "VALUE": "Categoría B"
+    },
+    {
+     "ID": "12017",
+     "VALUE": "Categoría C"
+    },
+    {
+     "ID": "12019",
+     "VALUE": "Convenio"
+    },
+    {
+     "ID": "12021",
+     "VALUE": "Particular"
+    }
+   ]
+  },
+  {
+   "codigo": "UF_CRM_680A98C84E109",
+   "nombre": "Fecha de Ingreso",
+   "tipo": "date",
+   "multiple": false
+  },
+  {
+   "codigo": "UF_CRM_680A98C8B255C",
+   "nombre": "Teléfono / Celular",
+   "tipo": "double",
+   "multiple": false
+  },
+  {
+   "codigo": "UF_CRM_680A98C8C5A58",
+   "nombre": "Salario Mensual",
+   "tipo": "enumeration",
+   "multiple": false,
+   "opciones": [
+    {
+     "ID": "12023",
+     "VALUE": "1 SMMLV"
+    },
+    {
+     "ID": "12025",
+     "VALUE": "1 a 2 SMMLV"
+    },
+    {
+     "ID": "12027",
+     "VALUE": "2 a 4 SMMLV"
+    },
+    {
+     "ID": "12029",
+     "VALUE": "4 a 6 SMMLV"
+    },
+    {
+     "ID": "12031",
+     "VALUE": "6 a 9 SMMLV"
+    },
+    {
+     "ID": "12033",
+     "VALUE": "9 a 12 SMMLV"
+    },
+    {
+     "ID": "12035",
+     "VALUE": "12 a 15 SMMLV"
+    },
+    {
+     "ID": "12037",
+     "VALUE": "15 a 19 SMMLV"
+    },
+    {
+     "ID": "12039",
+     "VALUE": "20 SMMLV en adelante"
+    },
+    {
+     "ID": "12041",
+     "VALUE": "A convenir"
+    }
+   ]
+  },
+  {
+   "codigo": "UF_CRM_680A98C8D888E",
+   "nombre": "Tipo de Vivienda",
+   "tipo": "enumeration",
+   "multiple": false,
+   "opciones": [
+    {
+     "ID": "12043",
+     "VALUE": "Arrendada"
+    },
+    {
+     "ID": "12045",
+     "VALUE": "Familiar"
+    },
+    {
+     "ID": "12047",
+     "VALUE": "Propia"
+    }
+   ]
+  },
+  {
+   "codigo": "UF_CRM_680A98C8EB38D",
+   "nombre": "(AFI)Barrio o vereda",
+   "tipo": "string",
+   "multiple": false
+  },
+  {
+   "codigo": "UF_CRM_680A98C90CE6E",
+   "nombre": "Localidad",
+   "tipo": "string",
+   "multiple": false
+  },
+  {
+   "codigo": "UF_CRM_680A98C91F6DB",
+   "nombre": "Tipo de Solicitud",
+   "tipo": "enumeration",
+   "multiple": false,
+   "opciones": [
+    {
+     "ID": "12049",
+     "VALUE": "Solicitud de Crédito"
+    },
+    {
+     "ID": "12051",
+     "VALUE": "Solicitud Estado de Cuenta"
+    },
+    {
+     "ID": "12053",
+     "VALUE": "Solicitud Paz y Salvo"
+    }
+   ]
+  },
+  {
+   "codigo": "UF_CRM_680A98C9324DA",
+   "nombre": "NIT o Cédula",
+   "tipo": "double",
+   "multiple": false
+  },
+  {
+   "codigo": "UF_CRM_680A98C9464E1",
+   "nombre": "Tiempo en la Residencia (Años)",
+   "tipo": "double",
+   "multiple": false
+  },
+  {
+   "codigo": "UF_CRM_680A98C95A17D",
+   "nombre": "(MER) Antigüedad",
+   "tipo": "string",
+   "multiple": false
+  },
+  {
+   "codigo": "UF_CRM_680A98C96C763",
+   "nombre": "Arriendo",
+   "tipo": "money",
+   "multiple": false
+  },
+  {
+   "codigo": "UF_CRM_680A98C97CCD3",
+   "nombre": "Amortización de créditos o hipotecas",
+   "tipo": "money",
+   "multiple": false
+  },
+  {
+   "codigo": "UF_CRM_680A98C98D1D4",
+   "nombre": "Tarjetas de Crédito",
+   "tipo": "money",
+   "multiple": false
+  },
+  {
+   "codigo": "UF_CRM_680A98C99D82E",
+   "nombre": "Descuentos de Nómina",
+   "tipo": "money",
+   "multiple": false
+  },
+  {
+   "codigo": "UF_CRM_680A98C9B0963",
+   "nombre": "Sostenimiento Familiar",
+   "tipo": "money",
+   "multiple": false
+  },
+  {
+   "codigo": "UF_CRM_680A98C9C0D7B",
+   "nombre": "Otros Gastos",
+   "tipo": "money",
+   "multiple": false
+  },
+  {
+   "codigo": "UF_CRM_680A98C9D19D2",
+   "nombre": "# Hijos afiliados",
+   "tipo": "double",
+   "multiple": false
+  },
+  {
+   "codigo": "UF_CRM_680A98C9E0A4E",
+   "nombre": "# Hermanos afiliados",
+   "tipo": "double",
+   "multiple": false
+  },
+  {
+   "codigo": "UF_CRM_680A98C9F05DF",
+   "nombre": "Cámara de Comercio",
+   "tipo": "file",
+   "multiple": false
+  },
+  {
+   "codigo": "UF_CRM_680A98CA0A008",
+   "nombre": "PQRSF #",
+   "tipo": "double",
+   "multiple": false
+  },
+  {
+   "codigo": "UF_CRM_681250C6AA416",
+   "nombre": "Perfil del cliente",
+   "tipo": "enumeration",
+   "multiple": false,
+   "opciones": [
+    {
+     "ID": "12055",
+     "VALUE": "Afiliado"
+    },
+    {
+     "ID": "12057",
+     "VALUE": "Compañía  afilada"
+    },
+    {
+     "ID": "12059",
+     "VALUE": "Compañía no afiliada"
+    },
+    {
+     "ID": "12061",
+     "VALUE": "Pensionado"
+    },
+    {
+     "ID": "12063",
+     "VALUE": "Particular"
+    }
+   ]
+  },
+  {
+   "codigo": "UF_CRM_68125388C8F69",
+   "nombre": "Numero de identificación",
+   "tipo": "double",
+   "multiple": false
+  },
+  {
+   "codigo": "UF_CRM_68125388D6F76",
+   "nombre": "Prueba Archivo",
+   "tipo": "file",
+   "multiple": false
+  },
+  {
+   "codigo": "UF_CRM_68125388E8D99",
+   "nombre": "Ahorros cuota inicial",
+   "tipo": "string",
+   "multiple": false
+  },
+  {
+   "codigo": "UF_CRM_6812538901F10",
+   "nombre": "Pago de cuotas mensuales",
+   "tipo": "string",
+   "multiple": false
+  },
+  {
+   "codigo": "UF_CRM_6812538911A68",
+   "nombre": "Medio por el cual desea ser contactado",
+   "tipo": "string",
+   "multiple": false
+  },
+  {
+   "codigo": "UF_CRM_682E3BADE5C5C",
+   "nombre": "Dirección",
+   "tipo": "string",
+   "multiple": false
+  },
+  {
+   "codigo": "UF_CRM_68EFCD5030188",
+   "nombre": "WF",
+   "tipo": "enumeration",
+   "multiple": false,
+   "opciones": [
+    {
+     "ID": "15895",
+     "VALUE": "1"
+    },
+    {
+     "ID": "15897",
+     "VALUE": "2"
+    }
+   ]
+  },
+  {
+   "codigo": "UF_CRM_6900D29C77358",
+   "nombre": "Copia cedula",
+   "tipo": "file",
+   "multiple": false
+  },
+  {
+   "codigo": "UF_CRM_6900D29C8E258",
+   "nombre": "Anexo 1",
+   "tipo": "file",
+   "multiple": false
+  },
+  {
+   "codigo": "UF_CRM_6900D29C9EE9F",
+   "nombre": "Copia cedula representante",
+   "tipo": "file",
+   "multiple": false
+  },
+  {
+   "codigo": "UF_CRM_6900D29CB43D1",
+   "nombre": "Copia cedula autorizado 2",
+   "tipo": "file",
+   "multiple": false
+  },
+  {
+   "codigo": "UF_CRM_6900D2CCE16C4",
+   "nombre": "camara de comercio",
+   "tipo": "file",
+   "multiple": false
+  },
+  {
+   "codigo": "UF_CRM_690CE1BD6954A",
+   "nombre": "Formato diligenciado",
+   "tipo": "file",
+   "multiple": false
+  },
+  {
+   "codigo": "UF_CRM_690CE1BD818E4",
+   "nombre": "RUT",
+   "tipo": "file",
+   "multiple": false
+  },
+  {
+   "codigo": "UF_CRM_690E5F01411BE",
+   "nombre": "Origen (PROS)",
+   "tipo": "enumeration",
+   "multiple": false,
+   "opciones": [
+    {
+     "ID": "16453",
+     "VALUE": "SMS"
+    },
+    {
+     "ID": "16455",
+     "VALUE": "PAGINA WEB"
+    },
+    {
+     "ID": "16457",
+     "VALUE": "CAMPAÑA REDES"
+    },
+    {
+     "ID": "16459",
+     "VALUE": "FACEBOOK"
+    },
+    {
+     "ID": "16461",
+     "VALUE": "INSTAGRAM"
+    },
+    {
+     "ID": "16463",
+     "VALUE": "REFERIDO"
+    },
+    {
+     "ID": "16465",
+     "VALUE": "CLIENTE ANTIGUO"
+    },
+    {
+     "ID": "16467",
+     "VALUE": "NO SE IDENTIFICA CANAL"
+    },
+    {
+     "ID": "17951",
+     "VALUE": "FORMULARIO"
+    }
+   ]
+  },
+  {
+   "codigo": "UF_CRM_AVITO_WZ",
+   "nombre": "Avito_WZ",
+   "tipo": "string",
+   "multiple": false
+  },
+  {
+   "codigo": "UF_CRM_CIANPROFILEID_WZ",
+   "nombre": "CianProfileId_WZ",
+   "tipo": "string",
+   "multiple": false
+  },
+  {
+   "codigo": "UF_CRM_CONTACT_1724427773187",
+   "nombre": "Tipo de Documento",
+   "tipo": "enumeration",
+   "multiple": false,
+   "opciones": [
+    {
+     "ID": "4885",
+     "VALUE": "Cédula de ciudadanía"
+    },
+    {
+     "ID": "4887",
+     "VALUE": "Cédula de Extranjería"
+    },
+    {
+     "ID": "4889",
+     "VALUE": "Pasaporte"
+    }
+   ]
+  },
+  {
+   "codigo": "UF_CRM_CONTACT_1741097718644",
+   "nombre": "Número de identificación",
+   "tipo": "double",
+   "multiple": false
+  },
+  {
+   "codigo": "UF_CRM_CONTACT_1741099449557",
+   "nombre": "Monto del crédito hipotecario que necesita",
+   "tipo": "double",
+   "multiple": false
+  },
+  {
+   "codigo": "UF_CRM_MAXID_WZ",
+   "nombre": "MaxId_WZ",
+   "tipo": "string",
+   "multiple": false
+  },
+  {
+   "codigo": "UF_CRM_MAXUSERNAME_WZ",
+   "nombre": "MaxUsername_WZ",
+   "tipo": "string",
+   "multiple": false
+  },
+  {
+   "codigo": "UF_CRM_WHATSAPPLID_WZ",
+   "nombre": "WhatsappLid_WZ",
+   "tipo": "string",
+   "multiple": false
+  },
+  {
+   "codigo": "UF_CRM_WHATSAPPUSERNAME_WZ",
+   "nombre": "WhatsappUsername_WZ",
+   "tipo": "string",
+   "multiple": false
+  }
+ ],
+ "Empresas": [
+  {
+   "codigo": "UF_ACCOUNTANT_SIGN",
+   "nombre": "SIN NOMBRE VISIBLE",
+   "tipo": "file",
+   "multiple": false
+  },
+  {
+   "codigo": "UF_CRM_1608731841",
+   "nombre": "Representante legal",
+   "tipo": "crm",
+   "multiple": true
+  },
+  {
+   "codigo": "UF_CRM_1608825818",
+   "nombre": "INFORMACIÓN ESTRATÉGICA",
+   "tipo": "string",
+   "multiple": false
+  },
+  {
+   "codigo": "UF_CRM_1608826059",
+   "nombre": "# Trabajadores",
+   "tipo": "double",
+   "multiple": false
+  },
+  {
+   "codigo": "UF_CRM_1608826225",
+   "nombre": "# Cónyuges afiliados",
+   "tipo": "double",
+   "multiple": false
+  },
+  {
+   "codigo": "UF_CRM_1608826282",
+   "nombre": "# Hijos afiliados",
+   "tipo": "double",
+   "multiple": false
+  },
+  {
+   "codigo": "UF_CRM_1608826325",
+   "nombre": "#  Padres afiliados",
+   "tipo": "double",
+   "multiple": false
+  },
+  {
+   "codigo": "UF_CRM_1608826390",
+   "nombre": "# Hermanos afiliados",
+   "tipo": "double",
+   "multiple": false
+  },
+  {
+   "codigo": "UF_CRM_1608826537",
+   "nombre": "Sector empresarial",
+   "tipo": "enumeration",
+   "multiple": false,
+   "opciones": [
+    {
+     "ID": "1361",
+     "VALUE": "Privado"
+    },
+    {
+     "ID": "1363",
+     "VALUE": "Público"
+    },
+    {
+     "ID": "1365",
+     "VALUE": "Mixto"
+    },
+    {
+     "ID": "1367",
+     "VALUE": "Sin animo de lucró"
+    },
+    {
+     "ID": "4250",
+     "VALUE": "Sindical"
+    }
+   ]
+  },
+  {
+   "codigo": "UF_CRM_1608826674",
+   "nombre": "Estado",
+   "tipo": "enumeration",
+   "multiple": false,
+   "opciones": [
+    {
+     "ID": "1369",
+     "VALUE": "Activa"
+    },
+    {
+     "ID": "1371",
+     "VALUE": "Inactiva"
+    },
+    {
+     "ID": "1373",
+     "VALUE": "En proceso de activación"
+    },
+    {
+     "ID": "1375",
+     "VALUE": "Suspendida"
+    }
+   ]
+  },
+  {
+   "codigo": "UF_CRM_1608826731",
+   "nombre": "Fecha de Afiliación",
+   "tipo": "datetime",
+   "multiple": false
+  },
+  {
+   "codigo": "UF_CRM_1610396540",
+   "nombre": "Número de Documento",
+   "tipo": "string",
+   "multiple": false
+  },
+  {
+   "codigo": "UF_CRM_1611776429",
+   "nombre": "Tipo de Documento",
+   "tipo": "enumeration",
+   "multiple": false,
+   "opciones": [
+    {
+     "ID": "2925",
+     "VALUE": "Cedula de Ciudadanía"
+    },
+    {
+     "ID": "2927",
+     "VALUE": "Cedula de Extranjería"
+    },
+    {
+     "ID": "2929",
+     "VALUE": "NIT"
+    },
+    {
+     "ID": "13427",
+     "VALUE": "Pasaporte"
+    }
+   ]
+  },
+  {
+   "codigo": "UF_CRM_1612140953744",
+   "nombre": "Dirección",
+   "tipo": "string",
+   "multiple": false
+  },
+  {
+   "codigo": "UF_CRM_1669406578530",
+   "nombre": "Nit Empresa",
+   "tipo": "string",
+   "multiple": false
+  },
+  {
+   "codigo": "UF_CRM_1669406594390",
+   "nombre": "Razón social",
+   "tipo": "string",
+   "multiple": false
+  },
+  {
+   "codigo": "UF_CRM_1675949314024",
+   "nombre": "Fecha de Retiro",
+   "tipo": "date",
+   "multiple": false
+  },
+  {
+   "codigo": "UF_CRM_1675959554778",
+   "nombre": "Actividad Económica",
+   "tipo": "string",
+   "multiple": false
+  },
+  {
+   "codigo": "UF_CRM_1675961125141",
+   "nombre": "Indice Aporte",
+   "tipo": "string",
+   "multiple": false
+  },
+  {
+   "codigo": "UF_CRM_1675961620863",
+   "nombre": "Tipo de Sociedad",
+   "tipo": "string",
+   "multiple": false
+  },
+  {
+   "codigo": "UF_CRM_1675962081386",
+   "nombre": "Ejecutivo Fidelización",
+   "tipo": "string",
+   "multiple": false
+  },
+  {
+   "codigo": "UF_CRM_1675962558898",
+   "nombre": "Tipo Aportante",
+   "tipo": "string",
+   "multiple": false
+  },
+  {
+   "codigo": "UF_CRM_1675965832401",
+   "nombre": "Ciudad",
+   "tipo": "string",
+   "multiple": false
+  },
+  {
+   "codigo": "UF_CRM_1675965857649",
+   "nombre": "Zona",
+   "tipo": "string",
+   "multiple": false
+  },
+  {
+   "codigo": "UF_CRM_1675966078746",
+   "nombre": "Telefono",
+   "tipo": "double",
+   "multiple": false
+  },
+  {
+   "codigo": "UF_CRM_1675966094227",
+   "nombre": "Celular",
+   "tipo": "double",
+   "multiple": false
+  },
+  {
+   "codigo": "UF_CRM_1678474118407",
+   "nombre": "Ejecutivo Fidelización",
+   "tipo": "string",
+   "multiple": false
+  },
+  {
+   "codigo": "UF_CRM_1678745177459",
+   "nombre": "Calidad de Empresa",
+   "tipo": "string",
+   "multiple": false
+  },
+  {
+   "codigo": "UF_CRM_1736822260476",
+   "nombre": "Número de Empleados",
+   "tipo": "string",
+   "multiple": false
+  },
+  {
+   "codigo": "UF_CRM_1736823435064",
+   "nombre": "Contacto Tomador de la Decisión",
+   "tipo": "string",
+   "multiple": false
+  },
+  {
+   "codigo": "UF_CRM_1736823467847",
+   "nombre": "Teléfono Empresa",
+   "tipo": "string",
+   "multiple": false
+  },
+  {
+   "codigo": "UF_CRM_1736883508408",
+   "nombre": "Estado Cliente",
+   "tipo": "enumeration",
+   "multiple": false,
+   "opciones": [
+    {
+     "ID": "8909",
+     "VALUE": "Afiliación"
+    },
+    {
+     "ID": "8911",
+     "VALUE": "Fidelización"
+    },
+    {
+     "ID": "8913",
+     "VALUE": "Ventas"
+    },
+    {
+     "ID": "8915",
+     "VALUE": "Servicios"
+    }
+   ]
+  },
+  {
+   "codigo": "UF_CRM_1739900637",
+   "nombre": "Correo Electronico Empresa",
+   "tipo": "string",
+   "multiple": false
+  },
+  {
+   "codigo": "UF_CRM_1739900885",
+   "nombre": "Comentarios Empresa",
+   "tipo": "string",
+   "multiple": false
+  },
+  {
+   "codigo": "UF_CRM_1740585446",
+   "nombre": "Celular Empresa No.1",
+   "tipo": "double",
+   "multiple": false
+  },
+  {
+   "codigo": "UF_CRM_1740585497",
+   "nombre": "Celular Empresa No. 2",
+   "tipo": "double",
+   "multiple": false
+  },
+  {
+   "codigo": "UF_CRM_1740585509",
+   "nombre": "Celular Empresa No. 3",
+   "tipo": "double",
+   "multiple": false
+  },
+  {
+   "codigo": "UF_CRM_1740586288",
+   "nombre": "Celular Empresa No. 4",
+   "tipo": "double",
+   "multiple": false
+  },
+  {
+   "codigo": "UF_CRM_1741903131",
+   "nombre": "Representante legal - Afiliaciones",
+   "tipo": "string",
+   "multiple": false
+  },
+  {
+   "codigo": "UF_CRM_1741961954",
+   "nombre": "Bases de datos",
+   "tipo": "string",
+   "multiple": false
+  },
+  {
+   "codigo": "UF_CRM_1747253945",
+   "nombre": "TELÉFONO CONSOLIDADO",
+   "tipo": "double",
+   "multiple": true
+  },
+  {
+   "codigo": "UF_CRM_1752697961",
+   "nombre": "(INS) Naturaleza",
+   "tipo": "enumeration",
+   "multiple": false,
+   "opciones": [
+    {
+     "ID": "13423",
+     "VALUE": "Persona Natural"
+    },
+    {
+     "ID": "13425",
+     "VALUE": "Persona Jurídica"
+    }
+   ]
+  },
+  {
+   "codigo": "UF_CRM_1752784262",
+   "nombre": "(INS) Tipo de documento del representante legal",
+   "tipo": "enumeration",
+   "multiple": false,
+   "opciones": [
+    {
+     "ID": "13433",
+     "VALUE": "Cédula de ciudadanía"
+    },
+    {
+     "ID": "13435",
+     "VALUE": "Cédula de extranjería"
+    },
+    {
+     "ID": "13437",
+     "VALUE": "Pasaporte"
+    }
+   ]
+  },
+  {
+   "codigo": "UF_CRM_1752784372",
+   "nombre": "(INS) Número de Identificación Representante Legal",
+   "tipo": "integer",
+   "multiple": false
+  },
+  {
+   "codigo": "UF_CRM_1752784474",
+   "nombre": "(INS) E-mail para facturación",
+   "tipo": "string",
+   "multiple": false
+  },
+  {
+   "codigo": "UF_CRM_1752784561",
+   "nombre": "(INS) Auto retenedor",
+   "tipo": "enumeration",
+   "multiple": false,
+   "opciones": [
+    {
+     "ID": "13439",
+     "VALUE": "SI"
+    },
+    {
+     "ID": "13441",
+     "VALUE": "NO"
+    }
+   ]
+  },
+  {
+   "codigo": "UF_CRM_1752784641",
+   "nombre": "(INS) Gran contribuyente",
+   "tipo": "enumeration",
+   "multiple": false,
+   "opciones": [
+    {
+     "ID": "13443",
+     "VALUE": "SI"
+    },
+    {
+     "ID": "13445",
+     "VALUE": "NO"
+    }
+   ]
+  },
+  {
+   "codigo": "UF_CRM_1752785019",
+   "nombre": "(INS) Régimen de IVA",
+   "tipo": "enumeration",
+   "multiple": false,
+   "opciones": [
+    {
+     "ID": "13447",
+     "VALUE": "Simplificado"
+    },
+    {
+     "ID": "13449",
+     "VALUE": "Común"
+    },
+    {
+     "ID": "13451",
+     "VALUE": "Especial"
+    }
+   ]
+  },
+  {
+   "codigo": "UF_CRM_1752785389",
+   "nombre": "(INS) Producto o servicio que ofrece",
+   "tipo": "enumeration",
+   "multiple": false,
+   "opciones": [
+    {
+     "ID": "13453",
+     "VALUE": "ADECUACIONES OBRA CIVIL"
+    },
+    {
+     "ID": "13455",
+     "VALUE": "APOYO LOGÍSTICO"
+    },
+    {
+     "ID": "13457",
+     "VALUE": "CAMPAÑAS DE PAUTA"
+    },
+    {
+     "ID": "13459",
+     "VALUE": "CAPACITACIONES"
+    },
+    {
+     "ID": "13461",
+     "VALUE": "CERTIFICACIONES"
+    },
+    {
+     "ID": "13463",
+     "VALUE": "COMERCIO DE EQUIPOS TECNOLÓGICOS"
+    },
+    {
+     "ID": "13465",
+     "VALUE": "CONTRATO OPS"
+    },
+    {
+     "ID": "13467",
+     "VALUE": "DOTACIONES"
+    },
+    {
+     "ID": "13469",
+     "VALUE": "ELEMENTOS DE SEGURIDAD INDSTRIAL"
+    },
+    {
+     "ID": "13471",
+     "VALUE": "ELEMENTOS PARA PUBLICIDAD"
+    },
+    {
+     "ID": "13473",
+     "VALUE": "EXÁMENES DE SALUD OCUPACIONAL"
+    },
+    {
+     "ID": "13475",
+     "VALUE": "LICENCIAMIENTO DE SOFTWARE"
+    },
+    {
+     "ID": "13477",
+     "VALUE": "MANTENIMIENTO DE ASCENSORES"
+    },
+    {
+     "ID": "13479",
+     "VALUE": "PRODUCTOS EN GENERAL"
+    },
+    {
+     "ID": "13481",
+     "VALUE": "PROVEEDOR DE COMBUSTIBLE"
+    },
+    {
+     "ID": "13483",
+     "VALUE": "RECOLECCIÓN DE MATERIAL RECICLABLE"
+    },
+    {
+     "ID": "13485",
+     "VALUE": "SERVICIO DE MANTENIMIENTO DE VEHÍCULOS"
+    },
+    {
+     "ID": "13487",
+     "VALUE": "SERVICIO DE TELECOMUNICACIONES"
+    },
+    {
+     "ID": "13489",
+     "VALUE": "SERVICIO DE TRANSPORTE"
+    },
+    {
+     "ID": "13491",
+     "VALUE": "SERVICIOS DE ALIMENTACIÓN"
+    },
+    {
+     "ID": "13493",
+     "VALUE": "SERVICIOS DE SOPORTE Y ADMINISTRACION DE TECNOLOGÍA"
+    },
+    {
+     "ID": "13495",
+     "VALUE": "OTROS"
+    }
+   ]
+  },
+  {
+   "codigo": "UF_CRM_1752787989",
+   "nombre": "(INS) Código CIIU",
+   "tipo": "double",
+   "multiple": true
+  },
+  {
+   "codigo": "UF_CRM_1753221980",
+   "nombre": "(INS) Digito verificación",
+   "tipo": "double",
+   "multiple": false
+  },
+  {
+   "codigo": "UF_CRM_1765401800238",
+   "nombre": "Cantidad de registros (AUTOMATIZACIÓN)",
+   "tipo": "double",
+   "multiple": false
+  },
+  {
+   "codigo": "UF_CRM_1776721333",
+   "nombre": "(AFI) Tipo aportante",
+   "tipo": "enumeration",
+   "multiple": false,
+   "opciones": [
+    {
+     "ID": "18705",
+     "VALUE": "PERSONA NATURAL"
+    },
+    {
+     "ID": "18707",
+     "VALUE": "PERSONA JURÍDICA"
+    }
+   ]
+  },
+  {
+   "codigo": "UF_CRM_1776721446",
+   "nombre": "(AFI) Tipo de afiliación independiente",
+   "tipo": "enumeration",
+   "multiple": false,
+   "opciones": [
+    {
+     "ID": "18709",
+     "VALUE": "0.6%"
+    },
+    {
+     "ID": "18711",
+     "VALUE": "2.0%"
+    },
+    {
+     "ID": "18713",
+     "VALUE": "2.0% exterior"
+    }
+   ]
+  },
+  {
+   "codigo": "UF_CRM_1777407291",
+   "nombre": "(AFI) Ciudad o municipio",
+   "tipo": "enumeration",
+   "multiple": false,
+   "opciones": [
+    {
+     "ID": "18731",
+     "VALUE": "BOGOTÁ, D.C."
+    },
+    {
+     "ID": "18733",
+     "VALUE": "AGUA DE DIOS"
+    },
+    {
+     "ID": "18735",
+     "VALUE": "ALBÁN"
+    },
+    {
+     "ID": "18737",
+     "VALUE": "ANAPOIMA"
+    },
+    {
+     "ID": "18739",
+     "VALUE": "ANOLAIMA"
+    },
+    {
+     "ID": "18741",
+     "VALUE": "ARBELÁEZ"
+    },
+    {
+     "ID": "18743",
+     "VALUE": "BELTRÁN"
+    },
+    {
+     "ID": "18745",
+     "VALUE": "BITUIMA"
+    },
+    {
+     "ID": "18747",
+     "VALUE": "BOJACÁ"
+    },
+    {
+     "ID": "18749",
+     "VALUE": "CABRERA"
+    },
+    {
+     "ID": "18751",
+     "VALUE": "CACHIPAY"
+    },
+    {
+     "ID": "18753",
+     "VALUE": "CAJICÁ"
+    },
+    {
+     "ID": "18755",
+     "VALUE": "CAPARRAPÍ"
+    },
+    {
+     "ID": "18757",
+     "VALUE": "CÁQUEZA"
+    },
+    {
+     "ID": "18759",
+     "VALUE": "CARMEN DE CARUPA"
+    },
+    {
+     "ID": "18761",
+     "VALUE": "CHAGUANÍ"
+    },
+    {
+     "ID": "18763",
+     "VALUE": "CHÍA"
+    },
+    {
+     "ID": "18765",
+     "VALUE": "CHIPAQUE"
+    },
+    {
+     "ID": "18767",
+     "VALUE": "CHOACHÍ"
+    },
+    {
+     "ID": "18769",
+     "VALUE": "CHOCONTÁ"
+    },
+    {
+     "ID": "18771",
+     "VALUE": "COGUA"
+    },
+    {
+     "ID": "18773",
+     "VALUE": "COTA"
+    },
+    {
+     "ID": "18775",
+     "VALUE": "CUCUNUBÁ"
+    },
+    {
+     "ID": "18777",
+     "VALUE": "EL COLEGIO"
+    },
+    {
+     "ID": "18779",
+     "VALUE": "EL PEÑÓN"
+    },
+    {
+     "ID": "18781",
+     "VALUE": "EL ROSAL"
+    },
+    {
+     "ID": "18783",
+     "VALUE": "FACATATIVÁ"
+    },
+    {
+     "ID": "18785",
+     "VALUE": "FÓMEQUE"
+    },
+    {
+     "ID": "18787",
+     "VALUE": "FOSCA"
+    },
+    {
+     "ID": "18789",
+     "VALUE": "FUNZA"
+    },
+    {
+     "ID": "18791",
+     "VALUE": "FÚQUENE"
+    },
+    {
+     "ID": "18793",
+     "VALUE": "FUSAGASUGÁ"
+    },
+    {
+     "ID": "18795",
+     "VALUE": "GACHALÁ"
+    },
+    {
+     "ID": "18797",
+     "VALUE": "GACHANCIPÁ"
+    },
+    {
+     "ID": "18799",
+     "VALUE": "GACHETÁ"
+    },
+    {
+     "ID": "18801",
+     "VALUE": "GAMA"
+    },
+    {
+     "ID": "18803",
+     "VALUE": "GIRARDOT"
+    },
+    {
+     "ID": "18805",
+     "VALUE": "GRANADA"
+    },
+    {
+     "ID": "18807",
+     "VALUE": "GUACHETÁ"
+    },
+    {
+     "ID": "18809",
+     "VALUE": "GUADUAS"
+    },
+    {
+     "ID": "18811",
+     "VALUE": "GUASCA"
+    },
+    {
+     "ID": "18813",
+     "VALUE": "GUATAQUÍ"
+    },
+    {
+     "ID": "18815",
+     "VALUE": "GUATAVITA"
+    },
+    {
+     "ID": "18817",
+     "VALUE": "GUAYABAL DE SÍQUIMA"
+    },
+    {
+     "ID": "18819",
+     "VALUE": "GUAYABETAL"
+    },
+    {
+     "ID": "18821",
+     "VALUE": "GUTIÉRREZ"
+    },
+    {
+     "ID": "18823",
+     "VALUE": "JERUSALÉN"
+    },
+    {
+     "ID": "18825",
+     "VALUE": "JUNÍN"
+    },
+    {
+     "ID": "18827",
+     "VALUE": "LA CALERA"
+    },
+    {
+     "ID": "18829",
+     "VALUE": "LA MESA"
+    },
+    {
+     "ID": "18831",
+     "VALUE": "LA PALMA"
+    },
+    {
+     "ID": "18833",
+     "VALUE": "LA PEÑA"
+    },
+    {
+     "ID": "18835",
+     "VALUE": "LA VEGA"
+    },
+    {
+     "ID": "18837",
+     "VALUE": "LENGUAZAQUE"
+    },
+    {
+     "ID": "18839",
+     "VALUE": "MACHETÁ"
+    },
+    {
+     "ID": "18841",
+     "VALUE": "MADRID"
+    },
+    {
+     "ID": "18843",
+     "VALUE": "MANTA"
+    },
+    {
+     "ID": "18845",
+     "VALUE": "MEDINA"
+    },
+    {
+     "ID": "18847",
+     "VALUE": "MOSQUERA"
+    },
+    {
+     "ID": "18849",
+     "VALUE": "NARIÑO"
+    },
+    {
+     "ID": "18851",
+     "VALUE": "NEMOCÓN"
+    },
+    {
+     "ID": "18853",
+     "VALUE": "NILO"
+    },
+    {
+     "ID": "18855",
+     "VALUE": "NIMAIMA"
+    },
+    {
+     "ID": "18857",
+     "VALUE": "NOCAIMA"
+    },
+    {
+     "ID": "18859",
+     "VALUE": "VENECIA"
+    },
+    {
+     "ID": "18861",
+     "VALUE": "PACHO"
+    },
+    {
+     "ID": "18863",
+     "VALUE": "PAIME"
+    },
+    {
+     "ID": "18865",
+     "VALUE": "PANDI"
+    },
+    {
+     "ID": "18867",
+     "VALUE": "PARATEBUENO"
+    },
+    {
+     "ID": "18869",
+     "VALUE": "PASCA"
+    },
+    {
+     "ID": "18871",
+     "VALUE": "PUERTO SALGAR"
+    },
+    {
+     "ID": "18873",
+     "VALUE": "PULÍ"
+    },
+    {
+     "ID": "18875",
+     "VALUE": "QUEBRADANEGRA"
+    },
+    {
+     "ID": "18877",
+     "VALUE": "QUETAME"
+    },
+    {
+     "ID": "18879",
+     "VALUE": "QUIPILE"
+    },
+    {
+     "ID": "18881",
+     "VALUE": "APULO"
+    },
+    {
+     "ID": "18883",
+     "VALUE": "RICAURTE"
+    },
+    {
+     "ID": "18885",
+     "VALUE": "SAN ANTONIO DEL TEQUENDAMA"
+    },
+    {
+     "ID": "18887",
+     "VALUE": "SAN BERNARDO"
+    },
+    {
+     "ID": "18889",
+     "VALUE": "SAN CAYETANO"
+    },
+    {
+     "ID": "18891",
+     "VALUE": "SAN FRANCISCO"
+    },
+    {
+     "ID": "18893",
+     "VALUE": "SAN JUAN DE RIOSECO"
+    },
+    {
+     "ID": "18895",
+     "VALUE": "SASAIMA"
+    },
+    {
+     "ID": "18897",
+     "VALUE": "SESQUILÉ"
+    },
+    {
+     "ID": "18899",
+     "VALUE": "SIBATÉ"
+    },
+    {
+     "ID": "18901",
+     "VALUE": "SILVANIA"
+    },
+    {
+     "ID": "18903",
+     "VALUE": "SIMIJACA"
+    },
+    {
+     "ID": "18905",
+     "VALUE": "SOACHA"
+    },
+    {
+     "ID": "18907",
+     "VALUE": "SOPÓ"
+    },
+    {
+     "ID": "18909",
+     "VALUE": "SUBACHOQUE"
+    },
+    {
+     "ID": "18911",
+     "VALUE": "SUESCA"
+    },
+    {
+     "ID": "18913",
+     "VALUE": "SUPATÁ"
+    },
+    {
+     "ID": "18915",
+     "VALUE": "SUSA"
+    },
+    {
+     "ID": "18917",
+     "VALUE": "SUTATAUSA"
+    },
+    {
+     "ID": "18919",
+     "VALUE": "TABIO"
+    },
+    {
+     "ID": "18921",
+     "VALUE": "TAUSA"
+    },
+    {
+     "ID": "18923",
+     "VALUE": "TENA"
+    },
+    {
+     "ID": "18925",
+     "VALUE": "TENJO"
+    },
+    {
+     "ID": "18927",
+     "VALUE": "TIBACUY"
+    },
+    {
+     "ID": "18929",
+     "VALUE": "TIBIRITA"
+    },
+    {
+     "ID": "18931",
+     "VALUE": "TOCAIMA"
+    },
+    {
+     "ID": "18933",
+     "VALUE": "TOCANCIPÁ"
+    },
+    {
+     "ID": "18935",
+     "VALUE": "TOPAIPÍ"
+    },
+    {
+     "ID": "18937",
+     "VALUE": "UBALÁ"
+    },
+    {
+     "ID": "18939",
+     "VALUE": "UBAQUE"
+    },
+    {
+     "ID": "18941",
+     "VALUE": "VILLA DE SAN DIEGO DE UBATÉ"
+    },
+    {
+     "ID": "18943",
+     "VALUE": "UNE"
+    },
+    {
+     "ID": "18945",
+     "VALUE": "ÚTICA"
+    },
+    {
+     "ID": "18947",
+     "VALUE": "VERGARA"
+    },
+    {
+     "ID": "18949",
+     "VALUE": "VIANÍ"
+    },
+    {
+     "ID": "18951",
+     "VALUE": "VILLAGÓMEZ"
+    },
+    {
+     "ID": "18953",
+     "VALUE": "VILLAPINZÓN"
+    },
+    {
+     "ID": "18955",
+     "VALUE": "VILLETA"
+    },
+    {
+     "ID": "18957",
+     "VALUE": "VIOTÁ"
+    },
+    {
+     "ID": "18959",
+     "VALUE": "YACOPÍ"
+    },
+    {
+     "ID": "18961",
+     "VALUE": "ZIPACÓN"
+    },
+    {
+     "ID": "18963",
+     "VALUE": "ZIPAQUIRÁ"
+    }
+   ]
+  },
+  {
+   "codigo": "UF_CRM_60058D142C2D6",
+   "nombre": "Línea  de servicio",
+   "tipo": "enumeration",
+   "multiple": false,
+   "opciones": [
+    {
+     "ID": "2075",
+     "VALUE": "Afiliación"
+    },
+    {
+     "ID": "2077",
+     "VALUE": "Agencia de Viajes"
+    },
+    {
+     "ID": "2079",
+     "VALUE": "Educación"
+    },
+    {
+     "ID": "2081",
+     "VALUE": "Evento"
+    },
+    {
+     "ID": "2083",
+     "VALUE": "Crédito"
+    },
+    {
+     "ID": "2085",
+     "VALUE": "Recreación"
+    },
+    {
+     "ID": "8465",
+     "VALUE": "Deportes"
+    },
+    {
+     "ID": "9139",
+     "VALUE": "Proy vivienda"
+    },
+    {
+     "ID": "9149",
+     "VALUE": "Escuela de música"
+    },
+    {
+     "ID": "9181",
+     "VALUE": "Hotel Riviera de Ricaurte"
+    },
+    {
+     "ID": "9191",
+     "VALUE": "Servicio al Cliente"
+    }
+   ]
+  },
+  {
+   "codigo": "UF_CRM_60058D1508063",
+   "nombre": "PIPELINE  AFILIACIONES",
+   "tipo": "string",
+   "multiple": false
+  },
+  {
+   "codigo": "UF_CRM_60058D1518600",
+   "nombre": "Tipo afiliado",
+   "tipo": "enumeration",
+   "multiple": false,
+   "opciones": [
+    {
+     "ID": "2111",
+     "VALUE": "Empresa"
+    },
+    {
+     "ID": "6599",
+     "VALUE": "Afiliado"
+    },
+    {
+     "ID": "2113",
+     "VALUE": "Beneficiario"
+    },
+    {
+     "ID": "2115",
+     "VALUE": "Independiente"
+    },
+    {
+     "ID": "2117",
+     "VALUE": "Pensionado"
+    },
+    {
+     "ID": "8043",
+     "VALUE": "Convenio"
+    },
+    {
+     "ID": "6613",
+     "VALUE": "Anebre"
+    },
+    {
+     "ID": "6597",
+     "VALUE": "Particular"
+    },
+    {
+     "ID": "8045",
+     "VALUE": "Servicio doméstico"
+    },
+    {
+     "ID": "8047",
+     "VALUE": "Facultativos"
+    },
+    {
+     "ID": "8049",
+     "VALUE": "Colombianos en el exterior"
+    },
+    {
+     "ID": "8051",
+     "VALUE": "Madres comunitarias"
+    }
+   ]
+  },
+  {
+   "codigo": "UF_CRM_60058D156929F",
+   "nombre": "PQRSF #",
+   "tipo": "double",
+   "multiple": false
+  },
+  {
+   "codigo": "UF_CRM_601342EBA5552",
+   "nombre": "Fotocopia de Cédula",
+   "tipo": "file",
+   "multiple": false
+  },
+  {
+   "codigo": "UF_CRM_601342EBBDEB8",
+   "nombre": "Cámara de Comercio",
+   "tipo": "file",
+   "multiple": false
+  },
+  {
+   "codigo": "UF_CRM_67CA1510D3F98",
+   "nombre": "Nombre de la empresa",
+   "tipo": "string",
+   "multiple": false
+  },
+  {
+   "codigo": "UF_CRM_67CA1510E1C0C",
+   "nombre": "nit",
+   "tipo": "double",
+   "multiple": false
+  },
+  {
+   "codigo": "UF_CRM_67CA1510EEADB",
+   "nombre": "Teléfono Empresa.",
+   "tipo": "double",
+   "multiple": false
+  },
+  {
+   "codigo": "UF_CRM_67CA1511B3A4C",
+   "nombre": "AF- Correo electrónico",
+   "tipo": "string",
+   "multiple": false
+  },
+  {
+   "codigo": "UF_CRM_67CA15124A7DB",
+   "nombre": "(MER) Lista campaña",
+   "tipo": "enumeration",
+   "multiple": false,
+   "opciones": [
+    {
+     "ID": "12499",
+     "VALUE": "PENSIONADOS"
+    },
+    {
+     "ID": "10213",
+     "VALUE": "CONVENIOS"
+    },
+    {
+     "ID": "14403",
+     "VALUE": "REMARKETING"
+    },
+    {
+     "ID": "10269",
+     "VALUE": "SERVICIO AL CLIENTE"
+    },
+    {
+     "ID": "10135",
+     "VALUE": "Créditos"
+    },
+    {
+     "ID": "10121",
+     "VALUE": "Recorrido Hotel Riviera"
+    },
+    {
+     "ID": "10127",
+     "VALUE": "Escuelas deportivas"
+    },
+    {
+     "ID": "10133",
+     "VALUE": "Escuela de Música"
+    },
+    {
+     "ID": "10137",
+     "VALUE": "Excel"
+    },
+    {
+     "ID": "10149",
+     "VALUE": "Sin asignar"
+    },
+    {
+     "ID": "10153",
+     "VALUE": "Viernes 100% subsidiado"
+    },
+    {
+     "ID": "10159",
+     "VALUE": "Zona recreativa"
+    },
+    {
+     "ID": "10161",
+     "VALUE": "Canto y técnica vocal"
+    },
+    {
+     "ID": "10167",
+     "VALUE": "Downtown"
+    },
+    {
+     "ID": "10171",
+     "VALUE": "BlackFriday2024"
+    },
+    {
+     "ID": "10177",
+     "VALUE": "Guitarra"
+    },
+    {
+     "ID": "10179",
+     "VALUE": "Acordeón"
+    },
+    {
+     "ID": "10181",
+     "VALUE": "Piano"
+    },
+    {
+     "ID": "10183",
+     "VALUE": "Velitas 2X1 2024"
+    },
+    {
+     "ID": "10203",
+     "VALUE": "PASADIA"
+    },
+    {
+     "ID": "10205",
+     "VALUE": "Otros servicios Comfacundi"
+    },
+    {
+     "ID": "10207",
+     "VALUE": "RECORRIDO PLANES TURISTICOS"
+    },
+    {
+     "ID": "10217",
+     "VALUE": "NATACION - ZONA RECREATIVA"
+    },
+    {
+     "ID": "10219",
+     "VALUE": "2X1 ZONA RECREATIVA"
+    },
+    {
+     "ID": "10221",
+     "VALUE": "POWER BI"
+    },
+    {
+     "ID": "10227",
+     "VALUE": "Santa Marta"
+    },
+    {
+     "ID": "10229",
+     "VALUE": "Eje Cafetero"
+    },
+    {
+     "ID": "10231",
+     "VALUE": "CURSO NATACIÓN NIÑOS"
+    },
+    {
+     "ID": "10233",
+     "VALUE": "CURSO NATACION ADULTOS"
+    },
+    {
+     "ID": "10237",
+     "VALUE": "CLASES PERSONALIZADAS NATACIÓN"
+    },
+    {
+     "ID": "10239",
+     "VALUE": "PASAPORTE AL AHORRO"
+    },
+    {
+     "ID": "10243",
+     "VALUE": "PERCUSIÓN"
+    },
+    {
+     "ID": "10245",
+     "VALUE": "EXCEL BÁSICO"
+    },
+    {
+     "ID": "10247",
+     "VALUE": "EXCEL INTERMEDIO"
+    },
+    {
+     "ID": "10249",
+     "VALUE": "EXCEL AVANZADO"
+    },
+    {
+     "ID": "10251",
+     "VALUE": "INGLÉS BASICO"
+    },
+    {
+     "ID": "10253",
+     "VALUE": "INGLÉS INTERMERDIO"
+    },
+    {
+     "ID": "10257",
+     "VALUE": "DECLARACION DE RENTA"
+    },
+    {
+     "ID": "10255",
+     "VALUE": "INGLÉS AVANZADO"
+    },
+    {
+     "ID": "10259",
+     "VALUE": "CAMINATA"
+    },
+    {
+     "ID": "10261",
+     "VALUE": "EVENTOS SOCIALES"
+    },
+    {
+     "ID": "10267",
+     "VALUE": "HOTELES TEQUENDAMA"
+    },
+    {
+     "ID": "10265",
+     "VALUE": "AQUAFIESTAS"
+    },
+    {
+     "ID": "10389",
+     "VALUE": "PYTHON"
+    },
+    {
+     "ID": "11551",
+     "VALUE": "COMFAKIDS"
+    },
+    {
+     "ID": "12477",
+     "VALUE": "CARIBE EN VACAS"
+    },
+    {
+     "ID": "14619",
+     "VALUE": "REMARKETING RIVIERA"
+    },
+    {
+     "ID": "14869",
+     "VALUE": "ATENCIÓN AL CLIENTE POR MEDIOS TECNOLOGICOS"
+    },
+    {
+     "ID": "14877",
+     "VALUE": "ALDEA FUQUENENCE"
+    },
+    {
+     "ID": "14973",
+     "VALUE": "SAN ANDRES"
+    },
+    {
+     "ID": "14975",
+     "VALUE": "PUNTA CANA"
+    },
+    {
+     "ID": "14977",
+     "VALUE": "AVISTAMIENTO DE BALLENAS"
+    },
+    {
+     "ID": "15769",
+     "VALUE": "EUROPA2026"
+    },
+    {
+     "ID": "16017",
+     "VALUE": "LENGUA DE SEÑAS"
+    },
+    {
+     "ID": "16025",
+     "VALUE": "ZONAS HÚMEDAS"
+    },
+    {
+     "ID": "16429",
+     "VALUE": "GESTIÓN DE COSTOS"
+    },
+    {
+     "ID": "16545",
+     "VALUE": "PERU"
+    },
+    {
+     "ID": "16547",
+     "VALUE": "COMFADAYS"
+    },
+    {
+     "ID": "16567",
+     "VALUE": "PRIMEROS AUXILIOS"
+    },
+    {
+     "ID": "16615",
+     "VALUE": "LUCES NAVIDEÑAS"
+    },
+    {
+     "ID": "16627",
+     "VALUE": "FINANZAS PERSONALES"
+    },
+    {
+     "ID": "16629",
+     "VALUE": "CIBERSEGURIDAD"
+    },
+    {
+     "ID": "17791",
+     "VALUE": "PANAMA"
+    },
+    {
+     "ID": "17793",
+     "VALUE": "CARNAVAL DE BARRANQUILLA"
+    },
+    {
+     "ID": "17819",
+     "VALUE": "SEGURIDAD VIAL"
+    },
+    {
+     "ID": "17821",
+     "VALUE": "INTELIGENCIA ARTIFICIAL"
+    },
+    {
+     "ID": "17835",
+     "VALUE": "SANGIL"
+    },
+    {
+     "ID": "17863",
+     "VALUE": "CANCUN"
+    },
+    {
+     "ID": "17871",
+     "VALUE": "TORNEO BOLOS"
+    },
+    {
+     "ID": "17883",
+     "VALUE": "TURQUIA 2X1"
+    },
+    {
+     "ID": "17891",
+     "VALUE": "METODOLOGIAS AGILES"
+    },
+    {
+     "ID": "17899",
+     "VALUE": "HOTELES AFILIADOS"
+    },
+    {
+     "ID": "17907",
+     "VALUE": "COVEÑAS"
+    },
+    {
+     "ID": "17909",
+     "VALUE": "MEDELLIN NAPOLES"
+    },
+    {
+     "ID": "17923",
+     "VALUE": "PLANES SEMANA SANTA"
+    },
+    {
+     "ID": "17931",
+     "VALUE": "PARTIDOS MUNDIAL"
+    },
+    {
+     "ID": "17939",
+     "VALUE": "NEUROMARKETING"
+    },
+    {
+     "ID": "17957",
+     "VALUE": "MUNDIALITO COMFACUNDI"
+    },
+    {
+     "ID": "17965",
+     "VALUE": "EMPRENDIMIENTO"
+    },
+    {
+     "ID": "17967",
+     "VALUE": "SEMINARIO DE LOGISTICA"
+    },
+    {
+     "ID": "18039",
+     "VALUE": "ADMINISTRACIÓN EN RRHH"
+    }
+   ]
+  },
+  {
+   "codigo": "UF_CRM_67CA151267246",
+   "nombre": "Unidad de servicio",
+   "tipo": "enumeration",
+   "multiple": false,
+   "opciones": [
+    {
+     "ID": "10273",
+     "VALUE": "Hotel los Puentes"
+    },
+    {
+     "ID": "10275",
+     "VALUE": "Mirador de Sumapaz"
+    },
+    {
+     "ID": "10277",
+     "VALUE": "Hotel Riviera"
+    },
+    {
+     "ID": "10279",
+     "VALUE": "Hotel Refugio"
+    },
+    {
+     "ID": "10281",
+     "VALUE": "Educación"
+    },
+    {
+     "ID": "10283",
+     "VALUE": "Escuela de música artes y saberes"
+    },
+    {
+     "ID": "10285",
+     "VALUE": "Deportes"
+    },
+    {
+     "ID": "10287",
+     "VALUE": "Recreación"
+    },
+    {
+     "ID": "10289",
+     "VALUE": "Agencia de Viajes"
+    },
+    {
+     "ID": "10291",
+     "VALUE": "Pensionados"
+    },
+    {
+     "ID": "10293",
+     "VALUE": "Créditos"
+    },
+    {
+     "ID": "10295",
+     "VALUE": "Eventos"
+    },
+    {
+     "ID": "10297",
+     "VALUE": "Zona recreativa"
+    },
+    {
+     "ID": "10299",
+     "VALUE": "Convenios"
+    },
+    {
+     "ID": "10397",
+     "VALUE": "Servicio al Cliente"
+    },
+    {
+     "ID": "10301",
+     "VALUE": "Sin elegir"
+    },
+    {
+     "ID": "10303",
+     "VALUE": "Proyectos de vivienda"
+    },
+    {
+     "ID": "10305",
+     "VALUE": "Otros servicios Comfacundi"
+    }
+   ]
+  },
+  {
+   "codigo": "UF_CRM_67CA15127D963",
+   "nombre": "Canal de Ingreso",
+   "tipo": "enumeration",
+   "multiple": false,
+   "opciones": [
+    {
+     "ID": "21755",
+     "VALUE": "ASESOR CIAL"
+    },
+    {
+     "ID": "21757",
+     "VALUE": "BASE DE DATOS PROPIA"
+    },
+    {
+     "ID": "21759",
+     "VALUE": "BUSCADORES WEB"
+    },
+    {
+     "ID": "21761",
+     "VALUE": "PORTALES INMOBILIARIOS"
+    },
+    {
+     "ID": "21763",
+     "VALUE": "PRENSA"
+    },
+    {
+     "ID": "21765",
+     "VALUE": "RADIO"
+    },
+    {
+     "ID": "21767",
+     "VALUE": "REDES SOCIALES"
+    },
+    {
+     "ID": "21769",
+     "VALUE": "REFERIDOS"
+    },
+    {
+     "ID": "21771",
+     "VALUE": "SALA VENTAS"
+    },
+    {
+     "ID": "21773",
+     "VALUE": "VOLANTEO"
+    }
+   ]
+  },
+  {
+   "codigo": "UF_CRM_67CA151323897",
+   "nombre": "Numero de identificación",
+   "tipo": "double",
+   "multiple": false
+  },
+  {
+   "codigo": "UF_CRM_67CA15132EE05",
+   "nombre": "Monto del crédito hipotecario que necesita",
+   "tipo": "double",
+   "multiple": false
+  },
+  {
+   "codigo": "UF_CRM_67CA151339BF8",
+   "nombre": "Teléfono / Celular",
+   "tipo": "double",
+   "multiple": false
+  },
+  {
+   "codigo": "UF_CRM_6807F9EB69578",
+   "nombre": "Perfil del cliente",
+   "tipo": "enumeration",
+   "multiple": false,
+   "opciones": [
+    {
+     "ID": "11741",
+     "VALUE": "Afiliado"
+    },
+    {
+     "ID": "11743",
+     "VALUE": "Compañía  afilada"
+    },
+    {
+     "ID": "11745",
+     "VALUE": "Compañía no afiliada"
+    },
+    {
+     "ID": "11747",
+     "VALUE": "Pensionado"
+    },
+    {
+     "ID": "11749",
+     "VALUE": "Particular"
+    }
+   ]
+  },
+  {
+   "codigo": "UF_CRM_6807F9EB992A8",
+   "nombre": "Formulario de solicitud o vinculación",
+   "tipo": "file",
+   "multiple": false
+  },
+  {
+   "codigo": "UF_CRM_6807F9EBAAB06",
+   "nombre": "NIT o Cédula",
+   "tipo": "file",
+   "multiple": false
+  },
+  {
+   "codigo": "UF_CRM_6807F9EBBA3A1",
+   "nombre": "Boleta de pago",
+   "tipo": "file",
+   "multiple": false
+  },
+  {
+   "codigo": "UF_CRM_6807F9EBC7196",
+   "nombre": "RFQ o solicitud especifica",
+   "tipo": "file",
+   "multiple": false
+  },
+  {
+   "codigo": "UF_CRM_6807F9EBD6A64",
+   "nombre": "Área a la que Corresponde",
+   "tipo": "enumeration",
+   "multiple": false,
+   "opciones": [
+    {
+     "ID": "11751",
+     "VALUE": "Agencia de Viajes"
+    },
+    {
+     "ID": "11753",
+     "VALUE": "Aportes y Subsidios"
+    },
+    {
+     "ID": "11755",
+     "VALUE": "Atención al Cliente"
+    },
+    {
+     "ID": "11757",
+     "VALUE": "Créditos"
+    },
+    {
+     "ID": "11759",
+     "VALUE": "Educación"
+    },
+    {
+     "ID": "11761",
+     "VALUE": "Recreación y Deportes"
+    },
+    {
+     "ID": "11763",
+     "VALUE": "Vivienda"
+    }
+   ]
+  },
+  {
+   "codigo": "UF_CRM_6807F9EBE57C7",
+   "nombre": "Primer apellido",
+   "tipo": "string",
+   "multiple": false
+  },
+  {
+   "codigo": "UF_CRM_6807F9EC00CC7",
+   "nombre": "Estado civil",
+   "tipo": "enumeration",
+   "multiple": false,
+   "opciones": [
+    {
+     "ID": "11765",
+     "VALUE": "Soltero"
+    },
+    {
+     "ID": "11767",
+     "VALUE": "Casado"
+    },
+    {
+     "ID": "11769",
+     "VALUE": "Viudo"
+    },
+    {
+     "ID": "11771",
+     "VALUE": "Unión libre"
+    },
+    {
+     "ID": "11773",
+     "VALUE": "Separado"
+    }
+   ]
+  },
+  {
+   "codigo": "UF_CRM_6807F9EC10AD3",
+   "nombre": "Personas a cargo",
+   "tipo": "double",
+   "multiple": false
+  },
+  {
+   "codigo": "UF_CRM_6807F9EC1DE08",
+   "nombre": "Teléfono del arrendador",
+   "tipo": "string",
+   "multiple": false
+  },
+  {
+   "codigo": "UF_CRM_6807F9EC2AE18",
+   "nombre": "Extensión",
+   "tipo": "string",
+   "multiple": false
+  },
+  {
+   "codigo": "UF_CRM_6807F9EC37A44",
+   "nombre": "Instagram_WZ",
+   "tipo": "string",
+   "multiple": false
+  },
+  {
+   "codigo": "UF_CRM_6807F9EC486E2",
+   "nombre": "VK_WZ",
+   "tipo": "string",
+   "multiple": false
+  },
+  {
+   "codigo": "UF_CRM_6807F9EC57A91",
+   "nombre": "TelegramUsername_WZ",
+   "tipo": "string",
+   "multiple": false
+  },
+  {
+   "codigo": "UF_CRM_6807F9EC63079",
+   "nombre": "TelegramId_WZ",
+   "tipo": "string",
+   "multiple": false
+  },
+  {
+   "codigo": "UF_CRM_6807F9EC6FE88",
+   "nombre": "Avito_WZ",
+   "tipo": "string",
+   "multiple": false
+  },
+  {
+   "codigo": "UF_CRM_6807F9EC7F4F4",
+   "nombre": "Edad",
+   "tipo": "double",
+   "multiple": false
+  },
+  {
+   "codigo": "UF_CRM_6807F9EC8DFDE",
+   "nombre": "(AFI) Asesor",
+   "tipo": "string",
+   "multiple": false
+  },
+  {
+   "codigo": "UF_CRM_6807F9EC98E8F",
+   "nombre": "Tipo de Vinculación",
+   "tipo": "enumeration",
+   "multiple": false,
+   "opciones": [
+    {
+     "ID": "11775",
+     "VALUE": "Titular"
+    },
+    {
+     "ID": "11777",
+     "VALUE": "Codeudor"
+    }
+   ]
+  },
+  {
+   "codigo": "UF_CRM_6807F9ECA6F23",
+   "nombre": "Valor solicitado",
+   "tipo": "money",
+   "multiple": false
+  },
+  {
+   "codigo": "UF_CRM_6807F9ECB4E89",
+   "nombre": "Cantidad de Cuotas",
+   "tipo": "enumeration",
+   "multiple": false,
+   "opciones": [
+    {
+     "ID": "11779",
+     "VALUE": "6"
+    },
+    {
+     "ID": "11781",
+     "VALUE": "7"
+    },
+    {
+     "ID": "11783",
+     "VALUE": "8"
+    },
+    {
+     "ID": "11785",
+     "VALUE": "9"
+    },
+    {
+     "ID": "11787",
+     "VALUE": "10"
+    },
+    {
+     "ID": "11789",
+     "VALUE": "11"
+    },
+    {
+     "ID": "11791",
+     "VALUE": "12"
+    },
+    {
+     "ID": "11793",
+     "VALUE": "13"
+    },
+    {
+     "ID": "11795",
+     "VALUE": "14"
+    },
+    {
+     "ID": "11797",
+     "VALUE": "15"
+    },
+    {
+     "ID": "11799",
+     "VALUE": "16"
+    },
+    {
+     "ID": "11801",
+     "VALUE": "17"
+    },
+    {
+     "ID": "11803",
+     "VALUE": "18"
+    },
+    {
+     "ID": "11805",
+     "VALUE": "19"
+    },
+    {
+     "ID": "11807",
+     "VALUE": "20"
+    },
+    {
+     "ID": "11809",
+     "VALUE": "21"
+    },
+    {
+     "ID": "11811",
+     "VALUE": "22"
+    },
+    {
+     "ID": "11813",
+     "VALUE": "23"
+    },
+    {
+     "ID": "11815",
+     "VALUE": "24"
+    },
+    {
+     "ID": "11817",
+     "VALUE": "25"
+    },
+    {
+     "ID": "11819",
+     "VALUE": "26"
+    },
+    {
+     "ID": "11821",
+     "VALUE": "27"
+    },
+    {
+     "ID": "11823",
+     "VALUE": "28"
+    },
+    {
+     "ID": "11825",
+     "VALUE": "29"
+    },
+    {
+     "ID": "11827",
+     "VALUE": "30"
+    },
+    {
+     "ID": "11829",
+     "VALUE": "31"
+    },
+    {
+     "ID": "11831",
+     "VALUE": "32"
+    },
+    {
+     "ID": "11833",
+     "VALUE": "33"
+    },
+    {
+     "ID": "11835",
+     "VALUE": "34"
+    },
+    {
+     "ID": "11837",
+     "VALUE": "35"
+    },
+    {
+     "ID": "11839",
+     "VALUE": "36"
+    },
+    {
+     "ID": "11841",
+     "VALUE": "37"
+    },
+    {
+     "ID": "11843",
+     "VALUE": "38"
+    },
+    {
+     "ID": "11845",
+     "VALUE": "39"
+    },
+    {
+     "ID": "11847",
+     "VALUE": "40"
+    },
+    {
+     "ID": "11849",
+     "VALUE": "41"
+    },
+    {
+     "ID": "11851",
+     "VALUE": "42"
+    },
+    {
+     "ID": "11853",
+     "VALUE": "43"
+    },
+    {
+     "ID": "11855",
+     "VALUE": "44"
+    },
+    {
+     "ID": "11857",
+     "VALUE": "45"
+    },
+    {
+     "ID": "11859",
+     "VALUE": "46"
+    },
+    {
+     "ID": "11861",
+     "VALUE": "47"
+    },
+    {
+     "ID": "11863",
+     "VALUE": "48"
+    }
+   ]
+  },
+  {
+   "codigo": "UF_CRM_6807F9ECCABFC",
+   "nombre": "Línea de crédito",
+   "tipo": "enumeration",
+   "multiple": false,
+   "opciones": [
+    {
+     "ID": "11865",
+     "VALUE": "Libre inversión"
+    },
+    {
+     "ID": "11867",
+     "VALUE": "Compra de cartera"
+    },
+    {
+     "ID": "11869",
+     "VALUE": "Crédito fácil"
+    },
+    {
+     "ID": "11871",
+     "VALUE": "Educativo"
+    },
+    {
+     "ID": "11873",
+     "VALUE": "Turismo"
+    },
+    {
+     "ID": "11875",
+     "VALUE": "Vehículo"
+    }
+   ]
+  },
+  {
+   "codigo": "UF_CRM_6807F9ECDA40F",
+   "nombre": "Proyecto",
+   "tipo": "enumeration",
+   "multiple": false,
+   "opciones": [
+    {
+     "ID": "11877",
+     "VALUE": "Mirador de San Isidro"
+    },
+    {
+     "ID": "11879",
+     "VALUE": "Avanza Plus"
+    },
+    {
+     "ID": "11881",
+     "VALUE": "Studio 48"
+    },
+    {
+     "ID": "11883",
+     "VALUE": "Terrazas de San Miguel"
+    }
+   ]
+  },
+  {
+   "codigo": "UF_CRM_6807F9ECE8AA5",
+   "nombre": "Dirección de Domicilio",
+   "tipo": "string",
+   "multiple": false
+  },
+  {
+   "codigo": "UF_CRM_6807F9ECF2E5B",
+   "nombre": "Estratos Socioeconómicos",
+   "tipo": "enumeration",
+   "multiple": false,
+   "opciones": [
+    {
+     "ID": "11885",
+     "VALUE": "1"
+    },
+    {
+     "ID": "11887",
+     "VALUE": "2"
+    },
+    {
+     "ID": "11889",
+     "VALUE": "3"
+    },
+    {
+     "ID": "11891",
+     "VALUE": "4"
+    },
+    {
+     "ID": "11893",
+     "VALUE": "5"
+    },
+    {
+     "ID": "11895",
+     "VALUE": "6"
+    }
+   ]
+  },
+  {
+   "codigo": "UF_CRM_6807F9ED0A10D",
+   "nombre": "¿Vivienda arrendada?",
+   "tipo": "boolean",
+   "multiple": false
+  },
+  {
+   "codigo": "UF_CRM_6807F9ED15CDA",
+   "nombre": "Canon / Valor Arriendo",
+   "tipo": "money",
+   "multiple": false
+  },
+  {
+   "codigo": "UF_CRM_6807F9ED205CB",
+   "nombre": "Nombre Arrendador",
+   "tipo": "string",
+   "multiple": false
+  },
+  {
+   "codigo": "UF_CRM_6807F9ED2B0BF",
+   "nombre": "Teléfono Arrendador",
+   "tipo": "double",
+   "multiple": false
+  },
+  {
+   "codigo": "UF_CRM_6807F9ED35F6E",
+   "nombre": "Total Gastos",
+   "tipo": "money",
+   "multiple": false
+  },
+  {
+   "codigo": "UF_CRM_6807F9ED4024D",
+   "nombre": "Nombre y apellidos",
+   "tipo": "string",
+   "multiple": false
+  },
+  {
+   "codigo": "UF_CRM_6807F9ED4D37E",
+   "nombre": "Nombre y apellidos completos",
+   "tipo": "string",
+   "multiple": false
+  },
+  {
+   "codigo": "UF_CRM_6807F9ED58AD1",
+   "nombre": "Servicio de Interés",
+   "tipo": "enumeration",
+   "multiple": true,
+   "opciones": [
+    {
+     "ID": "11897",
+     "VALUE": "GIMNASIO"
+    },
+    {
+     "ID": "11899",
+     "VALUE": "PISCINA"
+    },
+    {
+     "ID": "11901",
+     "VALUE": "ESCUELAS DEPORTIVAS"
+    },
+    {
+     "ID": "11903",
+     "VALUE": "SAUNA"
+    },
+    {
+     "ID": "11905",
+     "VALUE": "TURCO"
+    },
+    {
+     "ID": "11907",
+     "VALUE": "SPA"
+    },
+    {
+     "ID": "11909",
+     "VALUE": "ZUMBA"
+    },
+    {
+     "ID": "11911",
+     "VALUE": "RUMBATERIAPIA"
+    }
+   ]
+  },
+  {
+   "codigo": "UF_CRM_6807F9ED67279",
+   "nombre": "Categoría",
+   "tipo": "enumeration",
+   "multiple": false,
+   "opciones": [
+    {
+     "ID": "11913",
+     "VALUE": "Categoría A"
+    },
+    {
+     "ID": "11915",
+     "VALUE": "Categoría B"
+    },
+    {
+     "ID": "11917",
+     "VALUE": "Categoría C"
+    },
+    {
+     "ID": "11919",
+     "VALUE": "Convenio"
+    },
+    {
+     "ID": "11921",
+     "VALUE": "Particular"
+    }
+   ]
+  },
+  {
+   "codigo": "UF_CRM_6807F9ED759B9",
+   "nombre": "Fecha Inicial del servicio",
+   "tipo": "datetime",
+   "multiple": false
+  },
+  {
+   "codigo": "UF_CRM_6807F9ED82481",
+   "nombre": "Fecha final del servicio",
+   "tipo": "datetime",
+   "multiple": false
+  },
+  {
+   "codigo": "UF_CRM_6807F9ED8ECF2",
+   "nombre": "Número de reserva",
+   "tipo": "string",
+   "multiple": false
+  },
+  {
+   "codigo": "UF_CRM_6807F9ED9AFC8",
+   "nombre": "Número de comprobante",
+   "tipo": "string",
+   "multiple": false
+  },
+  {
+   "codigo": "UF_CRM_6807F9EDA7BD2",
+   "nombre": "Requiero asesoría en:",
+   "tipo": "enumeration",
+   "multiple": false,
+   "opciones": [
+    {
+     "ID": "11923",
+     "VALUE": "Evento empresarial, Evento social, otro ,  Alquilar un espacio"
+    }
+   ]
+  },
+  {
+   "codigo": "UF_CRM_6807F9EE5EF12",
+   "nombre": "Fecha de Ingreso",
+   "tipo": "date",
+   "multiple": false
+  },
+  {
+   "codigo": "UF_CRM_6807F9EE6C3D3",
+   "nombre": "Nuevo número",
+   "tipo": "double",
+   "multiple": false
+  },
+  {
+   "codigo": "UF_CRM_6807F9EE79F22",
+   "nombre": "Número de identificación",
+   "tipo": "double",
+   "multiple": false
+  },
+  {
+   "codigo": "UF_CRM_6807F9EE860BE",
+   "nombre": "Prueba Archivo",
+   "tipo": "file",
+   "multiple": false
+  },
+  {
+   "codigo": "UF_CRM_6807F9EE95614",
+   "nombre": "Ahorros cuota inicial",
+   "tipo": "string",
+   "multiple": false
+  },
+  {
+   "codigo": "UF_CRM_6807F9EEA1608",
+   "nombre": "Pago de cuotas mensuales",
+   "tipo": "string",
+   "multiple": false
+  },
+  {
+   "codigo": "UF_CRM_6807F9EEAD5E0",
+   "nombre": "Medio por el cual desea ser contactado",
+   "tipo": "string",
+   "multiple": false
+  },
+  {
+   "codigo": "UF_CRM_6807F9EEBA539",
+   "nombre": "Nivel académico (BE)",
+   "tipo": "enumeration",
+   "multiple": false,
+   "opciones": [
+    {
+     "ID": "11925",
+     "VALUE": "Básica Primaria (1-5)"
+    },
+    {
+     "ID": "11927",
+     "VALUE": "Básica Secundaria (6-9)"
+    },
+    {
+     "ID": "11929",
+     "VALUE": "Bachiller Académico (10-11)"
+    },
+    {
+     "ID": "11931",
+     "VALUE": "Técnico Laboral"
+    },
+    {
+     "ID": "11933",
+     "VALUE": "Técnico Profesional"
+    },
+    {
+     "ID": "11935",
+     "VALUE": "Tecnológica"
+    },
+    {
+     "ID": "11937",
+     "VALUE": "Universitaria"
+    },
+    {
+     "ID": "11939",
+     "VALUE": "Especialización"
+    },
+    {
+     "ID": "11941",
+     "VALUE": "Maestría"
+    },
+    {
+     "ID": "11943",
+     "VALUE": "Doctorado"
+    }
+   ]
+  },
+  {
+   "codigo": "UF_CRM_6807F9EEC8EBA",
+   "nombre": "Documento de identidad DEF",
+   "tipo": "double",
+   "multiple": false
+  },
+  {
+   "codigo": "UF_CRM_6807F9EEDA609",
+   "nombre": "Tipo de contrato",
+   "tipo": "enumeration",
+   "multiple": false,
+   "opciones": [
+    {
+     "ID": "11945",
+     "VALUE": "Fijo"
+    },
+    {
+     "ID": "11947",
+     "VALUE": "Indefinido"
+    },
+    {
+     "ID": "11949",
+     "VALUE": "Obra o Labor"
+    }
+   ]
+  },
+  {
+   "codigo": "UF_CRM_6807F9EEE9198",
+   "nombre": "Tu ciudad",
+   "tipo": "string",
+   "multiple": false
+  },
+  {
+   "codigo": "UF_CRM_6807F9EF01AE1",
+   "nombre": "Segundo Apellido",
+   "tipo": "string",
+   "multiple": false
+  },
+  {
+   "codigo": "UF_CRM_6807F9EF0D11E",
+   "nombre": "Salario Mensual",
+   "tipo": "enumeration",
+   "multiple": false,
+   "opciones": [
+    {
+     "ID": "11951",
+     "VALUE": "1 SMMLV"
+    },
+    {
+     "ID": "11953",
+     "VALUE": "1 a 2 SMMLV"
+    },
+    {
+     "ID": "11955",
+     "VALUE": "2 a 4 SMMLV"
+    },
+    {
+     "ID": "11957",
+     "VALUE": "4 a 6 SMMLV"
+    },
+    {
+     "ID": "11959",
+     "VALUE": "6 a 9 SMMLV"
+    },
+    {
+     "ID": "11961",
+     "VALUE": "9 a 12 SMMLV"
+    },
+    {
+     "ID": "11963",
+     "VALUE": "12 a 15 SMMLV"
+    },
+    {
+     "ID": "11965",
+     "VALUE": "15 a 19 SMMLV"
+    },
+    {
+     "ID": "11967",
+     "VALUE": "20 SMMLV en adelante"
+    },
+    {
+     "ID": "11969",
+     "VALUE": "A convenir"
+    }
+   ]
+  },
+  {
+   "codigo": "UF_CRM_6807F9EF1E94E",
+   "nombre": "Documentos Anexos",
+   "tipo": "file",
+   "multiple": true
+  },
+  {
+   "codigo": "UF_CRM_6807F9EF2A8BD",
+   "nombre": "Tipo de Vivienda",
+   "tipo": "enumeration",
+   "multiple": false,
+   "opciones": [
+    {
+     "ID": "11971",
+     "VALUE": "Arrendada"
+    },
+    {
+     "ID": "11973",
+     "VALUE": "Familiar"
+    },
+    {
+     "ID": "11975",
+     "VALUE": "Propia"
+    }
+   ]
+  },
+  {
+   "codigo": "UF_CRM_6807F9EF377F5",
+   "nombre": "(AFI)Barrio o vereda",
+   "tipo": "string",
+   "multiple": false
+  },
+  {
+   "codigo": "UF_CRM_6807F9EF457D4",
+   "nombre": "Localidad",
+   "tipo": "string",
+   "multiple": false
+  },
+  {
+   "codigo": "UF_CRM_6807F9EF54435",
+   "nombre": "Tipo de Solicitud",
+   "tipo": "enumeration",
+   "multiple": false,
+   "opciones": [
+    {
+     "ID": "11977",
+     "VALUE": "Solicitud de Crédito"
+    },
+    {
+     "ID": "11979",
+     "VALUE": "Solicitud Estado de Cuenta"
+    },
+    {
+     "ID": "11981",
+     "VALUE": "Solicitud Paz y Salvo"
+    }
+   ]
+  },
+  {
+   "codigo": "UF_CRM_6807F9EF630BD",
+   "nombre": "Tiempo en la Residencia (Años)",
+   "tipo": "double",
+   "multiple": false
+  },
+  {
+   "codigo": "UF_CRM_6807F9EF7092A",
+   "nombre": "Teléfono - Celular 2025",
+   "tipo": "double",
+   "multiple": false
+  },
+  {
+   "codigo": "UF_CRM_6807F9EF7D7FF",
+   "nombre": "(MER) Antigüedad",
+   "tipo": "string",
+   "multiple": false
+  },
+  {
+   "codigo": "UF_CRM_6807F9EF8ADB9",
+   "nombre": "Arriendo",
+   "tipo": "money",
+   "multiple": false
+  },
+  {
+   "codigo": "UF_CRM_6807F9EF9780E",
+   "nombre": "Amortización de créditos o hipotecas",
+   "tipo": "money",
+   "multiple": false
+  },
+  {
+   "codigo": "UF_CRM_6807F9EFA4423",
+   "nombre": "Tarjetas de Crédito",
+   "tipo": "money",
+   "multiple": false
+  },
+  {
+   "codigo": "UF_CRM_6807F9EFB0F26",
+   "nombre": "Descuentos de Nómina",
+   "tipo": "money",
+   "multiple": false
+  },
+  {
+   "codigo": "UF_CRM_6807F9EFBCA93",
+   "nombre": "Sostenimiento Familiar",
+   "tipo": "money",
+   "multiple": false
+  },
+  {
+   "codigo": "UF_CRM_6807F9EFCA2AF",
+   "nombre": "Otros Gastos",
+   "tipo": "money",
+   "multiple": false
+  },
+  {
+   "codigo": "UF_CRM_68142FF2692F2",
+   "nombre": "NIT o Cédula",
+   "tipo": "double",
+   "multiple": false
+  },
+  {
+   "codigo": "UF_CRM_68142FF2858B8",
+   "nombre": "Nivel académico",
+   "tipo": "enumeration",
+   "multiple": true,
+   "opciones": [
+    {
+     "ID": "12065",
+     "VALUE": "Primaria"
+    },
+    {
+     "ID": "12067",
+     "VALUE": "Bachillerato"
+    },
+    {
+     "ID": "12069",
+     "VALUE": "Técnico"
+    },
+    {
+     "ID": "12071",
+     "VALUE": "Tecnólogo"
+    },
+    {
+     "ID": "12073",
+     "VALUE": "Profesional"
+    },
+    {
+     "ID": "12075",
+     "VALUE": "Postgrado"
+    }
+   ]
+  },
+  {
+   "codigo": "UF_CRM_69278CC31A12A",
+   "nombre": "MaxUsername_WZ",
+   "tipo": "string",
+   "multiple": false
+  },
+  {
+   "codigo": "UF_CRM_69278CC341C9E",
+   "nombre": "MaxId_WZ",
+   "tipo": "string",
+   "multiple": false
+  },
+  {
+   "codigo": "UF_CRM_69278CC3552EB",
+   "nombre": "WF",
+   "tipo": "enumeration",
+   "multiple": false,
+   "opciones": [
+    {
+     "ID": "16587",
+     "VALUE": "1"
+    },
+    {
+     "ID": "16589",
+     "VALUE": "2"
+    }
+   ]
+  },
+  {
+   "codigo": "UF_CRM_69278CC374B88",
+   "nombre": "Copia cedula",
+   "tipo": "file",
+   "multiple": false
+  },
+  {
+   "codigo": "UF_CRM_69278CC385E5C",
+   "nombre": "Anexo 1",
+   "tipo": "file",
+   "multiple": false
+  },
+  {
+   "codigo": "UF_CRM_69278CC396343",
+   "nombre": "Copia cedula representante",
+   "tipo": "file",
+   "multiple": false
+  },
+  {
+   "codigo": "UF_CRM_69278CC3A7BA0",
+   "nombre": "Copia cedula autorizado 2",
+   "tipo": "file",
+   "multiple": false
+  },
+  {
+   "codigo": "UF_CRM_69278CC3BA6D4",
+   "nombre": "camara de comercio",
+   "tipo": "file",
+   "multiple": false
+  },
+  {
+   "codigo": "UF_CRM_69278CC3CCDF8",
+   "nombre": "Formato diligenciado",
+   "tipo": "file",
+   "multiple": false
+  },
+  {
+   "codigo": "UF_CRM_69278CC3DD4FD",
+   "nombre": "RUT",
+   "tipo": "file",
+   "multiple": false
+  },
+  {
+   "codigo": "UF_CRM_69278CC3EDAA2",
+   "nombre": "Origen (PROS)",
+   "tipo": "enumeration",
+   "multiple": false,
+   "opciones": [
+    {
+     "ID": "16591",
+     "VALUE": "SMS"
+    },
+    {
+     "ID": "16593",
+     "VALUE": "PAGINA WEB"
+    },
+    {
+     "ID": "16595",
+     "VALUE": "CAMPAÑA REDES"
+    },
+    {
+     "ID": "16597",
+     "VALUE": "FACEBOOK"
+    },
+    {
+     "ID": "16599",
+     "VALUE": "INSTAGRAM"
+    },
+    {
+     "ID": "16601",
+     "VALUE": "REFERIDO"
+    },
+    {
+     "ID": "16603",
+     "VALUE": "CLIENTE ANTIGUO"
+    },
+    {
+     "ID": "16605",
+     "VALUE": "NO SE IDENTIFICA CANAL"
+    },
+    {
+     "ID": "17949",
+     "VALUE": "FORMULARIO"
+    }
+   ]
+  },
+  {
+   "codigo": "UF_CRM_69278CC40CB9B",
+   "nombre": "Dirección DEF",
+   "tipo": "string",
+   "multiple": false
+  },
+  {
+   "codigo": "UF_CRM_COMPANY_1749578132271",
+   "nombre": "(INS)CONTACTO COMERCIAL",
+   "tipo": "string",
+   "multiple": false
+  },
+  {
+   "codigo": "UF_DIRECTOR_SIGN",
+   "nombre": "SIN NOMBRE VISIBLE",
+   "tipo": "file",
+   "multiple": false
+  },
+  {
+   "codigo": "UF_LOGO",
+   "nombre": "SIN NOMBRE VISIBLE",
+   "tipo": "file",
+   "multiple": false
+  },
+  {
+   "codigo": "UF_STAMP",
+   "nombre": "SIN NOMBRE VISIBLE",
+   "tipo": "file",
+   "multiple": false
+  }
+ ]
+}

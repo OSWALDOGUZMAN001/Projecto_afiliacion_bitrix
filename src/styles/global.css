@@ -564,3 +564,229 @@ pre{
     white-space:nowrap;
 
 }
+
+/* RESUMEN IMPORTACION */
+
+.asesor-field{
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:6px;
+
+    margin:18px 0;
+
+    font-size:14px;
+
+}
+
+
+.asesor-field input,
+.asesor-field select{
+
+    max-width:220px;
+
+    padding:10px;
+
+    border:1px solid var(--border);
+
+    border-radius:10px;
+
+}
+
+
+.asesor-field select{
+
+    max-width:min(560px, 100%);
+
+    background:#fff;
+
+}
+
+
+/* BARRA DE PROGRESO DE LA CARGA */
+
+.progreso-carga{
+
+    margin-top:18px;
+
+    padding:16px 18px;
+
+    border:1px solid var(--border);
+
+    border-radius:12px;
+
+    background:#fff;
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:10px;
+
+    font-size:14px;
+
+}
+
+
+.progreso-texto{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    gap:12px;
+
+}
+
+
+.progreso-barra{
+
+    height:12px;
+
+    border-radius:999px;
+
+    background:#e5e7eb;
+
+    overflow:hidden;
+
+}
+
+
+.progreso-relleno{
+
+    height:100%;
+
+    border-radius:999px;
+
+    background:#2563eb;
+
+    transition:width .4s ease;
+
+}
+
+
+.progreso-detalle{
+
+    display:flex;
+
+    flex-wrap:wrap;
+
+    gap:6px 18px;
+
+    color:#475569;
+
+}
+
+
+.progreso-carga small{
+
+    color:#64748b;
+
+}
+
+
+.detalle-carga{
+
+    margin-top:22px;
+
+}
+
+
+.detalle-carga .table-container table{
+
+    min-width:100%;
+
+    width:100%;
+
+}
+
+
+.dashboard-info{
+
+    margin:-8px 0 20px;
+
+    color:var(--muted);
+
+    font-size:13px;
+
+}
+
+
+/* PESTAÑAS DE BASES (CCB-PROPIOS / CCB-MAILING) */
+
+.tabs-bases{
+
+    display:grid;
+
+    grid-template-columns:repeat(2, 1fr);
+
+    gap:12px;
+
+    margin-bottom:24px;
+
+}
+
+
+.tab-base{
+
+    display:flex;
+
+    flex-direction:column;
+
+    align-items:flex-start;
+
+    gap:2px;
+
+    margin-top:0;
+
+    padding:16px 20px;
+
+    border:2px solid var(--border);
+
+    border-radius:14px;
+
+    background:var(--surface);
+
+    color:var(--text);
+
+    text-align:left;
+
+}
+
+
+.tab-base:hover{
+
+    background:var(--primary-soft);
+
+}
+
+
+.tab-base span{
+
+    color:var(--muted);
+
+    font-size:13px;
+
+    font-weight:400;
+
+}
+
+
+.tab-base.activa{
+
+    border-color:var(--primary);
+
+    background:var(--primary-soft);
+
+    color:var(--primary);
+
+}
+
+
+.seccion-base[hidden]{
+
+    display:none;
+
+}
